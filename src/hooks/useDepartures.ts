@@ -27,7 +27,7 @@ export function useDepartures() {
 
     const {
         data: trainData,
-        error: trainError,
+        error: trainQueryError,
         isLoading: trainLoading,
         dataUpdatedAt: trainUpdatedAt,
         isFetching: trainFetching
@@ -108,6 +108,12 @@ export function useDepartures() {
         queryClient.invalidateQueries({ queryKey: ['train-realtime'] });
     }, [queryClient]);
 
+    // `/api/trains` answers 200 with an `error` field when SNCF is unreachable.
+    // Surface it so the board warns instead of showing an empty, silent list.
+    const trainFeedError = trainData?.error ? new Error(trainData.error) : null;
+    const trainError = trainQueryError ?? trainFeedError;
+    const trainStale = trainData?.stale === true;
+
     // Global connection error only when BOTH transport feeds fail
     const connectionError = (busError && trainError) ? (busError || trainError) : null;
 
@@ -119,6 +125,7 @@ export function useDepartures() {
         error: connectionError,
         busError,
         trainError,
+        trainStale,
         lastUpdated: Math.max(
             (busData?.timestamp ? busData.timestamp * 1000 : busUpdatedAt) || 0,
             (trainData?.timestamp ? trainData.timestamp * 1000 : trainUpdatedAt) || 0

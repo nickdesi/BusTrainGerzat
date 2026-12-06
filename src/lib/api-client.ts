@@ -5,7 +5,6 @@
 
 interface FetchOptions extends RequestInit {
     retries?: number;
-    retryDelay?: number;
     timeout?: number;
 }
 
@@ -62,66 +61,68 @@ export const isRetryableError = (status?: number): boolean => {
 };
 
 /**
- * Fetch with retry logic and exponential backoff
+ * Shared retry loop for all transports.
+ *
+ * - Retries only transient failures (network errors, 5xx, 429) and fails fast
+ *   on other 4xx responses.
+ * - Clears the timeout timer on every path so it never fires after the fact.
+ * - `options.timeout` overrides the configured default for a single call.
  */
-export async function fetchWithRetry<T>(
+async function requestWithRetry<T>(
     url: string,
-    options: FetchOptions = {},
-    config: Partial<ApiClientConfig> = {}
+    options: FetchOptions,
+    config: Partial<ApiClientConfig>,
+    parse: (response: Response) => Promise<T>
 ): Promise<T> {
-    const {
-        baseRetries = defaultConfig.baseRetries,
-        baseDelay = defaultConfig.baseDelay,
-        maxDelay = defaultConfig.maxDelay,
-        timeout = defaultConfig.timeout,
-    } = config;
+    const baseRetries = config.baseRetries ?? defaultConfig.baseRetries;
+    const baseDelay = config.baseDelay ?? defaultConfig.baseDelay;
+    const maxDelay = config.maxDelay ?? defaultConfig.maxDelay;
+    const defaultTimeout = config.timeout ?? defaultConfig.timeout;
 
-    const { retries = baseRetries, ...fetchOptions } = options;
+    const { retries = baseRetries, timeout = defaultTimeout, ...fetchOptions } = options;
 
     let lastError: Error | null = null;
 
     for (let attempt = 0; attempt <= retries; attempt++) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), timeout);
+
         try {
-            // Create abort controller for timeout
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), timeout);
+            // The timeout covers the whole attempt: connect, headers *and* body
+            // read. Otherwise a stalled GTFS-RT/SNCF body would hang for
+            // undici's default socket timeout, defeating the 8s fail-over.
+            try {
+                const response = await fetch(url, {
+                    ...fetchOptions,
+                    signal: controller.signal,
+                });
 
-            const response = await fetch(url, {
-                ...fetchOptions,
-                signal: controller.signal,
-            });
+                if (!response.ok) {
+                    throw new ApiError(
+                        `HTTP ${response.status}: ${response.statusText}`,
+                        response.status,
+                        'HTTP_ERROR',
+                        isRetryableError(response.status)
+                    );
+                }
 
-            clearTimeout(timeoutId);
-
-            if (!response.ok) {
-                const retryable = isRetryableError(response.status);
-                throw new ApiError(
-                    `HTTP ${response.status}: ${response.statusText}`,
-                    response.status,
-                    'HTTP_ERROR',
-                    retryable
-                );
+                return await parse(response);
+            } finally {
+                clearTimeout(timeoutId);
             }
-
-            return await response.json() as T;
         } catch (error) {
             lastError = error as Error;
 
-            // Check if we should retry
             const isApiError = error instanceof ApiError;
-            const shouldRetry = attempt < retries && (
-                !isApiError ||
-                (isApiError && error.retryable)
-            );
+            const shouldRetry = attempt < retries && (!isApiError || error.retryable);
+            if (!shouldRetry) break;
 
-            if (shouldRetry) {
-                const delay = getBackoffDelay(attempt, baseDelay, maxDelay);
-                console.warn(
-                    `[fetchWithRetry] Attempt ${attempt + 1}/${retries + 1} failed for ${url}. ` +
-                    `Retrying in ${Math.round(delay)}ms...`
-                );
-                await sleep(delay);
-            }
+            const delay = getBackoffDelay(attempt, baseDelay, maxDelay);
+            console.warn(
+                `[api-client] Attempt ${attempt + 1}/${retries + 1} failed for ${url}. ` +
+                `Retrying in ${Math.round(delay)}ms...`
+            );
+            await sleep(delay);
         }
     }
 
@@ -129,57 +130,23 @@ export async function fetchWithRetry<T>(
 }
 
 /**
+ * Fetch with retry logic and exponential backoff
+ */
+export function fetchWithRetry<T>(
+    url: string,
+    options: FetchOptions = {},
+    config: Partial<ApiClientConfig> = {}
+): Promise<T> {
+    return requestWithRetry(url, options, config, response => response.json() as Promise<T>);
+}
+
+/**
  * Fetch binary data (e.g., for protobuf) with retry logic
  */
-export async function fetchBinaryWithRetry(
+export function fetchBinaryWithRetry(
     url: string,
     options: FetchOptions = {},
     config: Partial<ApiClientConfig> = {}
 ): Promise<ArrayBuffer> {
-    const {
-        baseRetries = defaultConfig.baseRetries,
-        baseDelay = defaultConfig.baseDelay,
-        maxDelay = defaultConfig.maxDelay,
-        timeout = defaultConfig.timeout,
-    } = config;
-
-    const { retries = baseRetries, ...fetchOptions } = options;
-
-    let lastError: Error | null = null;
-
-    for (let attempt = 0; attempt <= retries; attempt++) {
-        try {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-            const response = await fetch(url, {
-                ...fetchOptions,
-                signal: controller.signal,
-            });
-
-            clearTimeout(timeoutId);
-
-            if (!response.ok) {
-                throw new ApiError(
-                    `HTTP ${response.status}`,
-                    response.status,
-                    'HTTP_ERROR',
-                    isRetryableError(response.status)
-                );
-            }
-
-            return await response.arrayBuffer();
-        } catch (error) {
-            lastError = error as Error;
-            const isApiError = error instanceof ApiError;
-            const shouldRetry = attempt < retries && (!isApiError || error.retryable);
-
-            if (shouldRetry) {
-                const delay = getBackoffDelay(attempt, baseDelay, maxDelay);
-                await sleep(delay);
-            }
-        }
-    }
-
-    throw lastError || new ApiError('Unknown error');
+    return requestWithRetry(url, options, config, response => response.arrayBuffer());
 }

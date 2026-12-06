@@ -38,6 +38,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Used by the Dockerfile / nixpacks self-hosting path. Vercel builds the app
+  // with its own builder and ignores this option.
   output: "standalone",
   env: {
     NEXT_PUBLIC_APP_VERSION: packageJson.version,

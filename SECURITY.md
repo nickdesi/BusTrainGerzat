@@ -7,17 +7,17 @@ are applied to the `main` branch and shipped with the next release.
 
 | Version | Supported          |
 | ------- | ------------------ |
-| `3.7.x` | :white_check_mark: |
+| `4.1.x` | :white_check_mark: |
 | `main`  | :white_check_mark: |
-| `< 3.7` | :x:                |
+| `< 4.1` | :x:                |
 
 ## 🛡️ What This Project Touches
 
 **Gerzat Live** is a Next.js web application and PWA. It:
 
 - Fetches **public transit data** : T2C GTFS-RT (Trip Updates) and static GTFS, and SNCF / Navitia API for TER trains.
-- Runs server-side API routes (`/api/*`) on a Node.js / Next.js host (typically Coolify / Nixpacks).
-- Reads a single configuration secret, `SNCF_API_KEY`, from the environment.
+- Runs server-side API routes (`/api/*`) on a Node.js / Next.js host — **Vercel** in production, or a self-hosted Node/Docker runtime (Dokploy).
+- Reads `SNCF_API_KEY` (secret) and, optionally, `SNCF_STOP_AREA` from the environment.
 - Does **not** collect or store end-user personal data — it only displays public transit schedules.
 
 ## 🔐 Reporting a Vulnerability
@@ -36,7 +36,7 @@ anonymous).
 
 ## ✅ Safe-Usage Best Practices
 
-- Keep `SNCF_API_KEY` in the deployment environment / `.env.local` — never commit it.
+- Keep `SNCF_API_KEY` in the deployment environment (Vercel → Environment Variables) or `.env.local` — never commit it.
 - Respect SNCF / Navitia and T2C rate limits; cache responses and avoid abusive polling.
-- Keep dependencies up to date and rely on the CI quality gate (lint, tests, build).
+- Keep dependencies up to date and rely on the CI quality gate (lint, typecheck, tests, build).
 - When self-hosting, keep the Next.js runtime and the underlying OS patched.

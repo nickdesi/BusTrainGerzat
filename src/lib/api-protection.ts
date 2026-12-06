@@ -23,6 +23,9 @@ function getHeaderHost(value: string): string | null {
 }
 
 export function getClientIp(request: Request): string {
+  // The leftmost hop is the client-supplied value, so the rate limiter is only
+  // as trustworthy as the edge proxy: it must overwrite X-Forwarded-For rather
+  // than append to a client-provided header.
   const forwardedFor = request.headers.get('x-forwarded-for');
   if (!forwardedFor) return '127.0.0.1';
 

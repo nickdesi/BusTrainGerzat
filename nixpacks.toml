@@ -15,4 +15,7 @@ cmds = ["npm ci"]
 cmds = ["npm run build"]
 
 [start]
+# `next start` rather than `.next/standalone/server.js`: nixpacks does not copy
+# .next/static and public/ into .next/standalone, so server.js would serve pages
+# without their assets. The Dockerfile does that copy and uses server.js.
 cmd = "npm start"

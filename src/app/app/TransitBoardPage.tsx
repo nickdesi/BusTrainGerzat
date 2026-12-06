@@ -66,7 +66,7 @@ export default function TransitBoardPage({
     enableSmartAlert = false,
     showTicker = false,
 }: TransitBoardPageProps) {
-    const { departures, arrivals, isLoading, isFetching, error, busError, trainError, lastUpdated, refetch } = useDepartures();
+    const { departures, arrivals, isLoading, isFetching, error, busError, trainError, trainStale, lastUpdated, refetch } = useDepartures();
     const [filter, setFilter] = useState<TransportFilter>('all');
     const [searchQuery, setSearchQuery] = useState('');
     const [directionFilter, setDirectionFilter] = useState<'all' | 'clermont' | 'gerzat'>('all');
@@ -186,7 +186,11 @@ export default function TransitBoardPage({
                 {!error && trainError && filter !== 'bus' && (
                     <div className="mb-6 p-3.5 bg-amber-500/10 border border-amber-500/40 rounded-lg flex items-center gap-3 text-sm text-amber-300">
                         <WifiOff className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                        <span className="flex-1">Horaires TER temporairement indisponibles. Les horaires et le direct des bus restent actifs.</span>
+                        <span className="flex-1">
+                            {trainStale
+                                ? 'Horaires TER figés : la SNCF ne répond plus, dernières données connues affichées.'
+                                : 'Horaires TER temporairement indisponibles. Les horaires et le direct des bus restent actifs.'}
+                        </span>
                     </div>
                 )}
 

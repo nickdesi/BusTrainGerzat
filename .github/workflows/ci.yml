@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths-ignore:
-      - \'.jules/**\'
-      - \'**.md\'
+      - '.jules/**'
+      - '**.md'
   pull_request:
 
 concurrency:
@@ -40,6 +40,9 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
 
       - name: Test
         run: npm test -- --maxWorkers=50%

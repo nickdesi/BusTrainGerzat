@@ -7,8 +7,8 @@
 [![CI Status](https://img.shields.io/github/actions/workflow/status/nickdesi/BusTrainGerzat/ci.yml?branch=main&style=for-the-badge&logo=github-actions&logoColor=white&label=CI)](https://github.com/nickdesi/BusTrainGerzat/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-4.1.0-f59e0b?style=for-the-badge&logo=semver&logoColor=white)](https://github.com/nickdesi/BusTrainGerzat/releases)
 [![Production](https://img.shields.io/badge/Production-gerzatlive.desimone.fr-10b981?style=for-the-badge&logo=vercel&logoColor=white)](https://gerzatlive.desimone.fr)
-[![Deployment](https://img.shields.io/badge/Host-Coolify-6366f1?style=for-the-badge&logo=rocket)](https://coolify.io/)
-[![Next.js 16](https://img.shields.io/badge/Next.js-16.2_(Turbopack)-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![Deployment](https://img.shields.io/badge/Host-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16.3_(Turbopack)-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/React-19.2-61dafb?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-v4.2-38bdf8?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-gray?style=for-the-badge)](LICENSE)
@@ -66,15 +66,15 @@
 
 ## 🛠️ Stack Technique
 
-* **Framework** : [Next.js 16](https://nextjs.org/) (App Router, Turbopack, Standalone output)
-* **Runtime** : [Node.js](https://nodejs.org/) `>= 24.15.0`
+* **Framework** : [Next.js 16](https://nextjs.org/) (App Router, Turbopack, sortie *standalone* pour l'auto-hébergement)
+* **Runtime** : [Node.js](https://nodejs.org/) `24.x` (CI et `.nvmrc` épinglent 24.15.0)
 * **Interface & Styling** : [React 19](https://react.dev/), [Tailwind CSS v4](https://tailwindcss.com/), Lucide Icons
 * **Design System** : *Gerzat Transit Hub* (Généré avec Stitch & `antigravity-design-expert`)
 * **State & Data Fetching** : [TanStack Query v5](https://tanstack.com/query/latest)
 * **Cartographie** : [Leaflet 1.9](https://leafletjs.com/), [React-Leaflet 5](https://react-leaflet.js.org/) (Tuiles OpenStreetMap avec thème sombre haute lisibilité)
 * **Protobuf & Données** : `gtfs-realtime-bindings`, `protobufjs`, `csv-parse`, `adm-zip`
 * **Qualité & Tests** : [Jest 30](https://jestjs.io/), [Testing Library](https://testing-library.com/), [ESLint](https://eslint.org/) (avec `eslint-plugin-security`)
-* **Hébergement & Déploiement** : [Coolify](https://coolify.io/) sur Nixpacks / Docker
+* **Hébergement** : [Vercel](https://vercel.com/) en production · `Dockerfile` / Nixpacks fournis pour l'auto-hébergement (Dokploy)
 
 ---
 
@@ -141,13 +141,39 @@ Créez un fichier `.env.local` à la racine :
 ```env
 # Clé API SNCF / Navitia (pour le flux des trains TER en gare de Gerzat)
 SNCF_API_KEY=votre_cle_api_sncf
+
+# Optionnel : identifiant Navitia de la gare à interroger
+# (défaut : gare de Gerzat ; à surcharger si SNCF renomme son référentiel)
+# SNCF_STOP_AREA=stop_area:SNC:FR::LMO:...
 ```
+Un modèle prêt à copier est fourni : `.env.example`.
+Sur Vercel, ces variables se définissent dans les réglages du projet (voir [Déploiement Vercel](#-déploiement-vercel)).
 
 ### 4. Lancer en Mode Développement
 ```bash
 npm run dev
 ```
 Rendez-vous sur `http://localhost:3000`.
+
+---
+
+## ▲ Déploiement Vercel
+
+La production de **BusTrainGerzat** tourne sur [Vercel](https://vercel.com/). Le `Dockerfile` et `nixpacks.toml` ne servent qu'à l'auto-hébergement (Dokploy, serveur perso).
+
+1. Projet existant : ajouter les variables ci-dessous puis **redéployer**. Nouveau projet : importer le dépôt, Vercel détecte Next.js et la commande `npm run build`.
+2. Définir les variables dans **Settings → Environment Variables** (Production *et* Preview) :
+   - `SNCF_API_KEY` — **obligatoire** : sans elle, aucun départ TER ne peut être récupéré.
+   - `SNCF_STOP_AREA` — optionnel : identifiant Navitia de la gare (défaut : Gerzat).
+3. Redéployer après chaque modification de variable.
+
+Bon à savoir sur ce mode de déploiement :
+
+- Vercel n'utilise pas la sortie `standalone` (elle ne sert qu'à Docker/Dokploy).
+- Les caches mémoire (réponses SNCF, rate-limit) sont **propres à chaque instance** de fonction ; `/api/trains` ajoute `s-maxage=60` pour que le CDN Vercel partage la réponse entre instances. L'âge maximal d'une donnée est donc de 2 min (cache mémoire du service) + 60 s (CDN) ; le navigateur, lui, revalide à chaque appel.
+- Choisir une région de Functions proche de la France (ex. Paris) pour limiter la latence des appels SNCF / T2C.
+- Le flux SSE `/api/stream` est interrompu à la durée maximale des fonctions Vercel ; le client se reconnecte automatiquement.
+- En cas de panne amont : s'il existe un dernier instantané, `/api/trains` répond **200** avec `stale: true` (bannière « Horaires TER figés », lignes affichées comme planifiées plutôt que temps réel) ; sans aucun instantané, il répond **503** et affiche la bannière d'indisponibilité. Le cache CDN peut retarder ce diagnostic d'une minute au plus.
 
 ---
 
@@ -178,7 +204,7 @@ Chaque contribution est soumise à une **routine stricte de validation (Quality 
 # Vérification du linter (0 warning exigé)
 npm run lint
 
-# Suite de tests unitaires & intégration (72 tests)
+# Suite de tests unitaires & intégration (110 tests)
 npm test
 
 # Build de production
