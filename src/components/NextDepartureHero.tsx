@@ -3,13 +3,7 @@
 import { useMemo, useState, useEffect } from 'react';
 import { Bus, Train, Sparkles, MapPin, Clock, ArrowRight } from 'lucide-react';
 import { UnifiedEntry } from '@/types';
-
-// ⚡ Bolt: Cache Intl.DateTimeFormat instance to avoid expensive recreation on every render
-const TIME_FORMATTER = new Intl.DateTimeFormat('fr-FR', {
-    timeZone: 'Europe/Paris',
-    hour: '2-digit',
-    minute: '2-digit'
-});
+import { formatTime } from '@/utils/format';
 
 interface NextDepartureHeroProps {
     entry: UnifiedEntry | null;
@@ -28,7 +22,10 @@ export default function NextDepartureHero({ entry, boardType }: NextDepartureHer
 
     const countdown = useMemo(() => {
         if (!entry) return null;
-        const targetTime = boardType === 'arrivals' ? entry.arrivalTime : entry.departureTime;
+        // Pour un TER, le compte à rebours est calé sur l'arrivée en gare
+        const targetTime = (boardType === 'arrivals' || entry.type === 'TER')
+            ? entry.arrivalTime
+            : entry.departureTime;
         const diffSec = targetTime - nowSec;
         const diffMin = Math.round(diffSec / 60);
 
@@ -61,9 +58,13 @@ export default function NextDepartureHero({ entry, boardType }: NextDepartureHer
         ? (entry.provenance || 'Provenance inconnue')
         : entry.destination;
 
-    const formattedTime = TIME_FORMATTER.format(
-        new Date((boardType === 'arrivals' ? entry.arrivalTime : entry.departureTime) * 1000)
-    );
+    const scheduleLabel = boardType === 'arrivals'
+        ? `Arrivée prévue à ${formatTime(entry.arrivalTime)}`
+        : entry.type === 'TER'
+            ? (entry.arrivalTime !== entry.departureTime
+                ? `Arrivée à ${formatTime(entry.arrivalTime)} · Départ à ${formatTime(entry.departureTime)}`
+                : `Départ prévu à ${formatTime(entry.departureTime)}`)
+            : `Passage prévu à ${formatTime(entry.departureTime)}`;
 
     return (
         <div className={`relative mb-6 overflow-hidden rounded-2xl border ${borderColor} bg-gradient-to-br ${bgGradient} p-4 md:p-6 shadow-2xl ${shadowColor} backdrop-blur-xl ring-1 ${glowRing} transition-all duration-300`}>
@@ -122,7 +123,7 @@ export default function NextDepartureHero({ entry, boardType }: NextDepartureHer
                     </div>
                     <div className="flex items-center gap-1 text-xs text-gray-400 font-medium">
                         <Clock className="h-3 w-3" />
-                        <span>Passage prévu à {formattedTime}</span>
+                        <span>{scheduleLabel}</span>
                     </div>
                 </div>
             </div>
