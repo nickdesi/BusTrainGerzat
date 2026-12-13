@@ -1,4 +1,5 @@
 import { apiLogger } from '@/lib/logger';
+import { fetchWithRetry } from '@/lib/api-client';
 import { BusUpdate } from '@/types/transport';
 import { getNowUnix, parseParisTime } from '@/utils/date';
 
@@ -6,6 +7,12 @@ const T2C_ITINERARIES_URL = 'https://api.t2c.fr/siv/itineraries';
 const GERZAT_CHAMPFLEURI_XY = '3.147658,45.835345';
 const ESPLANADE_XY = '3.095336,45.777557';
 const MAX_MATCHES = '5';
+const T2C_ITINERARIES_FETCH_CONFIG = {
+    baseRetries: 1,
+    baseDelay: 300,
+    maxDelay: 1_000,
+    timeout: 5_000,
+};
 
 const PARIS_MINUTE_FORMATTER = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Europe/Paris',
@@ -110,7 +117,11 @@ function isE1TransportStep(step: ItineraryStep): step is ItineraryTransportStep 
     return line === 'E1';
 }
 
-export function mapT2CItinerariesToBusUpdates(itineraries: T2CItinerary[], dateToken: string): BusUpdate[] {
+export function mapT2CItinerariesToBusUpdates(
+    itineraries: T2CItinerary[],
+    dateToken: string,
+    isRealtime = true
+): BusUpdate[] {
     const updates: BusUpdate[] = [];
 
     for (const itinerary of itineraries) {
@@ -135,7 +146,7 @@ export function mapT2CItinerariesToBusUpdates(itineraries: T2CItinerary[], dateT
                 arrival,
                 departure,
                 delay: 0,
-                isRealtime: true,
+                isRealtime,
                 isCancelled: false,
                 headsign,
                 direction: inferDirection(headsign),
@@ -159,22 +170,20 @@ export async function getT2CItinerariesRealtime(): Promise<{ updates: BusUpdate[
             max_matches: MAX_MATCHES,
         });
 
-        const response = await fetch(`${T2C_ITINERARIES_URL}?${query.toString()}`, {
-            cache: 'no-store',
-            headers: { Accept: 'application/json' },
-        });
+        const payload = await fetchWithRetry<unknown>(
+            `${T2C_ITINERARIES_URL}?${query.toString()}`,
+            {
+                cache: 'no-store',
+                headers: { Accept: 'application/json' },
+            },
+            T2C_ITINERARIES_FETCH_CONFIG
+        );
 
-        if (!response.ok) {
-            apiLogger.warn('T2C itineraries fallback request failed', { status: response.status });
-            return { updates: [], timestamp, rtAvailable: false };
-        }
-
-        const payload: unknown = await response.json();
         if (!Array.isArray(payload)) {
             return { updates: [], timestamp, rtAvailable: false };
         }
 
-        let updates = mapT2CItinerariesToBusUpdates(payload as T2CItinerary[], getParisDateToken())
+        let updates = mapT2CItinerariesToBusUpdates(payload as T2CItinerary[], getParisDateToken(), true)
             .sort((a, b) => a.arrival - b.arrival)
             .slice(0, 20);
 
@@ -193,17 +202,18 @@ export async function getT2CItinerariesRealtime(): Promise<{ updates: BusUpdate[
             });
 
             try {
-                const morningRes = await fetch(`${T2C_ITINERARIES_URL}?${morningQuery.toString()}`, {
-                    cache: 'no-store',
-                    headers: { Accept: 'application/json' },
-                });
-                if (morningRes.ok) {
-                    const morningPayload: unknown = await morningRes.json();
-                    if (Array.isArray(morningPayload)) {
-                        updates = mapT2CItinerariesToBusUpdates(morningPayload as T2CItinerary[], morningDateToken)
-                            .sort((a, b) => a.arrival - b.arrival)
-                            .slice(0, 20);
-                    }
+                const morningPayload = await fetchWithRetry<unknown>(
+                    `${T2C_ITINERARIES_URL}?${morningQuery.toString()}`,
+                    {
+                        cache: 'no-store',
+                        headers: { Accept: 'application/json' },
+                    },
+                    T2C_ITINERARIES_FETCH_CONFIG
+                );
+                if (Array.isArray(morningPayload)) {
+                    updates = mapT2CItinerariesToBusUpdates(morningPayload as T2CItinerary[], morningDateToken, false)
+                        .sort((a, b) => a.arrival - b.arrival)
+                        .slice(0, 20);
                 }
             } catch (e) {
                 apiLogger.warn('T2C itineraries morning fallback failed', { error: (e as Error).message });

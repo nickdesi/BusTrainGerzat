@@ -236,4 +236,133 @@ describe('getTrainData reconciliation', () => {
         expect(result.updates.filter(update => update.isCancelled)).toHaveLength(1);
         expect(result.updates).toHaveLength(3);
     });
+
+    it('serves live trains when base_schedule fails (partial degradation)', async () => {
+        const baseTime = parisStamp(30 * 60);
+        const liveDeparture = departure({
+            trainNumber: '874130', direction: 'Gannat', journeyLinkId: REALTIME_ID,
+            baseTime, time: parisStamp(30 * 60 + 180), freshness: 'realtime',
+        });
+
+        global.fetch = jest.fn().mockImplementation((url: string) => {
+            if (url.includes('data_freshness=realtime')) {
+                return Promise.resolve(new Response(JSON.stringify({ departures: [liveDeparture], origins: [] }), { status: 200 }));
+            }
+            return Promise.resolve(new Response('Service Unavailable', { status: 503 }));
+        }) as unknown as typeof fetch;
+
+        const { getTrainData } = require('./train.service') as typeof import('./train.service');
+        const result = await getTrainData();
+
+        expect(result.error).toBeUndefined();
+        expect(result.updates).toHaveLength(1);
+        expect(result.updates[0]).toMatchObject({
+            trainNumber: '874130',
+            isRealtime: true,
+            isCancelled: false,
+            delay: 180,
+        });
+    });
+
+    it('serves theoretical schedule without false cancellations when realtime fails', async () => {
+        const baseTime = parisStamp(30 * 60);
+        const baseDeparture = departure({
+            trainNumber: '874131', direction: 'Clermont-Ferrand', journeyLinkId: BASE_ID,
+            baseTime, time: baseTime, freshness: 'base_schedule',
+        });
+
+        global.fetch = jest.fn().mockImplementation((url: string) => {
+            if (url.includes('data_freshness=base_schedule')) {
+                return Promise.resolve(new Response(JSON.stringify({ departures: [baseDeparture], origins: [] }), { status: 200 }));
+            }
+            return Promise.resolve(new Response('Bad Gateway', { status: 502 }));
+        }) as unknown as typeof fetch;
+
+        const { getTrainData } = require('./train.service') as typeof import('./train.service');
+        const result = await getTrainData();
+
+        expect(result.error).toBe('REALTIME_UNAVAILABLE');
+        expect(result.stale).toBe(true);
+        expect(result.updates).toHaveLength(1);
+        expect(result.updates[0]).toMatchObject({
+            trainNumber: '874131',
+            isRealtime: false,
+            isCancelled: false,
+        });
+    });
+
+    it('deduplicates concurrent getTrainData calls (in-flight coalescing)', async () => {
+        const baseTime = parisStamp(30 * 60);
+        const liveDeparture = departure({
+            trainNumber: '874130', direction: 'Gannat', journeyLinkId: REALTIME_ID,
+            baseTime, time: baseTime, freshness: 'realtime',
+        });
+
+        global.fetch = jest.fn().mockImplementation(() =>
+            new Promise(resolve => setTimeout(() => resolve(new Response(JSON.stringify({ departures: [liveDeparture], origins: [] }), { status: 200 })), 20))
+        ) as unknown as typeof fetch;
+
+        const { getTrainData } = require('./train.service') as typeof import('./train.service');
+        const [r1, r2, r3] = await Promise.all([getTrainData(), getTrainData(), getTrainData()]);
+
+        expect((global.fetch as jest.Mock).mock.calls).toHaveLength(2);
+        expect(r1.updates).toHaveLength(1);
+        expect(r2.updates).toHaveLength(1);
+        expect(r3.updates).toHaveLength(1);
+    });
+
+    it('does not mark far-future base_schedule departures in realtime feed as live', async () => {
+        const baseTime = parisStamp(180 * 60);
+        const theoreticalInRealtime = departure({
+            trainNumber: '874199', direction: 'Gannat', journeyLinkId: BASE_ID,
+            baseTime, time: baseTime, freshness: 'base_schedule',
+        });
+
+        mockFeeds(
+            { departures: [theoreticalInRealtime], origins: [] },
+            { departures: [theoreticalInRealtime], origins: [] }
+        );
+
+        const { getTrainData } = require('./train.service') as typeof import('./train.service');
+        const result = await getTrainData();
+
+        expect(result.updates).toHaveLength(1);
+        expect(result.updates[0]).toMatchObject({
+            trainNumber: '874199',
+            isRealtime: false,
+            isCancelled: false,
+        });
+    });
+
+    it('respects failure cooldown before hammering SNCF again', async () => {
+        const baseTime = parisStamp(30 * 60);
+        const liveDeparture = departure({
+            trainNumber: '874130', direction: 'Gannat', journeyLinkId: REALTIME_ID,
+            baseTime, time: baseTime, freshness: 'realtime',
+        });
+
+        mockFeeds(
+            { departures: [liveDeparture], origins: [] },
+            { departures: [liveDeparture], origins: [] }
+        );
+
+        const { getTrainData } = require('./train.service') as typeof import('./train.service');
+        await getTrainData();
+
+        const later = Date.now() + 3 * 60 * 1000;
+        jest.spyOn(Date, 'now').mockReturnValue(later);
+        (global.fetch as jest.Mock).mockReset().mockResolvedValue(
+            new Response('Not Found', { status: 404, statusText: 'Not Found' })
+        );
+
+        const firstFailed = await getTrainData();
+        expect(firstFailed.error).toBe('STALE_CACHE');
+        const callsAfterFirstFailure = (global.fetch as jest.Mock).mock.calls.length;
+
+        // Second call 5s later (inside 30s cooldown) must serve stale cache without hitting upstream
+        jest.spyOn(Date, 'now').mockReturnValue(later + 5_000);
+        const duringCooldown = await getTrainData();
+        expect(duringCooldown.error).toBe('STALE_CACHE');
+        expect((global.fetch as jest.Mock).mock.calls.length).toBe(callsAfterFirstFailure);
+    });
 });

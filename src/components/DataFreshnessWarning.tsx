@@ -12,7 +12,16 @@ export function DataFreshnessWarning() {
 
     if (isLoading || !freshness) return null;
 
-    const { warningLevel, message } = freshness.bus;
+    const busStatus = freshness.bus;
+    const trainStatus = freshness.train;
+    const showTrainAlert = trainStatus.warningLevel === 'critical' || trainStatus.warningLevel === 'warning';
+
+    const severityRank = { none: 0, info: 1, warning: 2, critical: 3 } as const;
+    const activeStatus = showTrainAlert && severityRank[trainStatus.warningLevel] > severityRank[busStatus.warningLevel]
+        ? trainStatus
+        : busStatus;
+
+    const { warningLevel, message } = activeStatus;
 
     if (warningLevel === 'none') return null;
 

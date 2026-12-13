@@ -90,7 +90,7 @@ export default function TransitBoardPage({
     useDelayNotifications(departures, arrivals, favoriteIdsSet);
 
     const filteredEntries = useMemo(() => {
-        if (filter === 'all' && !searchQuery) return entries;
+        if (filter === 'all' && !searchQuery && directionFilter === 'all') return entries;
 
         const q = searchQuery ? searchQuery.toLowerCase() : '';
         const result = [];
@@ -187,9 +187,11 @@ export default function TransitBoardPage({
                     <div className="mb-6 p-3.5 bg-amber-500/10 border border-amber-500/40 rounded-lg flex items-center gap-3 text-sm text-amber-300">
                         <WifiOff className="w-4 h-4 text-amber-400 flex-shrink-0" />
                         <span className="flex-1">
-                            {trainStale
-                                ? 'Horaires TER figés : la SNCF ne répond plus, dernières données connues affichées.'
-                                : 'Horaires TER temporairement indisponibles. Les horaires et le direct des bus restent actifs.'}
+                            {trainError.message === 'REALTIME_UNAVAILABLE'
+                                ? 'Temps réel TER indisponible : horaires théoriques SNCF affichés.'
+                                : trainStale
+                                    ? 'Horaires TER figés : la SNCF ne répond plus, dernières données connues affichées.'
+                                    : 'Horaires TER temporairement indisponibles. Les horaires et le direct des bus restent actifs.'}
                         </span>
                     </div>
                 )}
@@ -276,10 +278,10 @@ export default function TransitBoardPage({
                                 <button onClick={() => setFilter('train')} className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold flex items-center gap-1 transition-all duration-200 ${filter === 'train' ? 'bg-blue-600 text-white shadow-[var(--elev-2)]' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`} aria-pressed={filter === 'train'}><Train className="w-3 h-3" /> TER</button>
                             </div>
 
-                            <div className="hidden sm:flex rounded-xl overflow-hidden border border-white/10 bg-black/40 p-0.5 gap-0.5 text-xs">
-                                <button onClick={() => setDirectionFilter('all')} className={`cursor-pointer rounded-lg px-2.5 py-1.5 font-semibold transition-all ${directionFilter === 'all' ? 'bg-white/20 text-white' : 'text-gray-400 hover:text-white'}`}>Toutes dir.</button>
-                                <button onClick={() => setDirectionFilter('clermont')} className={`cursor-pointer rounded-lg px-2.5 py-1.5 font-semibold transition-all ${directionFilter === 'clermont' ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/30' : 'text-gray-400 hover:text-white'}`}>→ Clermont/Aubière</button>
-                                <button onClick={() => setDirectionFilter('gerzat')} className={`cursor-pointer rounded-lg px-2.5 py-1.5 font-semibold transition-all ${directionFilter === 'gerzat' ? 'bg-yellow-500/25 text-yellow-300 border border-yellow-500/30' : 'text-gray-400 hover:text-white'}`}>→ Gerzat</button>
+                            <div className="flex rounded-xl overflow-hidden border border-white/10 bg-black/40 p-0.5 gap-0.5 text-xs">
+                                <button onClick={() => setDirectionFilter('all')} aria-pressed={directionFilter === 'all'} className={`cursor-pointer rounded-lg px-2.5 py-1.5 font-semibold transition-all ${directionFilter === 'all' ? 'bg-white/20 text-white' : 'text-gray-400 hover:text-white'}`}>Toutes dir.</button>
+                                <button onClick={() => setDirectionFilter('clermont')} aria-pressed={directionFilter === 'clermont'} className={`cursor-pointer rounded-lg px-2.5 py-1.5 font-semibold transition-all ${directionFilter === 'clermont' ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/30' : 'text-gray-400 hover:text-white'}`}>→ Clermont/Aubière</button>
+                                <button onClick={() => setDirectionFilter('gerzat')} aria-pressed={directionFilter === 'gerzat'} className={`cursor-pointer rounded-lg px-2.5 py-1.5 font-semibold transition-all ${directionFilter === 'gerzat' ? 'bg-yellow-500/25 text-yellow-300 border border-yellow-500/30' : 'text-gray-400 hover:text-white'}`}>→ Gerzat</button>
                             </div>
                         </div>
 
@@ -291,7 +293,7 @@ export default function TransitBoardPage({
                 </header>
 
                 <NextDepartureHero
-                    entry={filteredEntries.length > 0 ? filteredEntries[0] : null}
+                    entry={filteredEntries.find(e => !e.isCancelled) ?? filteredEntries[0] ?? null}
                     boardType={boardType}
                 />
 

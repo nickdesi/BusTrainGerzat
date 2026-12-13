@@ -55,6 +55,17 @@ enum ScheduleRelationship {
 import { fetchBinaryWithRetry } from './api-client';
 import { getNowUnix, isT2COperatingHours } from '@/utils/date';
 
+const GTFS_RT_FETCH_CONFIG = {
+    baseRetries: 1,
+    baseDelay: 300,
+    maxDelay: 1_200,
+    timeout: 4_500,
+};
+
+const GTFS_RT_CACHE_TTL_MS = 15_000;
+const GTFS_RT_STALE_FALLBACK_MAX_AGE_MS = 5 * 60_000;
+const MAX_FUTURE_CLOCK_SKEW_SECONDS = 300;
+
 /**
  * Result of a GTFS-RT Trip Updates fetch, including availability status.
  *
@@ -67,12 +78,83 @@ export interface TripUpdatesResult {
     rtAvailable: boolean;
 }
 
-/**
- * Fetch and decode GTFS-RT Trip Updates for Line E1, reporting availability.
- */
-export async function fetchTripUpdatesWithStatus(): Promise<TripUpdatesResult> {
+let cachedTripUpdates: { result: TripUpdatesResult; fetchedAtMs: number } | null = null;
+let inFlightTripUpdates: Promise<TripUpdatesResult> | null = null;
+
+/** Reset module cache (used in unit tests). */
+export function resetGtfsRtCache(): void {
+    cachedTripUpdates = null;
+    inFlightTripUpdates = null;
+}
+
+function decodeTripUpdatesFeed(
+    feedToUse: ReturnType<typeof GtfsRealtimeBindings.transit_realtime.FeedMessage.decode>
+): Map<string, RTTripUpdate> {
     const updates = new Map<string, RTTripUpdate>();
+
+    for (const entity of feedToUse.entity || []) {
+        if (!entity.tripUpdate) continue;
+        const tu = entity.tripUpdate;
+        if (!tu.trip?.routeId || !LINE_E1_ROUTE_IDS.has(tu.trip.routeId)) continue;
+
+        const tripId = tu.trip.tripId as string | undefined;
+        if (!tripId) continue;
+
+        const scheduleRelationship = tu.trip.scheduleRelationship ?? ScheduleRelationship.SCHEDULED;
+        const isAdded = scheduleRelationship === ScheduleRelationship.ADDED || scheduleRelationship === ScheduleRelationship.UNSCHEDULED;
+        let isCancelled = scheduleRelationship === ScheduleRelationship.CANCELED;
+
+        // Ghost Cancellation Check: if marked cancelled but has valid stop updates
+        if (isCancelled) {
+            const stus = tu.stopTimeUpdate || [];
+            const hasValidStops = stus.some(s => s.scheduleRelationship !== 1) && stus.length > 5;
+            if (hasValidStops) isCancelled = false;
+        }
+
+        const stopUpdates = new Map<string, RTStopUpdate>();
+        let tripDelay = 0;
+
+        for (const stu of tu.stopTimeUpdate || []) {
+            const stopId = stu.stopId as string | undefined;
+            if (!stopId) continue;
+
+            const rawArrival = stu.arrival?.time != null ? Number(stu.arrival.time) : undefined;
+            const rawDeparture = stu.departure?.time != null ? Number(stu.departure.time) : undefined;
+            const predictedArrival = rawArrival && Number.isFinite(rawArrival) && rawArrival > 0 ? rawArrival : undefined;
+            const predictedDeparture = rawDeparture && Number.isFinite(rawDeparture) && rawDeparture > 0 ? rawDeparture : undefined;
+
+            const rawDelay = stu.arrival?.delay ?? stu.departure?.delay;
+            const delay = rawDelay != null && Number.isFinite(Number(rawDelay)) ? Number(rawDelay) : 0;
+            const hasExplicitDelay = rawDelay != null && Number.isFinite(Number(rawDelay));
+            const isSkipped = stu.scheduleRelationship === 1; // SKIPPED
+
+            if (predictedArrival || predictedDeparture || isSkipped || hasExplicitDelay) {
+                const predictedTime = predictedArrival || predictedDeparture;
+                stopUpdates.set(stopId, { stopId, predictedArrival, predictedDeparture, predictedTime, delay, isSkipped });
+                if (hasExplicitDelay) {
+                    tripDelay = delay;
+                }
+            }
+        }
+
+        updates.set(tripId, {
+            tripId,
+            routeId: tu.trip.routeId || gtfsConfig.routeIds[0],
+            directionId: tu.trip.directionId ?? 0,
+            startDate: tu.trip.startDate as string | undefined,
+            isCancelled,
+            isAdded,
+            stopUpdates,
+            tripDelay
+        });
+    }
+
+    return updates;
+}
+
+async function fetchTripUpdatesUncached(): Promise<TripUpdatesResult> {
     const now = getNowUnix();
+    const nowMs = Date.now();
     const inService = isT2COperatingHours();
     const maxAge = inService ? 1800 : 86400; // Tolerate up to 30 min latency in service, 24h outside operating hours
 
@@ -81,19 +163,22 @@ export async function fetchTripUpdatesWithStatus(): Promise<TripUpdatesResult> {
 
     for (const url of GTFS_RT_TRIP_UPDATE_URLS) {
         try {
-            const buffer = await fetchBinaryWithRetry(url, {
-                next: { revalidate: 15 }
-            });
+            const buffer = await fetchBinaryWithRetry(
+                url,
+                { next: { revalidate: 15 } },
+                GTFS_RT_FETCH_CONFIG
+            );
             if (buffer && buffer.byteLength > 0) {
                 const feed = GtfsRealtimeBindings.transit_realtime.FeedMessage.decode(new Uint8Array(buffer));
-                const feedTs = Number(feed.header?.timestamp || 0);
+                const rawFeedTs = Number(feed.header?.timestamp || 0);
+                const feedTs = Number.isFinite(rawFeedTs) ? rawFeedTs : 0;
                 const age = feedTs > 0 ? (now - feedTs) : 0;
 
-                if (age <= maxAge) {
+                if (age >= -MAX_FUTURE_CLOCK_SKEW_SECONDS && age <= maxAge) {
                     feedToUse = feed;
                     break;
                 } else {
-                    gtfsLogger.warn(`GTFS-RT URL ${url} returned stale feed (age: ${age}s > maxAge: ${maxAge}s), trying next fallback...`, { url, age, maxAge });
+                    gtfsLogger.warn(`GTFS-RT URL ${url} returned stale/invalid feed (age: ${age}s, maxAge: ${maxAge}s), trying next fallback...`, { url, age, maxAge });
                     if (!fallbackFeed) {
                         fallbackFeed = feed;
                     }
@@ -109,64 +194,49 @@ export async function fetchTripUpdatesWithStatus(): Promise<TripUpdatesResult> {
             feedToUse = fallbackFeed;
         } else {
             gtfsLogger.error('Failed to fetch fresh GTFS-RT trip updates from all endpoints');
-            return { updates, rtAvailable: !inService };
+            if (
+                cachedTripUpdates &&
+                cachedTripUpdates.result.updates.size > 0 &&
+                (nowMs - cachedTripUpdates.fetchedAtMs) <= GTFS_RT_STALE_FALLBACK_MAX_AGE_MS
+            ) {
+                return {
+                    updates: cachedTripUpdates.result.updates,
+                    rtAvailable: !inService,
+                };
+            }
+            return { updates: new Map<string, RTTripUpdate>(), rtAvailable: !inService };
         }
     }
 
     try {
-        for (const entity of feedToUse.entity || []) {
-            if (!entity.tripUpdate) continue;
-            const tu = entity.tripUpdate;
-            if (!tu.trip.routeId || !LINE_E1_ROUTE_IDS.has(tu.trip.routeId)) continue;
-
-            // Allow multiple route IDs, normalize to the first one for internal consistency if needed
-            // or just keep original. Let's keep usage of config generic.
-
-            const tripId = tu.trip.tripId as string;
-            const scheduleRelationship = tu.trip.scheduleRelationship ?? ScheduleRelationship.SCHEDULED;
-            const isAdded = scheduleRelationship === ScheduleRelationship.ADDED || scheduleRelationship === ScheduleRelationship.UNSCHEDULED;
-            let isCancelled = scheduleRelationship === ScheduleRelationship.CANCELED;
-
-            // Ghost Cancellation Check: if marked cancelled but has valid stop updates
-            if (isCancelled) {
-                const stus = tu.stopTimeUpdate || [];
-                const hasValidStops = stus.some(s => s.scheduleRelationship !== 1) && stus.length > 5;
-                if (hasValidStops) isCancelled = false;
-            }
-
-            const stopUpdates = new Map<string, RTStopUpdate>();
-            let tripDelay = 0;
-
-            for (const stu of tu.stopTimeUpdate || []) {
-                const stopId = stu.stopId as string;
-                const predictedArrival = stu.arrival?.time ? Number(stu.arrival.time) : undefined;
-                const predictedDeparture = stu.departure?.time ? Number(stu.departure.time) : undefined;
-                const delay = Number(stu.arrival?.delay || stu.departure?.delay || 0);
-                const isSkipped = stu.scheduleRelationship === 1; // SKIPPED
-
-                if (predictedArrival || predictedDeparture) {
-                    const predictedTime = predictedArrival || predictedDeparture;
-                    stopUpdates.set(stopId, { stopId, predictedArrival, predictedDeparture, predictedTime, delay, isSkipped });
-                    tripDelay = delay; // Update with last known
-                }
-            }
-
-            updates.set(tripId, {
-                tripId,
-                routeId: tu.trip.routeId || gtfsConfig.routeIds[0],
-                directionId: tu.trip.directionId ?? 0,
-                startDate: tu.trip.startDate as string | undefined,
-                isCancelled,
-                isAdded,
-                stopUpdates,
-                tripDelay
-            });
-        }
+        const updates = decodeTripUpdatesFeed(feedToUse);
+        const result: TripUpdatesResult = { updates, rtAvailable: true };
+        cachedTripUpdates = { result, fetchedAtMs: nowMs };
+        return result;
     } catch (e) {
         gtfsLogger.error('Failed to parse trip updates', {}, e as Error);
-        return { updates, rtAvailable: !inService };
+        return { updates: new Map<string, RTTripUpdate>(), rtAvailable: !inService };
     }
-    return { updates, rtAvailable: true };
+}
+
+/**
+ * Fetch and decode GTFS-RT Trip Updates for Line E1, reporting availability.
+ * Uses a short in-memory cache and in-flight deduplication to avoid hammering
+ * upstream endpoints on concurrent API/SSE requests.
+ */
+export async function fetchTripUpdatesWithStatus(): Promise<TripUpdatesResult> {
+    const nowMs = Date.now();
+    if (cachedTripUpdates && (nowMs - cachedTripUpdates.fetchedAtMs) < GTFS_RT_CACHE_TTL_MS) {
+        return cachedTripUpdates.result;
+    }
+
+    if (!inFlightTripUpdates) {
+        inFlightTripUpdates = fetchTripUpdatesUncached().finally(() => {
+            inFlightTripUpdates = null;
+        });
+    }
+
+    return inFlightTripUpdates;
 }
 
 /**

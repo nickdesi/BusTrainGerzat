@@ -6,7 +6,9 @@ import { apiLogger } from '@/lib/logger';
 export const dynamic = 'force-dynamic';
 
 const HEARTBEAT_INTERVAL_MS = 25_000;
-const REFRESH_INTERVAL_MS = 120_000;
+// Push every 30s so bus GTFS-RT stays fresh; train data stays protected by its
+// 120s server cache + in-flight deduplication (0 extra SNCF quota calls).
+const REFRESH_INTERVAL_MS = 30_000;
 
 export async function GET(request: Request) {
     // 1. Basic Rate Limiting (Max 10 new SSE connections per minute per IP)
@@ -65,16 +67,33 @@ export async function GET(request: Request) {
 
     const sendUpdate = async () => {
         try {
-            const [busData, trainData] = await Promise.all([
+            const [busSettled, trainSettled] = await Promise.allSettled([
                 getBusData(),
                 getTrainData(),
             ]);
 
-            send(`data: ${JSON.stringify({
-                bus: busData,
-                train: trainData,
-                timestamp: Date.now(),
-            })}\n\n`);
+            const payload: Record<string, unknown> = { timestamp: Date.now() };
+            let hasAnyData = false;
+
+            if (busSettled.status === 'fulfilled') {
+                payload.bus = busSettled.value;
+                hasAnyData = true;
+            } else {
+                apiLogger.error('SSE Bus Error', undefined, busSettled.reason instanceof Error ? busSettled.reason : new Error(String(busSettled.reason)));
+            }
+
+            if (trainSettled.status === 'fulfilled') {
+                payload.train = trainSettled.value;
+                hasAnyData = true;
+            } else {
+                apiLogger.error('SSE Train Error', undefined, trainSettled.reason instanceof Error ? trainSettled.reason : new Error(String(trainSettled.reason)));
+            }
+
+            if (hasAnyData) {
+                send(`data: ${JSON.stringify(payload)}\n\n`);
+            } else {
+                send(`event: transport-error\ndata: ${JSON.stringify({ message: 'Unable to refresh transport data' })}\n\n`);
+            }
         } catch (error) {
             apiLogger.error('SSE Error', undefined, error instanceof Error ? error : new Error(String(error)));
             send(`event: transport-error\ndata: ${JSON.stringify({ message: 'Unable to refresh transport data' })}\n\n`);

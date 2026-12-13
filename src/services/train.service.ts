@@ -163,15 +163,24 @@ function processSncfDeparture(dep: SncfDeparture, originsMap: Map<string, string
 // SNCF API has a 5000 req/day limit. At 2 min cache with 2 calls per refresh:
 // (24*60*60)/120 * 2 = 1440 calls/day - safely under the limit
 const CACHE_TTL_MS = 120000; // 2 minutes cache
+const FAILURE_COOLDOWN_MS = 30_000;
+const RATE_LIMIT_COOLDOWN_MS = 60_000;
+const STALE_PAST_GRACE_SECONDS = 300;
 const INCLUDE_DEBUG = process.env.NODE_ENV !== 'production';
 export type TrainDataResponse = { updates: TrainUpdate[], timestamp: number, error?: string, stale?: boolean, debug?: Record<string, unknown> };
 let cachedResponse: { updates: TrainUpdate[], timestamp: number, debug?: Record<string, unknown> } | null = null;
 let cacheExpiry = 0;
+let nextRetryAt = 0;
+let inFlightTrainRequest: Promise<TrainDataResponse> | null = null;
 /** True when the last SNCF query failed (network, 429 or upstream error). */
 let lastFetchFailed = false;
 
-function buildCachedTrainResponse(reason: 'rateLimited' | 'fetchFailed'): TrainDataResponse | null {
+function buildCachedTrainResponse(reason: 'rateLimited' | 'fetchFailed' | 'cooldown', nowSec = Math.floor(Date.now() / 1000)): TrainDataResponse | null {
     if (!cachedResponse) return null;
+
+    const upcomingUpdates = cachedResponse.updates
+        .filter(update => Number(update.departure.time) > nowSec - STALE_PAST_GRACE_SECONDS)
+        .map(update => ({ ...update, isRealtime: false }));
 
     return stripProductionDebug({
         ...cachedResponse,
@@ -180,7 +189,7 @@ function buildCachedTrainResponse(reason: 'rateLimited' | 'fetchFailed'): TrainD
         // with green "live" icons and no explanation.
         stale: true,
         error: 'STALE_CACHE',
-        updates: cachedResponse.updates.map(update => ({ ...update, isRealtime: false })),
+        updates: upcomingUpdates,
         debug: {
             ...cachedResponse.debug,
             cached: true,
@@ -297,19 +306,18 @@ export function getTrainFreshnessStatus(): TrainFreshnessStatus {
     });
 }
 
-export async function getTrainData(): Promise<TrainDataResponse> {
+function isExplicitlyCancelled(dep: SncfDeparture): boolean {
+    return (
+        dep.stop_date_time.data_freshness === 'deleted' ||
+        dep.display_informations.commercial_mode === 'Supprimé' ||
+        dep.display_informations.physical_mode === 'Cancelled'
+    );
+}
+
+async function fetchAndReconcileTrainData(): Promise<TrainDataResponse> {
     try {
         const now = Math.floor(Date.now() / 1000);
         const nowMs = Date.now();
-
-        // Return cached response if still valid
-        if (cachedResponse && nowMs < cacheExpiry) {
-            return stripProductionDebug({ ...cachedResponse, debug: { ...cachedResponse.debug, cached: true } });
-        }
-
-        if (!SNCF_API_KEY) {
-            return { updates: [], timestamp: now, error: 'SNCF_API_KEY_MISSING' };
-        }
 
         const authHeader = `Basic ${Buffer.from(SNCF_API_KEY + ':').toString('base64')}`;
         const fetchOptions = {
@@ -317,37 +325,49 @@ export async function getTrainData(): Promise<TrainDataResponse> {
             cache: 'no-store' as RequestCache
         };
 
-        // 1. Fetch BOTH Base Schedule (Theory) and Realtime Data in parallel
-        // fetchWithRetry handles 429 internally with backoff
-        // If it still fails with 429 after retries, it throws ApiError
-        let realtimeDataRaw: unknown = null;
-        let baseDataRaw: unknown = null;
+        // 1. Fetch BOTH Base Schedule (Theory) and Realtime Data in parallel with partial-degradation support
+        const [realtimeSettled, baseSettled] = await Promise.allSettled([
+            fetchWithRetry(`https://api.sncf.com/v1/coverage/sncf/stop_areas/${GERZAT_STOP_AREA}/departures?count=30&data_freshness=realtime`, fetchOptions, SNCF_FETCH_CONFIG),
+            fetchWithRetry(`https://api.sncf.com/v1/coverage/sncf/stop_areas/${GERZAT_STOP_AREA}/departures?count=30&data_freshness=base_schedule`, fetchOptions, SNCF_FETCH_CONFIG),
+        ]);
 
-        try {
-            [realtimeDataRaw, baseDataRaw] = await Promise.all([
-                fetchWithRetry(`https://api.sncf.com/v1/coverage/sncf/stop_areas/${GERZAT_STOP_AREA}/departures?count=30&data_freshness=realtime`, fetchOptions, SNCF_FETCH_CONFIG),
-                fetchWithRetry(`https://api.sncf.com/v1/coverage/sncf/stop_areas/${GERZAT_STOP_AREA}/departures?count=30&data_freshness=base_schedule`, fetchOptions, SNCF_FETCH_CONFIG),
-            ]);
-        } catch (err) {
-            if (err instanceof ApiError && err.status === 429) {
-                lastFetchFailed = true;
-                const cached = buildCachedTrainResponse('rateLimited');
+        const realtimeResult = realtimeSettled.status === 'fulfilled'
+            ? SncfApiResponseSchema.safeParse(realtimeSettled.value)
+            : null;
+        const baseResult = baseSettled.status === 'fulfilled'
+            ? SncfApiResponseSchema.safeParse(baseSettled.value)
+            : null;
+
+        const realtimeData = realtimeResult?.success ? realtimeResult.data : null;
+        const baseData = baseResult?.success ? baseResult.data : null;
+
+        // If BOTH feeds failed or drifted, fall back to stale cache or return error
+        if (!realtimeData && !baseData) {
+            const firstErr = realtimeSettled.status === 'rejected'
+                ? realtimeSettled.reason
+                : (baseSettled.status === 'rejected' ? baseSettled.reason : null);
+
+            const isRateLimited =
+                (realtimeSettled.status === 'rejected' && realtimeSettled.reason instanceof ApiError && realtimeSettled.reason.status === 429) ||
+                (baseSettled.status === 'rejected' && baseSettled.reason instanceof ApiError && baseSettled.reason.status === 429);
+
+            lastFetchFailed = true;
+            nextRetryAt = nowMs + (isRateLimited ? RATE_LIMIT_COOLDOWN_MS : FAILURE_COOLDOWN_MS);
+
+            if (isRateLimited) {
+                const cached = buildCachedTrainResponse('rateLimited', now);
                 if (cached) return cached;
-
-                return stripProductionDebug({ updates: [], timestamp: now, error: 'RATE_LIMITED', debug: { error: err.message } });
+                return stripProductionDebug({
+                    updates: [],
+                    timestamp: now,
+                    error: 'RATE_LIMITED',
+                    debug: { error: firstErr instanceof Error ? firstErr.message : 'Rate limited' }
+                });
             }
-            throw err; // Re-throw other errors to outer catch
-        }
 
-        // Parse and validate API responses with Zod.
-        // A 200 with an unexpected body (schema/referential drift) must not be
-        // mistaken for "no trains": that cached an empty result and destroyed
-        // the last good snapshot. Fail like a transport error so the
-        // stale-cache path and the UI warning run instead.
-        const baseResult = SncfApiResponseSchema.safeParse(baseDataRaw);
-        const realtimeResult = SncfApiResponseSchema.safeParse(realtimeDataRaw);
-
-        if (!baseResult.success || !realtimeResult.success) {
+            if (firstErr instanceof Error) {
+                throw firstErr;
+            }
             throw new ApiError(
                 'Unexpected SNCF departures payload (schema mismatch)',
                 undefined,
@@ -355,9 +375,6 @@ export async function getTrainData(): Promise<TrainDataResponse> {
                 false
             );
         }
-
-        const baseData = baseResult.data;
-        const realtimeData = realtimeResult.data;
 
         // ⚡ Bolt: Pre-compute origins Map for O(1) lookups inside the departures loop
         const originsMap = new Map<string, string>();
@@ -399,7 +416,7 @@ export async function getTrainData(): Promise<TrainDataResponse> {
         const updates: TrainUpdate[] = [];
         const processedTripIds = new Set<string>();
 
-        // 3. Reconcile: Iterate over Base Schedule (The Truth of what SHOULD exist)
+        // 3. Reconcile: Iterate over Base Schedule (when available)
         if (baseData?.departures) {
             for (const baseDep of baseData.departures) {
                 const { vehicleJourneyId: journeyId } = extractSncfLinks(baseDep.links);
@@ -419,29 +436,27 @@ export async function getTrainData(): Promise<TrainDataResponse> {
                 // Scenario A: Train exists in Realtime -> Use Realtime data
                 if (realtimeDep) {
                     finalDep = realtimeDep;
-                    isRealtime = true;
-                    // Check explicit cancellation in realtime data
-                    isCancelled =
-                        realtimeDep.stop_date_time.data_freshness === 'deleted' ||
-                        realtimeDep.display_informations.commercial_mode === 'Supprimé' ||
-                        realtimeDep.display_informations.physical_mode === 'Cancelled';
+                    isCancelled = isExplicitlyCancelled(realtimeDep);
 
                     const time = parseParisTime(realtimeDep.stop_date_time.departure_date_time);
                     const base = parseParisTime(realtimeDep.stop_date_time.base_departure_date_time);
                     delay = isValidUnixTimestamp(time) && isValidUnixTimestamp(base)
                         ? clampTrainDelay(time - base)
                         : 0;
+
+                    // Navitia can return far-future departures in the realtime endpoint
+                    // with data_freshness === 'base_schedule': only mark live when SNCF
+                    // actually reports realtime freshness or a computed delay.
+                    isRealtime = realtimeDep.stop_date_time.data_freshness !== 'base_schedule' || delay !== 0;
                 }
-                // Scenario B: Train MISSING from Realtime -> Infer Status
+                // Scenario B: Train MISSING from Realtime -> Infer Status (only when realtime feed succeeded)
                 else {
-                    // Check if explicit cancellation in Base (rare but possible)
-                    if (baseDep.stop_date_time.data_freshness === 'deleted' || baseDep.display_informations.commercial_mode === 'Supprimé') {
+                    if (isExplicitlyCancelled(baseDep)) {
                         isCancelled = true;
                     }
                     // INFERENCE LOGIC:
-                    // If we have a valid realtime window, and this train enters that window but is missing -> It's likely cancelled.
-                    // If it's outside the window (e.g. earlier morning trains that scroll off, or later trains not yet loaded) -> It's likely just "No Data" / Theoretical.
-                    else if (minRealtimeTime !== Infinity && maxRealtimeTime !== -Infinity) {
+                    // Only infer cancellations when the realtime feed itself was fetched and valid.
+                    else if (realtimeData && minRealtimeTime !== Infinity && maxRealtimeTime !== -Infinity) {
                         if (baseTime >= minRealtimeTime && baseTime <= maxRealtimeTime) {
                             isCancelled = true; // Was supposed to be here, but is gone. Deleted.
                         } else {
@@ -450,7 +465,7 @@ export async function getTrainData(): Promise<TrainDataResponse> {
                             isCancelled = false;
                         }
                     } else {
-                        // No realtime data at all? Default to theoretical.
+                        // No realtime data available: default to theoretical.
                         isCancelled = false;
                     }
                 }
@@ -461,8 +476,6 @@ export async function getTrainData(): Promise<TrainDataResponse> {
                 processed.departure.delay = processed.delay;
                 processed.arrival.delay = processed.delay;
 
-                // If theoretical (no realtime match and not cancelled), explicitly mark as not realtime
-                // This will show the "offline" or "theoretical" icon in UI
                 if (!isRealtime && !isCancelled) {
                     processed.isRealtime = false;
                 }
@@ -474,19 +487,25 @@ export async function getTrainData(): Promise<TrainDataResponse> {
             }
         }
 
-        // 4. Add any "extra" trains from Realtime that weren't in Base Schedule (e.g. added trains)
+        // 4. Add any "extra" trains from Realtime that weren't in Base Schedule
+        // (also handles the partial-degradation case where only the realtime feed succeeded)
         if (realtimeData?.departures) {
             for (const rtDep of realtimeData.departures) {
                 const { vehicleJourneyId: journeyId } = extractSncfLinks(rtDep.links);
 
                 if (journeyId && !processedTripIds.has(journeyId)) {
-                    // This is an unexpected extra train
-                    const processed = processSncfDeparture(rtDep, originsMap, true, journeyId);
-                    // Check explicit cancellation
-                    processed.isCancelled =
-                        rtDep.stop_date_time.data_freshness === 'deleted' ||
-                        rtDep.display_informations.commercial_mode === 'Supprimé' ||
-                        rtDep.display_informations.physical_mode === 'Cancelled';
+                    const time = parseParisTime(rtDep.stop_date_time.departure_date_time);
+                    const base = parseParisTime(rtDep.stop_date_time.base_departure_date_time);
+                    const delay = isValidUnixTimestamp(time) && isValidUnixTimestamp(base)
+                        ? clampTrainDelay(time - base)
+                        : 0;
+                    const isLive = rtDep.stop_date_time.data_freshness !== 'base_schedule' || delay !== 0;
+
+                    const processed = processSncfDeparture(rtDep, originsMap, isLive, journeyId);
+                    processed.isCancelled = isExplicitlyCancelled(rtDep);
+                    processed.delay = delay;
+                    processed.departure.delay = delay;
+                    processed.arrival.delay = delay;
 
                     // Filter past trains (keep recent past 60s)
                     if (Number(processed.departure.time) > now - 60) {
@@ -498,20 +517,73 @@ export async function getTrainData(): Promise<TrainDataResponse> {
 
         updates.sort((a, b) => Number(a.departure.time) - Number(b.departure.time));
 
-        // Update cache
-        const result = { updates: updates, timestamp: now, debug: { baseCount: baseData?.departures?.length ?? 0, realtimeCount: realtimeData?.departures?.length ?? 0 } };
+        const partialFeed = !baseData ? 'realtime_only' : (!realtimeData ? 'base_only' : undefined);
+
+        // Update cache (shorter TTL if partial so we recover full reconciliation faster)
+        const result: { updates: TrainUpdate[]; timestamp: number; debug?: Record<string, unknown> } = {
+            updates,
+            timestamp: now,
+            debug: {
+                baseCount: baseData?.departures?.length ?? 0,
+                realtimeCount: realtimeData?.departures?.length ?? 0,
+                ...(partialFeed ? { partialFeed } : {}),
+            },
+        };
         cachedResponse = result;
-        cacheExpiry = Date.now() + CACHE_TTL_MS;
-        lastFetchFailed = false;
+        cacheExpiry = Date.now() + (partialFeed ? Math.floor(CACHE_TTL_MS / 2) : CACHE_TTL_MS);
+        nextRetryAt = 0;
+        lastFetchFailed = partialFeed === 'base_only';
+
+        if (partialFeed === 'base_only') {
+            return stripProductionDebug({
+                ...result,
+                stale: true,
+                error: 'REALTIME_UNAVAILABLE',
+            });
+        }
 
         return stripProductionDebug(result);
     } catch (e) {
         apiLogger.error('getTrainData error', undefined, e instanceof Error ? e : new Error(String(e)));
 
         lastFetchFailed = true;
+        const nowMs = Date.now();
+        if (nextRetryAt <= nowMs) {
+            nextRetryAt = nowMs + FAILURE_COOLDOWN_MS;
+        }
+
         const cached = buildCachedTrainResponse('fetchFailed');
         if (cached) return cached;
 
-        return { updates: [], timestamp: Math.floor(Date.now() / 1000), error: 'FETCH_FAILED' };
+        return { updates: [], timestamp: Math.floor(nowMs / 1000), error: 'FETCH_FAILED' };
     }
+}
+
+export async function getTrainData(): Promise<TrainDataResponse> {
+    const now = Math.floor(Date.now() / 1000);
+    const nowMs = Date.now();
+
+    // Return cached response if still valid
+    if (cachedResponse && nowMs < cacheExpiry) {
+        return stripProductionDebug({ ...cachedResponse, debug: { ...cachedResponse.debug, cached: true } });
+    }
+
+    if (!SNCF_API_KEY) {
+        return { updates: [], timestamp: now, error: 'SNCF_API_KEY_MISSING' };
+    }
+
+    // Respect short cooldown after upstream failure / 429 to avoid hammering SNCF
+    if (nextRetryAt > nowMs) {
+        const cached = buildCachedTrainResponse('cooldown', now);
+        if (cached) return cached;
+    }
+
+    // Deduplicate concurrent refreshes (thundering-herd protection for SNCF quota)
+    if (!inFlightTrainRequest) {
+        inFlightTrainRequest = fetchAndReconcileTrainData().finally(() => {
+            inFlightTrainRequest = null;
+        });
+    }
+
+    return inFlightTrainRequest;
 }

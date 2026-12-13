@@ -261,8 +261,9 @@ export default function BusMap({ showStops = true }: BusMapProps) {
             {/* Status indicator - HUD Style */}
             <MapStatus
                 isLoading={vehiclesLoading}
-                vehicleCount={vehicleData?.count || 0}
+                vehicleCount={vehicleMarkers.length}
                 isFetching={isFetching}
+                hasRealtime={vehicleData?.hasRealtime ?? false}
             />
 
         </div>

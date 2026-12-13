@@ -345,6 +345,8 @@ export async function getBusData(): Promise<{ updates: BusUpdate[], timestamp: n
             }
         }
 
+        const todayParisDate = getParisDateString();
+
         // Single-pass filtering and mapping to prevent multiple O(N) array allocations
         const combinedUpdates: BusUpdate[] = [];
 
@@ -357,6 +359,7 @@ export async function getBusData(): Promise<{ updates: BusUpdate[], timestamp: n
 
             // Try exact match first, then fuzzy pattern match
             let rtTrip = realtimeUpdates.get(item.tripId);
+            const matchedExactTripId = Boolean(rtTrip);
             if (!rtTrip) {
                 const pattern = extractTripPattern(item.tripId);
                 rtTrip = rtByPattern.get(pattern);
@@ -380,9 +383,21 @@ export async function getBusData(): Promise<{ updates: BusUpdate[], timestamp: n
                     shouldApplyRT = shouldApplyRealtimeUpdate(rtStartDate, staticDate, 0, item.arrival);
                 } else {
                     // Fallback: check timestamp of ANY available stop update for this trip
-                    const firstStopUpdate = rtTrip.stops.values().next().value;
-                    const rtTime = firstStopUpdate?.arrival?.time ?? firstStopUpdate?.departure?.time ?? 0;
-                    shouldApplyRT = shouldApplyRealtimeUpdate(rtStartDate, staticDate, rtTime, item.arrival);
+                    let rtTime = 0;
+                    for (const s of rtTrip.stops.values()) {
+                        const candidate = s.arrival?.time ?? s.departure?.time ?? 0;
+                        if (isValidUnixTimestamp(candidate)) {
+                            rtTime = candidate;
+                            break;
+                        }
+                    }
+
+                    if (rtTime > 0) {
+                        shouldApplyRT = shouldApplyRealtimeUpdate(rtStartDate, staticDate, rtTime, item.arrival);
+                    } else if (matchedExactTripId && staticDate === todayParisDate) {
+                        // Delay-only or SKIPPED stop updates carry no absolute timestamp
+                        shouldApplyRT = true;
+                    }
                 }
 
                 if (shouldApplyRT) {
@@ -399,6 +414,8 @@ export async function getBusData(): Promise<{ updates: BusUpdate[], timestamp: n
                             arrival = rtArrivalTime;
                         } else if (isValidUnixTimestamp(rtDepartureTime)) {
                             arrival = rtDepartureTime;
+                        } else if (Number.isFinite(rtStop.delay) && rtStop.delay !== 0) {
+                            arrival = item.arrival + rtStop.delay;
                         }
 
                         if (isValidUnixTimestamp(rtDepartureTime)) {
@@ -406,6 +423,8 @@ export async function getBusData(): Promise<{ updates: BusUpdate[], timestamp: n
                         } else if (isValidUnixTimestamp(rtArrivalTime)) {
                             const dwell = item.departure - item.arrival;
                             departure = rtArrivalTime + (dwell > 0 ? dwell : 0);
+                        } else if (Number.isFinite(rtStop.delay) && rtStop.delay !== 0) {
+                            departure = item.departure + rtStop.delay;
                         }
 
                         delay = getEffectiveDelay(rtStop.delay, arrival, item.arrival);
@@ -459,6 +478,12 @@ export async function getBusData(): Promise<{ updates: BusUpdate[], timestamp: n
         return { updates: nextBuses, timestamp: now, rtAvailable: finalRtAvailable };
     } catch (error) {
         apiLogger.error('getBusData error', undefined, error instanceof Error ? error : new Error(String(error)));
+        try {
+            const fallback = await getT2CItinerariesRealtime();
+            if (fallback.updates.length > 0) return fallback;
+        } catch {
+            // Fall through to empty degraded response
+        }
         return { updates: [], timestamp: Math.floor(Date.now() / 1000), rtAvailable: false };
     }
 }

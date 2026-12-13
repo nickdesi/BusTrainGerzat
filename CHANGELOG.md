@@ -1,5 +1,21 @@
 # Changelog
 
+## [4.2.0] - 2026-12-13
+
+### 🛡️ Robustesse & Temps Réel (Bus T2C & Trains SNCF)
+
+- **GTFS-RT Bus (`src/lib/gtfs-rt.ts`)** : failover rapide borné (timeout 4,5 s, 1 retry par endpoint), cache mémoire 15 s avec déduplication in-flight, rejet des horodatages aberrants dans le futur, et fallback court (< 5 min) sur le dernier snapshot valide (`rtAvailable: false`) en cas de coupure temporaire.
+- **Fidélité GTFS-RT & Fallback T2C (`src/services/bus.service.ts`, `src/services/t2c-itineraries.service.ts`)** : prise en compte des arrêts `SKIPPED` sans timestamp et des mises à jour `delay`-only ; fallback T2C borné via `fetchWithRetry` (timeout 5 s) et marquage `isRealtime: false` pour le secours théorique du lendemain.
+- **Service Trains SNCF (`src/services/train.service.ts`)** : dégradation partielle via `Promise.allSettled` (service maintenu si seul `realtime` ou seul `base_schedule` répond), déduplication in-flight pour protéger le quota SNCF, cooldown anti-martelage (30 s sur erreur / 60 s sur 429), filtrage des trains partis > 5 min dans le cache stale, et respect exact de `data_freshness: 'base_schedule'`.
+- **Flux SSE & Reconnexion Client (`src/app/api/stream/route.ts`, `src/hooks/useDepartures.ts`, `src/hooks/useBusData.ts`)** : rafraîchissement SSE toutes les 30 s (sans appel SNCF supplémentaire), isolation bus/train via `Promise.allSettled`, backoff exponentiel (3 s → 30 s), reprise immédiate sur `online`/`visibilitychange`, et polling de secours 30 s côté bus en cas d'erreur.
+
+### 🎨 Correctifs d'interface
+
+- **Filtre de direction (`src/app/app/TransitBoardPage.tsx`)** : correction du court-circuit lorsque le filtre transport est sur *TOUS*, accessibilité `aria-pressed` et visibilité sur mobile.
+- **Hero prochain départ (`src/components/NextDepartureHero.tsx`)** : ignore les départs annulés si un suivant existe (affiche `ANNULÉ` sinon), supprime le double préfixe « Quai Arrêt… », et aligne l'arrondi des retards (`Math.floor`) sur `StatusDisplay`.
+- **Bandeaux d'état (`src/app/app/TransitBoardPage.tsx`, `src/components/DataFreshnessWarning.tsx`)** : message dédié pour `REALTIME_UNAVAILABLE` et prise en compte des alertes de fraîcheur train.
+- **Carte temps réel (`src/components/BusMap.tsx`, `src/components/map/MapStatus.tsx`)** : badge `THÉORIQUE` lorsque `hasRealtime` est faux et compteur calé sur les bus visibles après filtrage de direction.
+
 ## [3.7.3] - 2026-04-30
 
 ### 🔒 Sécurité & robustesse

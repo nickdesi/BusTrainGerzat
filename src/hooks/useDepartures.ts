@@ -40,6 +40,15 @@ export function useDepartures() {
 
     useEffect(() => {
         let isDisposed = false;
+        let reconnectAttempt = 0;
+
+        const scheduleReconnect = () => {
+            if (isDisposed) return;
+            const delayMs = Math.min(30_000, 3_000 * Math.pow(2, reconnectAttempt));
+            reconnectAttempt = Math.min(reconnectAttempt + 1, 5);
+            if (retryTimeoutRef.current) clearTimeout(retryTimeoutRef.current);
+            retryTimeoutRef.current = setTimeout(connectSSE, delayMs);
+        };
 
         const connectSSE = () => {
             if (isDisposed) return;
@@ -53,6 +62,7 @@ export function useDepartures() {
             });
 
             eventSource.onmessage = (event) => {
+                reconnectAttempt = 0;
                 try {
                     const payload = JSON.parse(event.data) as TransportStreamPayload;
 
@@ -73,20 +83,35 @@ export function useDepartures() {
                     eventSourceRef.current = null;
                 }
 
-                if (isDisposed) return;
-
-                // Retry connection after 5 seconds without triggering the Next.js console overlay.
-                if (retryTimeoutRef.current) clearTimeout(retryTimeoutRef.current);
-                retryTimeoutRef.current = setTimeout(connectSSE, 5000);
+                scheduleReconnect();
             };
 
             return eventSource;
         };
 
+        const handleResume = () => {
+            if (isDisposed) return;
+            if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+            reconnectAttempt = 0;
+            if (!eventSourceRef.current || eventSourceRef.current.readyState === EventSource.CLOSED) {
+                if (retryTimeoutRef.current) {
+                    clearTimeout(retryTimeoutRef.current);
+                    retryTimeoutRef.current = null;
+                }
+                connectSSE();
+            }
+            queryClient.invalidateQueries({ queryKey: ['bus-realtime'] });
+            queryClient.invalidateQueries({ queryKey: ['train-realtime'] });
+        };
+
         connectSSE();
+        window.addEventListener('online', handleResume);
+        document.addEventListener('visibilitychange', handleResume);
 
         return () => {
             isDisposed = true;
+            window.removeEventListener('online', handleResume);
+            document.removeEventListener('visibilitychange', handleResume);
             eventSourceRef.current?.close();
             eventSourceRef.current = null;
             if (retryTimeoutRef.current) {

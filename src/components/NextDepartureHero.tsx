@@ -66,8 +66,13 @@ export default function NextDepartureHero({ entry, boardType }: NextDepartureHer
                 : `Départ prévu à ${formatTime(entry.departureTime)}`)
             : `Passage prévu à ${formatTime(entry.departureTime)}`;
 
+    const delayMinutes = Math.floor(Math.abs(entry.delay) / 60);
+    const platformLabel = entry.platform
+        ? (/^(quai|arrêt)\b/i.test(entry.platform) ? entry.platform : `Quai ${entry.platform}`)
+        : null;
+
     return (
-        <div className={`relative mb-6 overflow-hidden rounded-2xl border ${borderColor} bg-gradient-to-br ${bgGradient} p-4 md:p-6 shadow-2xl ${shadowColor} backdrop-blur-xl ring-1 ${glowRing} transition-all duration-300`}>
+        <div className={`relative mb-6 overflow-hidden rounded-2xl border ${entry.isCancelled ? 'border-red-500/30' : borderColor} bg-gradient-to-br ${bgGradient} p-4 md:p-6 shadow-2xl ${shadowColor} backdrop-blur-xl ring-1 ${glowRing} transition-all duration-300`}>
             {/* Background aura */}
             <div className={`pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full ${isBus ? 'bg-yellow-400/15' : 'bg-blue-400/15'} blur-3xl`} aria-hidden="true" />
 
@@ -86,7 +91,11 @@ export default function NextDepartureHero({ entry, boardType }: NextDepartureHer
                             <span className="font-mono text-xs font-black text-white px-2 py-0.5 rounded-md bg-white/10">
                                 {isBus ? `LIGNE ${entry.line}` : entry.line}
                             </span>
-                            {entry.isRealtime && (
+                            {entry.isCancelled ? (
+                                <span className="inline-flex items-center gap-1 text-[10px] font-black text-red-400 bg-red-500/15 px-2 py-0.5 rounded-full border border-red-500/30">
+                                    ANNULÉ
+                                </span>
+                            ) : entry.isRealtime && (
                                 <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded-full border border-emerald-500/30">
                                     <span className="relative flex h-1.5 w-1.5">
                                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -102,13 +111,13 @@ export default function NextDepartureHero({ entry, boardType }: NextDepartureHer
                             <span className="truncate max-w-[280px] sm:max-w-md md:max-w-lg">{location}</span>
                         </h2>
 
-                        {entry.platform && (
+                        {platformLabel && (
                             <p className="mt-1 flex items-center gap-1.5 text-xs text-gray-400">
                                 <MapPin className="h-3 w-3 text-gray-400" />
-                                <span>Quai {entry.platform}</span>
-                                {entry.delay !== 0 && (
-                                    <span className={`ml-1 font-bold ${entry.delay > 0 ? 'text-amber-400' : 'text-emerald-400'}`}>
-                                        ({entry.delay > 0 ? `+${Math.round(entry.delay / 60)} min` : 'Avance'})
+                                <span>{platformLabel}</span>
+                                {!entry.isCancelled && delayMinutes > 0 && (
+                                    <span className={`ml-1 font-bold ${entry.delay > 0 ? 'text-amber-400' : 'text-cyan-400'}`}>
+                                        ({entry.delay > 0 ? `+${delayMinutes} min` : `-${delayMinutes} min`})
                                     </span>
                                 )}
                             </p>
@@ -118,8 +127,8 @@ export default function NextDepartureHero({ entry, boardType }: NextDepartureHer
 
                 {/* Right: Big Countdown */}
                 <div className="flex sm:flex-col items-center sm:items-end justify-between border-t border-white/10 pt-3 sm:border-0 sm:pt-0">
-                    <div className={`text-2xl sm:text-3xl md:text-4xl font-black tracking-tight tabular-nums ${countdown.isImminent ? accentColor : 'text-white'}`}>
-                        {countdown.text}
+                    <div className={`text-2xl sm:text-3xl md:text-4xl font-black tracking-tight tabular-nums ${entry.isCancelled ? 'text-red-400' : countdown.isImminent ? accentColor : 'text-white'}`}>
+                        {entry.isCancelled ? 'Supprimé' : countdown.text}
                     </div>
                     <div className="flex items-center gap-1 text-xs text-gray-400 font-medium">
                         <Clock className="h-3 w-3" />
