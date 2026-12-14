@@ -195,9 +195,7 @@ export default function BusMap({ showStops = true, focusedTarget = null }: BusMa
     const visiblePrimaryShape = routeDirection === '1' ? direction1Shape : direction0Shape;
     const visibleSecondaryShape = routeDirection === 'all' ? direction1Shape : undefined;
     const visibleBranchShapes = routeDirection === 'all' ? lineData?.shapes.branches : undefined;
-    const tileUrl = isDarkMode
-        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-        : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+    const tileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
     if (lineLoading) {
         return <BusMapSkeleton />;

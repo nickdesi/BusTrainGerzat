@@ -450,11 +450,12 @@ summary {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-/* Native dark tiles (CartoDB Dark Matter) need no CSS invert filter */
+/* OpenStreetMap tile theme filter (preserves vector overlays & markers) */
 .map-dark .leaflet-tile-pane,
 .transit-map.map-dark .leaflet-tile-pane,
 .leaflet-tile-pane.map-tiles-dark {
-  filter: none;
+  filter: invert(95%) hue-rotate(190deg) brightness(75%) contrast(115%) saturate(20%);
+  transition: filter 0.3s ease;
 }
 
 .map-light .leaflet-tile-pane,
