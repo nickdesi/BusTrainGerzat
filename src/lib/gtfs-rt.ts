@@ -165,7 +165,7 @@ async function fetchTripUpdatesUncached(): Promise<TripUpdatesResult> {
         try {
             const buffer = await fetchBinaryWithRetry(
                 url,
-                { next: { revalidate: 15 } },
+                { cache: 'no-store' },
                 GTFS_RT_FETCH_CONFIG
             );
             if (buffer && buffer.byteLength > 0) {
@@ -266,9 +266,9 @@ export async function fetchVehiclePositions(): Promise<Map<string, RTVehiclePosi
     }
 
     try {
-        // Use fetchBinaryWithRetry for resilience
+        // Use fetchBinaryWithRetry for resilience (bypass Next.js Data Cache to avoid stale-while-revalidate feeds)
         const buffer = await fetchBinaryWithRetry(GTFS_RT_VEHICLE_POSITION_URL, {
-            next: { revalidate: 15 }
+            cache: 'no-store',
         });
 
         const feed = GtfsRealtimeBindings.transit_realtime.FeedMessage.decode(new Uint8Array(buffer));

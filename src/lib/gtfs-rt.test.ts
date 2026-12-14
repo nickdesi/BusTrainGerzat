@@ -43,8 +43,9 @@ describe('gtfs-rt fetchTripUpdatesWithStatus', () => {
             ],
         });
 
+        const fetchBinaryWithRetry = jest.fn().mockResolvedValue(buffer);
         jest.doMock('./api-client', () => ({
-            fetchBinaryWithRetry: jest.fn().mockResolvedValue(buffer),
+            fetchBinaryWithRetry,
         }));
         jest.doMock('@/utils/date', () => ({
             getNowUnix: () => now,
@@ -56,6 +57,11 @@ describe('gtfs-rt fetchTripUpdatesWithStatus', () => {
 
         const result = await fetchTripUpdatesWithStatus();
         expect(result.rtAvailable).toBe(true);
+        expect(fetchBinaryWithRetry).toHaveBeenCalledWith(
+            expect.any(String),
+            { cache: 'no-store' },
+            expect.any(Object)
+        );
 
         const trip = result.updates.get('trip-1');
         expect(trip).toBeDefined();

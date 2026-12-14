@@ -23,7 +23,10 @@ export function useBusData() {
     return useQuery<BusDataResponse>({
         queryKey: ['bus-realtime'],
         queryFn: fetchBusData,
-        refetchInterval: (query) => (query.state.status === 'error' ? 30_000 : false),
+        refetchInterval: (query) =>
+            query.state.status === 'error' || query.state.data?.rtAvailable === false
+                ? 30_000
+                : false,
         refetchOnWindowFocus: false,
     });
 }
