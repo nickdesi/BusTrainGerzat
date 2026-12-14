@@ -1,18 +1,8 @@
 'use client';
 
 import { memo } from 'react';
-import dynamic from 'next/dynamic';
+import { CircleMarker, Popup } from 'react-leaflet';
 import { Stop } from '@/hooks/useLineE1Data';
-
-// Dynamically import react-leaflet components to avoid SSR/hydration issues
-const CircleMarker = dynamic(
-    () => import('react-leaflet').then((mod) => mod.CircleMarker),
-    { ssr: false }
-);
-const Popup = dynamic(
-    () => import('react-leaflet').then((mod) => mod.Popup),
-    { ssr: false }
-);
 
 interface StopMarkerProps {
     stop: Stop;

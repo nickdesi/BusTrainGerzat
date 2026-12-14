@@ -4,13 +4,14 @@ import { useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useLineE1Data, Stop } from '@/hooks/useLineE1Data';
 import { useVehiclePositions, VehiclePosition } from '@/hooks/useVehiclePositions';
-import { AlertCircle, Crosshair } from 'lucide-react';
+import { AlertCircle, Crosshair, LocateFixed, Maximize2 } from 'lucide-react';
 import StopMarker from './StopMarker';
 import BusMarker from './BusMarker';
 import MapLegend from './map/MapLegend';
 import MapStatus from './map/MapStatus';
 import MapEmptyState from './map/MapEmptyState';
 import BusMapSkeleton from './BusMapSkeleton';
+import type { MapPanTarget } from './map/LeafletMapClient';
 
 const LeafletMapClient = dynamic(() => import('./map/LeafletMapClient'), {
     ssr: false,
@@ -45,18 +46,47 @@ const EMPTY_STOPS_ARRAY: Stop[] = [];
 
 interface BusMapProps {
     showStops?: boolean;
+    focusedTarget?: MapPanTarget | null;
 }
 
-export default function BusMap({ showStops = true }: BusMapProps) {
+export default function BusMap({ showStops = true, focusedTarget = null }: BusMapProps) {
     const { data: lineData, isLoading: lineLoading, error: lineError } = useLineE1Data();
     const { data: vehicleData, isLoading: vehiclesLoading, isFetching } = useVehiclePositions();
     const [currentZoom, setCurrentZoom] = useState(MAP_ZOOM);
-    const [panTarget, setPanTarget] = useState<[number, number] | null>(null);
+    const [localPanTarget, setLocalPanTarget] = useState<MapPanTarget | null>(null);
+    const [locating, setLocating] = useState(false);
+
+    const panTarget = useMemo(() => {
+        if (!focusedTarget) return localPanTarget;
+        if (!localPanTarget) return focusedTarget;
+        return focusedTarget.seq >= localPanTarget.seq ? focusedTarget : localPanTarget;
+    }, [focusedTarget, localPanTarget]);
 
     const handleCenterGerzat = () => {
-        setPanTarget([45.8335, 3.1432]);
-        // Reset pan target after fly animation so it can be re-triggered
-        setTimeout(() => setPanTarget(null), 1500);
+        setLocalPanTarget({ coords: [45.8335, 3.1432], zoom: 14, seq: Date.now() });
+    };
+
+    const handleCenterOverview = () => {
+        setLocalPanTarget({ coords: MAP_CENTER, zoom: MAP_ZOOM, seq: Date.now() });
+    };
+
+    const handleLocateMe = () => {
+        if (typeof navigator === 'undefined' || !navigator.geolocation) return;
+        setLocating(true);
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                setLocating(false);
+                setLocalPanTarget({
+                    coords: [pos.coords.latitude, pos.coords.longitude],
+                    zoom: 15,
+                    seq: Date.now(),
+                });
+            },
+            () => {
+                setLocating(false);
+            },
+            { enableHighAccuracy: false, timeout: 5000, maximumAge: 60_000 }
+        );
     };
     const [isDarkMode, setIsDarkMode] = useState(true); // Default to Dark Mode
     const [isLegendOpen, setIsLegendOpen] = useState(false); // Mobile legend toggle
@@ -142,24 +172,17 @@ export default function BusMap({ showStops = true }: BusMapProps) {
             const count = positions.get(key) || 0;
             positions.set(key, count + 1);
 
-            // If multiple buses are at the exact same spot, apply a small offset
-            // 0.0001 degrees is roughly 11 meters
-            let displayLat = vehicle.lat;
-            let displayLon = vehicle.lon;
-
-            if (count > 0) {
-                // Circular offset pattern (0°, 90°, 180°, 270°) for even distribution
-                const angle = (count * 90) * Math.PI / 180;
-                const offset = 0.00012; // ~13m offset
-                displayLat += offset * Math.cos(angle);
-                displayLon += offset * Math.sin(angle);
+            if (count === 0) {
+                return <BusMarker key={vehicle.tripId} vehicle={vehicle} />;
             }
 
-            // Create a modified vehicle object for display
-            const displayVehicle = {
+            // Circular offset pattern (0°, 90°, 180°, 270°) for even distribution when vehicles overlap
+            const angle = (count * 90) * Math.PI / 180;
+            const offset = 0.00012; // ~13m offset
+            const displayVehicle: VehiclePosition = {
                 ...vehicle,
-                lat: displayLat,
-                lon: displayLon
+                lat: vehicle.lat + offset * Math.cos(angle),
+                lon: vehicle.lon + offset * Math.sin(angle),
             };
 
             return <BusMarker key={vehicle.tripId} vehicle={displayVehicle} />;
@@ -172,7 +195,9 @@ export default function BusMap({ showStops = true }: BusMapProps) {
     const visiblePrimaryShape = routeDirection === '1' ? direction1Shape : direction0Shape;
     const visibleSecondaryShape = routeDirection === 'all' ? direction1Shape : undefined;
     const visibleBranchShapes = routeDirection === 'all' ? lineData?.shapes.branches : undefined;
-    const tileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+    const tileUrl = isDarkMode
+        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+        : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
     if (lineLoading) {
         return <BusMapSkeleton />;
@@ -191,9 +216,7 @@ export default function BusMap({ showStops = true }: BusMapProps) {
 
     return (
         <div className={`relative h-full min-h-[min(72dvh,720px)] w-full overflow-hidden rounded-[1.25rem] border border-white/10 bg-slate-950 shadow-[0_16px_45px_rgba(0,0,0,0.34)] ring-1 ring-white/5 md:min-h-[420px] md:rounded-[2rem] md:shadow-[0_28px_90px_rgba(0,0,0,0.45)] ${isDarkMode ? 'map-dark' : 'map-light'}`}>
-            <div className="pointer-events-none absolute inset-0 z-[var(--z-ui-base)] bg-[radial-gradient(circle_at_18%_12%,rgba(16,185,129,0.16),transparent_28%),linear-gradient(180deg,rgba(2,6,23,0.14),transparent_36%,rgba(2,6,23,0.28))] md:bg-[radial-gradient(circle_at_18%_12%,rgba(16,185,129,0.20),transparent_28%),radial-gradient(circle_at_82%_18%,rgba(59,130,246,0.16),transparent_26%),linear-gradient(180deg,rgba(2,6,23,0.18),transparent_36%,rgba(2,6,23,0.34))]" />
-            <div className="pointer-events-none absolute inset-0 z-[var(--z-ui-base)] hidden bg-noise opacity-35 mix-blend-soft-light md:block" />
-            <div className="pointer-events-none absolute inset-x-0 top-0 z-[calc(var(--z-ui-base)+1)] h-16 bg-gradient-to-b from-slate-950/70 to-transparent md:h-24" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-[calc(var(--z-ui-base)+1)] h-16 bg-gradient-to-b from-slate-950/60 to-transparent md:h-20" />
             <div className="pointer-events-none absolute left-4 top-20 z-[calc(var(--z-modal)+1)] hidden rounded-full border border-white/10 bg-slate-950/70 px-3 py-1.5 shadow-lg shadow-black/30 backdrop-blur-xl md:block">
                 <span className="font-display text-[10px] font-black uppercase tracking-[0.28em] text-white/80">Carte temps réel</span>
             </div>
@@ -228,16 +251,34 @@ export default function BusMap({ showStops = true }: BusMapProps) {
                 {vehicleMarkers}
             </LeafletMapClient>
 
-            {/* Quick Center on Gerzat Floating Button */}
-            <div className="absolute left-3 bottom-8 md:bottom-6 z-[calc(var(--z-modal)+1)]">
+            {/* Quick Center Floating Controls */}
+            <div className="absolute left-3 bottom-8 md:bottom-6 z-[calc(var(--z-modal)+1)] flex items-center gap-1.5">
                 <button
                     onClick={handleCenterGerzat}
-                    className="flex items-center gap-2 rounded-2xl border border-white/10 bg-slate-950/85 px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider text-emerald-300 shadow-xl shadow-black/40 backdrop-blur-xl transition-all hover:scale-105 hover:bg-slate-900 active:scale-95 cursor-pointer"
+                    className="flex items-center gap-2 rounded-2xl border border-white/10 bg-slate-950/85 px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-emerald-300 shadow-xl shadow-black/40 backdrop-blur-xl transition-all hover:scale-105 hover:bg-slate-900 active:scale-95 cursor-pointer"
                     aria-label="Recentrer sur Gerzat Champfleuri"
                 >
                     <Crosshair className="h-4 w-4 text-emerald-400" />
-                    <span className="hidden sm:inline">Gare / Champfleuri</span>
+                    <span className="hidden sm:inline">Gerzat</span>
                     <span className="sm:hidden">Gerzat</span>
+                </button>
+                <button
+                    onClick={handleCenterOverview}
+                    className="flex items-center gap-1.5 rounded-2xl border border-white/10 bg-slate-950/85 px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-gray-200 shadow-xl shadow-black/40 backdrop-blur-xl transition-all hover:scale-105 hover:bg-slate-900 active:scale-95 cursor-pointer"
+                    aria-label="Vue globale de la ligne E1"
+                    title="Vue globale de la ligne E1"
+                >
+                    <Maximize2 className="h-4 w-4 text-gray-300" />
+                    <span className="hidden sm:inline">Ligne</span>
+                </button>
+                <button
+                    onClick={handleLocateMe}
+                    disabled={locating}
+                    className="flex items-center justify-center rounded-2xl border border-white/10 bg-slate-950/85 p-2.5 text-sky-300 shadow-xl shadow-black/40 backdrop-blur-xl transition-all hover:scale-105 hover:bg-slate-900 active:scale-95 cursor-pointer disabled:opacity-50"
+                    aria-label="Centrer sur ma position"
+                    title="Ma position"
+                >
+                    <LocateFixed className={`h-4 w-4 ${locating ? 'animate-pulse' : ''}`} />
                 </button>
             </div>
 

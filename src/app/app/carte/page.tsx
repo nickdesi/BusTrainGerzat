@@ -2,10 +2,11 @@
 
 import { useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { Bus, Eye, EyeOff, Radar, RefreshCw } from 'lucide-react';
+import { Bus, Eye, EyeOff, Navigation, Radar, RefreshCw } from 'lucide-react';
 import { useVehiclePositions } from '@/hooks/useVehiclePositions';
 import { useLineE1Data } from '@/hooks/useLineE1Data';
 import { useQueryClient } from '@tanstack/react-query';
+import type { MapPanTarget } from '@/components/map/LeafletMapClient';
 
 // ⚡ Bolt: Cache Intl.DateTimeFormat instance to avoid expensive recreation on every render
 const TIME_FORMATTER = new Intl.DateTimeFormat('fr-FR', {
@@ -67,6 +68,8 @@ function MetricCard({ icon: Icon, label, value, tone, description }: { icon: typ
 
 export default function CartePage() {
     const [showStops, setShowStops] = useState(true);
+    const [selectedTripId, setSelectedTripId] = useState<string | null>(null);
+    const [focusedTarget, setFocusedTarget] = useState<MapPanTarget | null>(null);
     const { data: vehicleData, isFetching, dataUpdatedAt } = useVehiclePositions();
     const { data: lineData } = useLineE1Data();
     const queryClient = useQueryClient();
@@ -144,18 +147,43 @@ export default function CartePage() {
                         <div className="flex-1 overflow-y-auto space-y-1.5 pr-1 max-h-[380px]">
                             {(vehicleData?.vehicles || []).map((v) => {
                                 const delayMin = Math.round(v.delay / 60);
+                                const isSelected = selectedTripId === v.tripId;
+                                const isGps = v.source === 'gps';
                                 return (
-                                    <div key={v.tripId} className="flex items-center justify-between p-2.5 rounded-xl border border-white/5 bg-white/[0.03] hover:bg-white/[0.07] transition-colors text-xs">
-                                        <div className="flex items-center gap-2">
-                                            <div className={`h-2 w-2 rounded-full ${v.direction === 1 ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]' : 'bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.6)]'}`} />
-                                            <span className="font-bold text-white">
-                                                {v.direction === 1 ? 'Vers Gerzat' : 'Vers Aubière'}
-                                            </span>
+                                    <button
+                                        key={v.tripId}
+                                        type="button"
+                                        onClick={() => {
+                                            setSelectedTripId(v.tripId);
+                                            setFocusedTarget({ coords: [v.lat, v.lon], zoom: 15, seq: Date.now() });
+                                        }}
+                                        className={`w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-xl border transition-colors text-xs cursor-pointer ${
+                                            isSelected
+                                                ? 'border-emerald-400/50 bg-emerald-500/15'
+                                                : 'border-white/5 bg-white/[0.03] hover:bg-white/[0.07]'
+                                        }`}
+                                    >
+                                        <div className="min-w-0 flex-1">
+                                            <div className="flex items-center gap-2">
+                                                <div className={`h-2 w-2 shrink-0 rounded-full ${v.direction === 1 ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]' : 'bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.6)]'}`} />
+                                                <span className="font-bold text-white truncate">
+                                                    {v.direction === 1 ? 'Vers Gerzat' : 'Vers Aubière'}
+                                                </span>
+                                                <span className={`rounded px-1.5 py-0.5 text-[9px] font-bold uppercase ${isGps ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-gray-300'}`}>
+                                                    {isGps ? 'GPS' : 'Est.'}
+                                                </span>
+                                            </div>
+                                            {v.nextStopName ? (
+                                                <div className="mt-1 flex items-center gap-1 text-[11px] text-gray-400 truncate pl-4">
+                                                    <Navigation className="h-2.5 w-2.5 shrink-0 text-gray-500" aria-hidden="true" />
+                                                    <span className="truncate">{v.nextStopName}</span>
+                                                </div>
+                                            ) : null}
                                         </div>
-                                        <span className={`font-mono font-bold ${delayMin > 5 ? 'text-amber-400' : 'text-emerald-400'}`}>
+                                        <span className={`font-mono font-bold shrink-0 ${delayMin > 5 ? 'text-amber-400' : 'text-emerald-400'}`}>
                                             {delayMin > 0 ? `+${delayMin}m` : 'À l’heure'}
                                         </span>
-                                    </div>
+                                    </button>
                                 );
                             })}
                         </div>
@@ -206,7 +234,7 @@ export default function CartePage() {
                     </div>
 
                     <div className="absolute inset-0">
-                        <BusMap showStops={showStops} />
+                        <BusMap showStops={showStops} focusedTarget={focusedTarget} />
                     </div>
                 </section>
             </div>

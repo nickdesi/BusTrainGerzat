@@ -6,9 +6,15 @@ import type { LatLngExpression } from 'leaflet';
 
 type Shape = [number, number][];
 
+export interface MapPanTarget {
+    coords: [number, number];
+    zoom?: number;
+    seq: number;
+}
+
 interface LeafletMapClientProps {
     center: [number, number];
-    panTarget?: [number, number] | null;
+    panTarget?: MapPanTarget | null;
     zoom: number;
     tileUrl: string;
     routeColor: string;
@@ -47,12 +53,12 @@ function MapThemeController({ isDarkMode }: { isDarkMode: boolean }) {
     return null;
 }
 
-function MapCenterController({ panTarget }: { panTarget?: [number, number] | null }) {
+function MapCenterController({ panTarget }: { panTarget?: MapPanTarget | null }) {
     const map = useMap();
 
     useEffect(() => {
         if (panTarget) {
-            map.flyTo(panTarget, 14, { duration: 1.2 });
+            map.flyTo(panTarget.coords, panTarget.zoom ?? 14, { duration: 0.9 });
         }
     }, [map, panTarget]);
 
@@ -137,13 +143,16 @@ export default function LeafletMapClient({
             <ZoomController onZoomChange={onZoomChange} />
             <ZoomControl position="bottomleft" />
             <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
+                key={isDarkMode ? 'dark' : 'light'}
+                attribution={isDarkMode
+                    ? '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>'
+                    : '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'}
                 url={tileUrl}
                 className={isDarkMode ? 'map-tiles-dark' : 'map-tiles-light'}
                 maxZoom={19}
                 zIndex={1}
                 updateWhenIdle
-                keepBuffer={3}
+                keepBuffer={2}
             />
 
             {secondaryShape && (

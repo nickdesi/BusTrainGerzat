@@ -1,20 +1,10 @@
 'use client';
 
 import { useMemo, memo, useRef, useEffect } from 'react';
-import dynamic from 'next/dynamic';
+import { Marker, Popup } from 'react-leaflet';
 import { divIcon } from 'leaflet';
 import { VehiclePosition } from '@/hooks/useVehiclePositions';
 import { Bus } from 'lucide-react';
-
-// Dynamically import react-leaflet components to avoid SSR/hydration issues
-const Marker = dynamic(
-    () => import('react-leaflet').then((mod) => mod.Marker),
-    { ssr: false }
-);
-const Popup = dynamic(
-    () => import('react-leaflet').then((mod) => mod.Popup),
-    { ssr: false }
-);
 
 // ⚡ Bolt: Cache Intl.DateTimeFormat instance to avoid expensive recreation on every render
 const TIME_FORMATTER = new Intl.DateTimeFormat('fr-FR', {
@@ -29,6 +19,8 @@ interface BusMarkerProps {
 
 interface LeafletMarkerRef {
     setLatLng(latlng: [number, number]): void;
+    getElement(): HTMLElement | undefined;
+    openPopup(): void;
 }
 
 const BusMarker = memo(function BusMarker({ vehicle }: BusMarkerProps) {
@@ -55,13 +47,12 @@ const BusMarker = memo(function BusMarker({ vehicle }: BusMarkerProps) {
     };
     const pulseClass = getPulseClass();
 
-    // Create custom bus icon with SVG that rotates properly
+    // Create custom bus icon without depending on bearing so Leaflet never replaces the DOM node on rotation.
     const busIcon = useMemo(() => {
         if (typeof window === 'undefined') return null;
 
-        // SVG bus icon pointing up (will be rotated by bearing)
         const svgIcon = `
-            <svg class="bus-vector" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" style="transform: rotate(${vehicle.bearing || 0}deg);">
+            <svg class="bus-vector" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" style="transform: rotate(${vehicle.bearing || 0}deg); transition: transform 0.35s ease-out;">
                 <path fill="${iconColor}" d="M16 3.2c-5.8 0-9.5 1.1-9.5 5.3v11.2c0 1.3.6 2.5 1.6 3.3v2.1c0 .8.6 1.4 1.4 1.4h1.2c.8 0 1.4-.6 1.4-1.4v-1h7.8v1c0 .8.6 1.4 1.4 1.4h1.2c.8 0 1.4-.6 1.4-1.4V23c1-.8 1.6-2 1.6-3.3V8.5c0-4.2-3.7-5.3-9.5-5.3Zm-5.3 4.7h10.6c.9 0 1.6.7 1.6 1.6v5.2H9.1V9.5c0-.9.7-1.6 1.6-1.6Zm.6 12.1a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Zm9.4 0a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Z"/>
                 <path fill="rgba(255,255,255,.8)" d="M10.4 10.1h11.2v3.2H10.4z"/>
             </svg>
@@ -83,15 +74,19 @@ const BusMarker = memo(function BusMarker({ vehicle }: BusMarkerProps) {
             iconAnchor: [26, 26],
             popupAnchor: [0, -26],
         });
-    }, [vehicle.bearing, iconColor, pulseClass, directionLabel]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- bearing is updated imperatively on the DOM node below
+    }, [iconColor, pulseClass, directionLabel]);
 
-    // Update marker position smoothly when vehicle data changes
+    // Update marker position and rotation smoothly when vehicle data changes
     useEffect(() => {
         if (markerRef.current) {
-            // Use native Leaflet setLatLng for smooth CSS-transitioned update
             markerRef.current.setLatLng([vehicle.lat, vehicle.lon]);
+            const svgEl = markerRef.current.getElement()?.querySelector('.bus-vector') as HTMLElement | null | undefined;
+            if (svgEl) {
+                svgEl.style.transform = `rotate(${vehicle.bearing || 0}deg)`;
+            }
         }
-    }, [vehicle.lat, vehicle.lon]);
+    }, [vehicle.lat, vehicle.lon, vehicle.bearing]);
 
     // Capture marker reference on mount
     const eventHandlers = useMemo(() => ({
