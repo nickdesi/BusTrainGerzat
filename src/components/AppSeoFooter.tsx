@@ -13,7 +13,7 @@ export default function AppSeoFooter() {
     >
       <div className="rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-xl">
         <p className="font-semibold text-zinc-200">
-          Transports en commun à Gerzat (63360) — Bus T2C Ligne E1 (ex-20) &amp; Trains TER SNCF
+          <strong>Gerzat Live</strong> — Transports en commun à Gerzat (63360) : Bus T2C Ligne E1 (ex-20) &amp; Trains TER SNCF
         </p>
         <p className="mt-1 leading-5 text-zinc-400">
           Données agrégées en temps réel depuis les flux GTFS-RT T2C (Clermont Auvergne Métropole) et

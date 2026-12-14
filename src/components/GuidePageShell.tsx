@@ -41,7 +41,7 @@ export default function GuidePageShell({
         <Link href="/" className="flex items-center gap-3" aria-label="Accueil Gerzat Live">
           <Image src="/icon-512.png" alt="Gerzat Live" width={44} height={44} className="h-10 w-10 rounded-2xl shadow-xl shadow-yellow-400/10" priority />
           <div>
-            <p className="font-display text-lg font-black tracking-tight">Gerzat<span className="text-yellow-300">Live</span></p>
+            <p className="font-display text-lg font-black tracking-tight">Gerzat <span className="text-yellow-300">Live</span></p>
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-zinc-500">Bus · TER · Carte</p>
           </div>
         </Link>
@@ -118,7 +118,7 @@ export default function GuidePageShell({
       </div>
 
       <footer className="relative z-10 mx-auto flex max-w-6xl flex-col gap-4 border-t border-white/10 px-5 py-8 text-sm text-zinc-500 md:flex-row md:items-center md:justify-between md:px-8">
-        <p>© 2026 Nicolas De Simone · GerzatLive</p>
+        <p>© 2026 Nicolas De Simone · Gerzat Live</p>
         <div className="flex flex-wrap gap-4">
           <Link href="/" className="inline-flex min-h-10 items-center py-1 hover:text-white">Accueil</Link>
           <Link href="/app" className="inline-flex min-h-10 items-center py-1 hover:text-white">Départs</Link>

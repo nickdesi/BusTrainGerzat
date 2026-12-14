@@ -136,7 +136,7 @@ export default function LandingPage() {
                 <Link href="/" className="flex items-center gap-3" aria-label="Accueil Gerzat Live">
                     <Image src="/icon-512.png" alt="Gerzat Live" width={48} height={48} className="h-11 w-11 rounded-2xl shadow-xl shadow-yellow-400/10" priority />
                     <div>
-                        <p className="font-display text-xl font-black tracking-tight">Gerzat<span className="text-yellow-300">Live</span></p>
+                        <p className="font-display text-xl font-black tracking-tight">Gerzat <span className="text-yellow-300">Live</span></p>
                         <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-zinc-500">Bus · TER · Carte</p>
                     </div>
                 </Link>
@@ -164,7 +164,7 @@ export default function LandingPage() {
                         Les transports de Gerzat, enfin lisibles.
                     </h1>
                     <p className="mt-7 max-w-2xl text-lg leading-8 text-zinc-300 md:text-xl">
-                        Une app rapide pour savoir quand partir : prochains bus E1, trains TER, favoris et carte live dans une interface pensée pour le quotidien.
+                        <strong>Gerzat Live</strong> rassemble vos prochains bus T2C (ligne E1), trains TER en gare de Gerzat, favoris et carte live dans une interface rapide pensée pour le quotidien.
                     </p>
 
                     <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -332,7 +332,7 @@ export default function LandingPage() {
             </section>
 
             <footer className="relative z-10 mx-auto flex max-w-7xl flex-col gap-4 border-t border-white/10 px-5 py-8 text-sm text-zinc-500 md:flex-row md:items-center md:justify-between md:px-8">
-                <p>© 2026 Nicolas De Simone · GerzatLive</p>
+                <p>© 2026 Nicolas De Simone · Gerzat Live</p>
                 <div className="flex flex-wrap gap-4">
                     <Link href="/gare-de-gerzat" className="inline-flex min-h-10 items-center py-1 hover:text-white">Gare de Gerzat</Link>
                     <Link href="/bus-t2c-gerzat" className="inline-flex min-h-10 items-center py-1 hover:text-white">Bus T2C E1</Link>

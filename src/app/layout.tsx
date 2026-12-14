@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://gerzatlive.desimone.fr'),
   title: {
-    default: "Bus T2C & Trains TER à Gerzat en Direct • Gerzat Live",
+    default: "Gerzat Live : Bus T2C & Trains TER à Gerzat en Direct",
     template: "%s • Gerzat Live",
   },
   description: "Horaires en temps réel des bus T2C (Ligne E1) et trains TER SNCF à Gerzat. Départs, arrivées et carte live des véhicules.",
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     url: "https://gerzatlive.desimone.fr",
-    title: "Bus T2C & Trains TER à Gerzat en Direct • Gerzat Live",
+    title: "Gerzat Live : Bus T2C & Trains TER à Gerzat en Direct",
     description: "Horaires en direct des bus T2C (Ligne E1) et trains TER SNCF à Gerzat : départs, arrivées et carte live.",
     siteName: "Gerzat Live",
     images: [

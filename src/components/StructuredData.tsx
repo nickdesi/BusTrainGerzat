@@ -68,6 +68,24 @@ function buildFaqPage(id: string, faqs: readonly FaqItem[]) {
   };
 }
 
+const WEBSITE_ENTITY = {
+  '@type': 'WebSite',
+  '@id': 'https://gerzatlive.desimone.fr/#website',
+  url: 'https://gerzatlive.desimone.fr',
+  name: 'Gerzat Live',
+  alternateName: ['GerzatLive', 'gerzat live', 'gerzatlive', 'Bus Train Gerzat'],
+  description: 'Horaires en direct des bus T2C (ligne E1) et trains TER SNCF à Gerzat.',
+  inLanguage: 'fr-FR',
+  publisher: {
+    '@type': 'Organization',
+    '@id': 'https://gerzatlive.desimone.fr/#organization',
+    name: 'Gerzat Live',
+    alternateName: ['GerzatLive', 'gerzat live'],
+    url: 'https://gerzatlive.desimone.fr',
+    logo: 'https://gerzatlive.desimone.fr/icon-512.png',
+  },
+};
+
 /**
  * Schema.org JSON-LD graph exclusively for the homepage (`/`).
  */
@@ -75,20 +93,12 @@ export function HomeStructuredData() {
   const schemaGraph = {
     '@context': 'https://schema.org',
     '@graph': [
+      WEBSITE_ENTITY,
       {
-        '@type': 'WebSite',
-        '@id': 'https://gerzatlive.desimone.fr/#website',
-        url: 'https://gerzatlive.desimone.fr',
-        name: 'Gerzat Live',
-        alternateName: ['GerzatLive', 'Bus Train Gerzat', 'Horaires Gerzat T2C TER'],
-        description: 'Horaires en direct des bus T2C (ligne E1) et trains TER SNCF à Gerzat.',
-        inLanguage: 'fr-FR',
-        publisher: {
-          '@type': 'Person',
-          '@id': 'https://gerzatlive.desimone.fr/#author',
-          name: 'Nicolas De Simone',
-          url: 'https://github.com/nickdesi',
-        },
+        '@type': 'Person',
+        '@id': 'https://gerzatlive.desimone.fr/#author',
+        name: 'Nicolas De Simone',
+        url: 'https://github.com/nickdesi',
       },
       {
         '@type': 'WebApplication',
@@ -203,6 +213,7 @@ export function PageStructuredData({
   faqs?: readonly FaqItem[];
 }) {
   const graph: Record<string, unknown>[] = [
+    WEBSITE_ENTITY,
     buildBreadcrumbList(`${pageUrl}#breadcrumb`, breadcrumbs),
   ];
 
