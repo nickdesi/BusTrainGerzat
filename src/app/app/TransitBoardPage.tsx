@@ -69,7 +69,6 @@ export default function TransitBoardPage({
     const { departures, arrivals, isLoading, isFetching, error, busError, trainError, trainStale, lastUpdated, refetch } = useDepartures();
     const [filter, setFilter] = useState<TransportFilter>('all');
     const [searchQuery, setSearchQuery] = useState('');
-    const [directionFilter, setDirectionFilter] = useState<'all' | 'clermont' | 'gerzat'>('all');
     const { favorites, toggleFavorite } = useFavorites();
     const { getPrediction } = usePredictiveDelay();
 
@@ -90,7 +89,7 @@ export default function TransitBoardPage({
     useDelayNotifications(departures, arrivals, favoriteIdsSet);
 
     const filteredEntries = useMemo(() => {
-        if (filter === 'all' && !searchQuery && directionFilter === 'all') return entries;
+        if (filter === 'all' && !searchQuery) return entries;
 
         const q = searchQuery ? searchQuery.toLowerCase() : '';
         const result = [];
@@ -100,15 +99,6 @@ export default function TransitBoardPage({
         for (const entry of entries) {
             if (filter === 'bus' && entry.type !== 'BUS') continue;
             if (filter === 'train' && entry.type !== 'TER') continue;
-
-            const loc = (boardType === 'arrivals' ? entry.provenance : entry.destination)?.toLowerCase() || '';
-            if (directionFilter === 'clermont') {
-                const isClermont = loc.includes('aubière') || loc.includes('clermont') || loc.includes('romagnat') || loc.includes('issoire') || loc.includes('vic');
-                if (!isClermont) continue;
-            } else if (directionFilter === 'gerzat') {
-                const isGerzat = loc.includes('gerzat') || loc.includes('patural') || loc.includes('gannat') || loc.includes('riom') || loc.includes('saint-germain');
-                if (!isGerzat) continue;
-            }
 
             if (q) {
                 const location = boardType === 'arrivals'
@@ -124,7 +114,7 @@ export default function TransitBoardPage({
         }
 
         return result;
-    }, [boardType, entries, filter, searchQuery, directionFilter]);
+    }, [boardType, entries, filter, searchQuery]);
 
     const stats = useMemo(() => {
         let realtimeCount = 0;
@@ -271,18 +261,10 @@ export default function TransitBoardPage({
                             <span className="font-medium whitespace-nowrap">MAJ : <RelativeTime timestamp={lastUpdated} /></span>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2">
-                            <div className="flex rounded-xl overflow-hidden border border-white/10 bg-black/40 p-0.5 gap-0.5">
-                                <button onClick={() => setFilter('all')} className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-all duration-200 ${filter === 'all' ? `${theme.allFilterActive} shadow-[var(--elev-2)]` : 'text-gray-400 hover:bg-white/5 hover:text-white'}`} aria-pressed={filter === 'all'}>TOUS</button>
-                                <button onClick={() => setFilter('bus')} className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold flex items-center gap-1 transition-all duration-200 ${filter === 'bus' ? 'bg-yellow-500 text-black shadow-[var(--elev-2)]' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`} aria-pressed={filter === 'bus'}><Bus className="w-3 h-3" /> BUS</button>
-                                <button onClick={() => setFilter('train')} className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold flex items-center gap-1 transition-all duration-200 ${filter === 'train' ? 'bg-blue-600 text-white shadow-[var(--elev-2)]' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`} aria-pressed={filter === 'train'}><Train className="w-3 h-3" /> TER</button>
-                            </div>
-
-                            <div className="flex rounded-xl overflow-hidden border border-white/10 bg-black/40 p-0.5 gap-0.5 text-xs">
-                                <button onClick={() => setDirectionFilter('all')} aria-pressed={directionFilter === 'all'} className={`cursor-pointer rounded-lg px-2.5 py-1.5 font-semibold transition-all ${directionFilter === 'all' ? 'bg-white/20 text-white' : 'text-gray-400 hover:text-white'}`}>Toutes dir.</button>
-                                <button onClick={() => setDirectionFilter('clermont')} aria-pressed={directionFilter === 'clermont'} className={`cursor-pointer rounded-lg px-2.5 py-1.5 font-semibold transition-all ${directionFilter === 'clermont' ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/30' : 'text-gray-400 hover:text-white'}`}>→ Clermont/Aubière</button>
-                                <button onClick={() => setDirectionFilter('gerzat')} aria-pressed={directionFilter === 'gerzat'} className={`cursor-pointer rounded-lg px-2.5 py-1.5 font-semibold transition-all ${directionFilter === 'gerzat' ? 'bg-yellow-500/25 text-yellow-300 border border-yellow-500/30' : 'text-gray-400 hover:text-white'}`}>→ Gerzat</button>
-                            </div>
+                        <div className="flex rounded-xl overflow-hidden border border-white/10 bg-black/40 p-0.5 gap-0.5">
+                            <button onClick={() => setFilter('all')} className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-all duration-200 ${filter === 'all' ? `${theme.allFilterActive} shadow-[var(--elev-2)]` : 'text-gray-400 hover:bg-white/5 hover:text-white'}`} aria-pressed={filter === 'all'}>TOUS</button>
+                            <button onClick={() => setFilter('bus')} className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold flex items-center gap-1 transition-all duration-200 ${filter === 'bus' ? 'bg-yellow-500 text-black shadow-[var(--elev-2)]' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`} aria-pressed={filter === 'bus'}><Bus className="w-3 h-3" /> BUS</button>
+                            <button onClick={() => setFilter('train')} className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold flex items-center gap-1 transition-all duration-200 ${filter === 'train' ? 'bg-blue-600 text-white shadow-[var(--elev-2)]' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`} aria-pressed={filter === 'train'}><Train className="w-3 h-3" /> TER</button>
                         </div>
 
                         <button onClick={refetch} disabled={isFetching} aria-label="Actualiser les données" className={`flex cursor-pointer items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all duration-200 ${theme.refreshButton} ${isFetching ? 'opacity-50 cursor-not-allowed' : 'hover:scale-[1.03] active:scale-95 shadow-[var(--elev-2)]'}`}>
