@@ -2,40 +2,42 @@
 
 # 🚉 Gerzat Live
 
-**Hub multimodal en temps réel pour Gerzat — Bus T2C Ligne E1 & Trains TER SNCF.**
+**Hub multimodal en temps réel pour Gerzat (63360) — Bus T2C Ligne Express E1 & Trains TER SNCF.**
 
 [![CI Status](https://img.shields.io/github/actions/workflow/status/nickdesi/BusTrainGerzat/ci.yml?branch=main&style=for-the-badge&logo=github-actions&logoColor=white&label=CI)](https://github.com/nickdesi/BusTrainGerzat/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-4.1.0-f59e0b?style=for-the-badge&logo=semver&logoColor=white)](https://github.com/nickdesi/BusTrainGerzat/releases)
+[![Version](https://img.shields.io/badge/version-4.2.0-f59e0b?style=for-the-badge&logo=semver&logoColor=white)](https://github.com/nickdesi/BusTrainGerzat/releases)
 [![Production](https://img.shields.io/badge/Production-gerzatlive.desimone.fr-10b981?style=for-the-badge&logo=vercel&logoColor=white)](https://gerzatlive.desimone.fr)
-[![Deployment](https://img.shields.io/badge/Host-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16.3_(Turbopack)-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/React-19.2-61dafb?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-v4.2-38bdf8?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-gray?style=for-the-badge)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/nickdesi/BusTrainGerzat?style=social)](https://github.com/nickdesi/BusTrainGerzat/stargazers)
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/nickdesi)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Soutenir-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/nickdesi)
-
-<br />
-
-<p align="center">
-  ⭐ <b>Si vous utilisez Gerzat Live pour vos trajets au quotidien, soutenez le projet avec une étoile sur GitHub !</b> ⭐
-</p>
-
-<br />
 
 <p align="center">
   <a href="https://gerzatlive.desimone.fr"><strong>🌐 Accéder à l'application en ligne »</strong></a>
   <br />
+  <a href="#-aperçu-de-linterface">Aperçu</a> •
   <a href="#-fonctionnalités-clés">Fonctionnalités</a> •
-  <a href="#-démarrage-rapide">Démarrage</a> •
+  <a href="#-pages--guides-locaux">Pages & Guides</a> •
   <a href="#-architecture-des-données">Architecture</a> •
-  <a href="#-mise-à-jour-gtfs-automatisée">Pipeline GTFS</a> •
-  <a href="#-qualité--ci">Assurance Qualité</a>
+  <a href="#-démarrage-rapide">Démarrage</a> •
+  <a href="#-qualité--ci">Qualité & CI</a>
 </p>
 
-<img src="docs/images/homepage.png" alt="Tableau des départs Gerzat Live" width="480" />
-<img src="docs/images/map.png" alt="Carte live de la ligne E1" width="480" />
+</div>
+
+---
+
+## 📸 Aperçu de l'interface
+
+<div align="center">
+
+| Accueil & Guide Mobilité (`/`) | Tableau des Départs Live (`/app`) |
+| :---: | :---: |
+| <img src="docs/images/landing.png" alt="Page d'accueil Gerzat Live v4.2.0" width="460" /> | <img src="docs/images/homepage.png" alt="Tableau des départs Split-Flap Gerzat Live" width="460" /> |
+
+| Carte Interactive Ligne E1 (`/app/carte`) |
+| :---: |
+| <img src="docs/images/map.png" alt="Carte temps réel de la ligne T2C E1" width="760" /> |
 
 </div>
 
@@ -43,13 +45,13 @@
 
 ## 📖 Présentation
 
-**Gerzat Live** est une Progressive Web Application (PWA) conçue pour les habitants et usagers de Gerzat (Clermont Auvergne Métropole). Elle rassemble sur un tableau de bord lisible et contrasté tous les flux de mobilité en direct :
+**Gerzat Live** est une Progressive Web Application (PWA) open-source conçue pour les habitants et usagers de **Gerzat** (Clermont Auvergne Métropole, 63360). Elle rassemble dans une interface sombre à haut contraste tous les flux de mobilité en direct :
 
-* 🚌 **Bus T2C Ligne E1 Express** : Départs en temps réel (GTFS-RT) aux arrêts stratégiques (*Champfleuri*, *Patural*).
-* 🚆 **Trains TER SNCF** : Départs et arrivées en direct à la **Gare de Gerzat** (liaisons rapides vers Clermont-Ferrand en 7 min, Riom, Vichy, Moulins).
-* 🗺️ **Carte interactive multimodale** : Visualisation GPS des bus en circulation, arrêts et tracés de lignes avec lueur néon haute lisibilité.
-* 🛩️ **Afficheur mécanique Split-Flap 3D** : Rendu rétro-moderne avec perspective 3D, animation de bascule et micro-rebond mécanique.
-* 📱 **PWA & Offline Ready** : Installable sur iPhone/Android avec service worker et mise en cache intelligente.
+* 🚌 **Bus T2C Ligne Express E1 (ex-Ligne 20)** : Prochains passages en temps réel (GTFS-RT) aux arrêts *Gerzat Champfleuri* et *Gerzat Patural* vers Clermont-Ferrand, Aubière et Romagnat.
+* 🚆 **Trains TER SNCF** : Départs et arrivées en direct à la **Gare de Gerzat** (liaisons vers Clermont-Ferrand en ~7 min, Riom-Châtel-Guyon, Vichy et Moulins).
+* 🗺️ **Carte interactive multimodale** : Position GPS en direct des bus sur la ligne E1, tracés aller/retour et estimations horaires arrêt par arrêt.
+* 🛩️ **Afficheur Split-Flap 3D** : Tableau façon aéroport/gare avec horloge et bascule mécanique des horaires.
+* 📱 **PWA & Offline Ready** : Installable sur iOS et Android avec service worker, favoris locaux et bascule automatique sur les horaires théoriques si un flux amont est indisponible.
 
 ---
 
@@ -57,30 +59,45 @@
 
 | Fonctionnalité | Description |
 | :--- | :--- |
-| **Tableau des Départs & Arrivées** | Affichage unifié bus + trains avec calcul dynamique des retards/avances et statuts temps réel. |
-| **Split-Flap 3D Cockpit** | Afficheur mécanique d'aéroport/gare avec shaders CSS 3D et containment GPU anti-scintillement. |
-| **Timeline de Trajet Spatiale** | Suivi dynamique du bus le long de son itinéraire avec onde radar pulsée (*ping live*) et statut arrêt par arrêt. |
-| **Générateur GTFS Dynamique** | Découverte automatique des calendriers SMTC jusqu'à 90 jours d'avance pour éliminer tout risque d'expiration. |
-| **Fallback SIV Intelligent** | Requête prédictive des premiers départs du lendemain matin lors des consultations tardives nocturnes. |
-| **SEO & Google Rich Results** | Balisage Schema.org complet (`WebSite`, `WebApplication`, `TrainStation`, `BreadcrumbList`) et métadonnées géociblées. |
+| **Tableau Départs & Arrivées** | Vue unifiée bus T2C + trains TER avec calcul dynamique des retards, voies/quais, filtres et recherche instantanée. |
+| **Carte Live Leaflet** | Suivi de la flotte E1 sur tuiles OpenStreetMap avec modes jour/nuit, filtrage par direction et sélection de véhicule. |
+| **Générateur GTFS 90 jours** | Compilation automatique des calendriers SMTC jusqu'à 90 jours d'avance pour garantir la continuité des horaires théoriques. |
+| **Fallback SIV & Nuit** | Bascule automatique sur les horaires théoriques et affichage des premiers départs du lendemain en consultation nocturne. |
+| **SEO & GEO Local-First** | Pages guides SSR, données structurées Schema.org par route (`TrainStation`, `BusStop`, `FAQPage`, `BreadcrumbList`), `sitemap.xml` et `llms.txt`. |
+
+---
+
+## 🧭 Pages & Guides Locaux
+
+| Route | Rôle |
+| :--- | :--- |
+| `/` | Accueil, aperçu produit, comparatif Bus E1 vs TER et FAQ |
+| `/app` | Tableau des prochains départs en direct (Bus E1 + TER) |
+| `/app/arrivees` | Tableau des arrivées en temps réel à Gerzat |
+| `/app/carte` | Carte interactive temps réel de la ligne T2C E1 |
+| `/gare-de-gerzat` | Guide pratique de la gare SNCF de Gerzat et liaisons TER |
+| `/bus-t2c-gerzat` | Guide de la ligne T2C Express E1 (et continuité ex-ligne 20) |
+| `/arrets/champfleuri` | Fiche arrêt *Gerzat Champfleuri* (coordonnées et dessertes) |
+| `/arrets/patural` | Fiche arrêt *Gerzat Patural* (coordonnées et dessertes) |
+| `/infos-pratiques` | Comparatif bus/train et transparence des sources open data |
+| `/llms.txt` & `/sitemap.xml` | Indexation moteurs de recherche et assistants IA |
 
 ---
 
 ## 🛠️ Stack Technique
 
-* **Framework** : [Next.js 16](https://nextjs.org/) (App Router, Turbopack, sortie *standalone* pour l'auto-hébergement)
-* **Runtime** : [Node.js](https://nodejs.org/) `24.x` (CI et `.nvmrc` épinglent 24.15.0)
-* **Interface & Styling** : [React 19](https://react.dev/), [Tailwind CSS v4](https://tailwindcss.com/), Lucide Icons
-* **Design System** : *Gerzat Transit Hub* (Généré avec Stitch & `antigravity-design-expert`)
+* **Framework** : [Next.js 16](https://nextjs.org/) (App Router, Turbopack, sortie `standalone` pour Docker)
+* **Runtime** : [Node.js](https://nodejs.org/) `24.x` (`.nvmrc` épinglé)
+* **UI & Styling** : [React 19](https://react.dev/), [Tailwind CSS v4](https://tailwindcss.com/), Lucide Icons
 * **State & Data Fetching** : [TanStack Query v5](https://tanstack.com/query/latest)
-* **Cartographie** : [Leaflet 1.9](https://leafletjs.com/), [React-Leaflet 5](https://react-leaflet.js.org/) (Tuiles OpenStreetMap avec thème sombre haute lisibilité)
-* **Protobuf & Données** : `gtfs-realtime-bindings`, `protobufjs`, `csv-parse`, `adm-zip`
-* **Qualité & Tests** : [Jest 30](https://jestjs.io/), [Testing Library](https://testing-library.com/), [ESLint](https://eslint.org/) (avec `eslint-plugin-security`)
-* **Hébergement** : [Vercel](https://vercel.com/) en production · `Dockerfile` / Nixpacks fournis pour l'auto-hébergement (Dokploy)
+* **Cartographie** : [Leaflet 1.9](https://leafletjs.com/), [React-Leaflet 5](https://react-leaflet.js.org/) (tuiles OpenStreetMap)
+* **GTFS & Protobuf** : `gtfs-realtime-bindings`, `protobufjs`, `csv-parse`, `adm-zip`
+* **Qualité & Tests** : [Jest 30](https://jestjs.io/), [Testing Library](https://testing-library.com/), [Playwright](https://playwright.dev/), [ESLint](https://eslint.org/)
+* **Hébergement** : [Vercel](https://vercel.com/) en production (`gerzatlive.desimone.fr`) · `Dockerfile` / `nixpacks.toml` pour l'auto-hébergement
 
 ---
 
-## 🧭 Architecture des Données
+## 🧱 Architecture des Données
 
 ```mermaid
 flowchart LR
@@ -108,7 +125,6 @@ flowchart LR
     SplitFlap[SplitFlap 3D Board]
     Timeline[TripTimeline Spatiale]
     Map[Carte Live Leaflet]
-    GlassAlerts[Bannières Glassmorphism]
   end
 
   T2CStatic --> Pipeline
@@ -127,86 +143,59 @@ flowchart LR
 
 ## ⚡ Démarrage Rapide
 
-### 1. Cloner le Dépôt
 ```bash
 git clone https://github.com/nickdesi/BusTrainGerzat.git
 cd BusTrainGerzat
-```
-
-### 2. Installer les Dépendances
-```bash
 npm install
+cp .env.example .env.local
 ```
 
-### 3. Configurer l'Environnement
-Créez un fichier `.env.local` à la racine :
+Renseignez votre clé API SNCF dans `.env.local` :
+
 ```env
-# Clé API SNCF / Navitia (pour le flux des trains TER en gare de Gerzat)
+# Clé API SNCF / Navitia (obligatoire pour les départs TER en gare de Gerzat)
 SNCF_API_KEY=votre_cle_api_sncf
 
-# Optionnel : identifiant Navitia de la gare à interroger
-# (défaut : gare de Gerzat ; à surcharger si SNCF renomme son référentiel)
+# Optionnel : identifiant Navitia de la gare (défaut : gare de Gerzat)
 # SNCF_STOP_AREA=stop_area:SNC:FR::LMO:...
 ```
-Un modèle prêt à copier est fourni : `.env.example`.
-Sur Vercel, ces variables se définissent dans les réglages du projet (voir [Déploiement Vercel](#-déploiement-vercel)).
 
-### 4. Lancer en Mode Développement
+Puis lancez le serveur de développement :
+
 ```bash
 npm run dev
 ```
-Rendez-vous sur `http://localhost:3000`.
 
----
-
-## ▲ Déploiement Vercel
-
-La production de **BusTrainGerzat** tourne sur [Vercel](https://vercel.com/). Le `Dockerfile` et `nixpacks.toml` ne servent qu'à l'auto-hébergement (Dokploy, serveur perso).
-
-1. Projet existant : ajouter les variables ci-dessous puis **redéployer**. Nouveau projet : importer le dépôt, Vercel détecte Next.js et la commande `npm run build`.
-2. Définir les variables dans **Settings → Environment Variables** (Production *et* Preview) :
-   - `SNCF_API_KEY` — **obligatoire** : sans elle, aucun départ TER ne peut être récupéré.
-   - `SNCF_STOP_AREA` — optionnel : identifiant Navitia de la gare (défaut : Gerzat).
-3. Redéployer après chaque modification de variable.
-
-Bon à savoir sur ce mode de déploiement :
-
-- Vercel n'utilise pas la sortie `standalone` (elle ne sert qu'à Docker/Dokploy).
-- Les caches mémoire (réponses SNCF, rate-limit) sont **propres à chaque instance** de fonction ; `/api/trains` ajoute `s-maxage=60` pour que le CDN Vercel partage la réponse entre instances. L'âge maximal d'une donnée est donc de 2 min (cache mémoire du service) + 60 s (CDN) ; le navigateur, lui, revalide à chaque appel.
-- Choisir une région de Functions proche de la France (ex. Paris) pour limiter la latence des appels SNCF / T2C.
-- Le flux SSE `/api/stream` est interrompu à la durée maximale des fonctions Vercel ; le client se reconnecte automatiquement.
-- En cas de panne amont : s'il existe un dernier instantané, `/api/trains` répond **200** avec `stale: true` (bannière « Horaires TER figés », lignes affichées comme planifiées plutôt que temps réel) ; sans aucun instantané, il répond **503** et affiche la bannière d'indisponibilité. Le cache CDN peut retarder ce diagnostic d'une minute au plus.
+Ouvrez `http://localhost:3000`.
 
 ---
 
 ## 🔄 Mise à Jour GTFS Automatisée
 
-Le dépôt intègre une chaîne TypeScript complète pour télécharger et compiler les données transport :
-
 ```bash
 npm run gtfs:update
 ```
 
-Cette commande exécute séquentiellement :
-1. `scripts/gtfs/check_gtfs_update.ts` : Télécharge le GTFS SMTC avec timeout et retry exponentiel.
-2. `scripts/gtfs/extract_lineE1_data.ts` : Extrait les tracés géographiques et arrêts de la ligne E1.
-3. `scripts/gtfs/generate_e1_stop_times.ts` : Compile les horaires et trips détaillés.
-4. `scripts/gtfs/generate_static_json.ts` : Découvre dynamiquement les calendriers et génère le fichier `static_schedule.json` (jusqu'à 90 jours).
+Exécute séquentiellement :
+1. `scripts/gtfs/check_gtfs_update.ts` : télécharge le GTFS SMTC avec retry exponentiel.
+2. `scripts/gtfs/extract_lineE1_data.ts` : extrait les tracés et arrêts de la ligne E1.
+3. `scripts/gtfs/generate_e1_stop_times.ts` : compile les horaires et trips détaillés.
+4. `scripts/gtfs/generate_static_json.ts` : génère `src/data/static_schedule.json` (jusqu'à 90 jours).
 
-### Workflow GitHub Actions Anti-Inactivité
-Le workflow [`.github/workflows/update-gtfs.yml`](.github/workflows/update-gtfs.yml) tourne automatiquement deux fois par jour (`17 4,16 * * *`) et intègre un mécanisme de **Keepalive** pour empêcher la mise en sommeil des cron jobs GitHub Actions.
+Le workflow [`.github/workflows/update-gtfs.yml`](.github/workflows/update-gtfs.yml) met à jour ces données automatiquement deux fois par jour (`17 4,16 * * *`).
 
 ---
 
 ## 🧪 Qualité & CI
 
-Chaque contribution est soumise à une **routine stricte de validation (Quality Gate)** :
-
 ```bash
-# Vérification du linter (0 warning exigé)
+# Linter ESLint
 npm run lint
 
-# Suite de tests unitaires & intégration (110 tests)
+# Vérification TypeScript
+npm run typecheck
+
+# Tests unitaires & intégration (13 suites, 118 tests)
 npm test
 
 # Build de production
@@ -217,22 +206,12 @@ npm run build
 
 ## 📱 Installation sur Smartphone (PWA)
 
-* **iOS (Safari)** : Ouvrir [gerzatlive.desimone.fr](https://gerzatlive.desimone.fr) > Bouton *Partager* > **« Sur l'écran d'accueil »**.
+* **iOS (Safari)** : Ouvrir [gerzatlive.desimone.fr](https://gerzatlive.desimone.fr) > *Partager* > **« Sur l'écran d'accueil »**.
 * **Android (Chrome)** : Ouvrir le site > Menu `⋮` > **« Installer l'application »**.
-
----
-
-## 🌟 Stargazers & Communauté
-
-<div align="center">
-
-[![Star History Chart](https://api.star-history.com/svg?repos=nickdesi/BusTrainGerzat&type=Date)](https://star-history.com/#nickdesi/BusTrainGerzat&Date)
-
-</div>
 
 ---
 
 ## 📄 Licence & Auteur
 
 Projet open-source sous licence [MIT](LICENSE).
-Créé et maintenu avec passion par **[Nicolas De Simone](https://github.com/nickdesi)** à Gerzat (63360).
+Créé et maintenu par **[Nicolas De Simone](https://github.com/nickdesi)** à Gerzat (63360).
