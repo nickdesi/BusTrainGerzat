@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { APP_VERSION } from '@/lib/app-version';
+import { GERZAT_FAQS } from '@/components/StructuredData';
 import {
     ArrowRight,
     BusFront,
@@ -263,6 +264,23 @@ export default function LandingPage() {
                             Voir la carte <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                     </div>
+                </div>
+            </section>
+
+            <section id="faq" className="relative z-10 mx-auto max-w-7xl px-5 pb-20 md:px-8">
+                <div className="mb-8">
+                    <p className="text-sm font-black uppercase tracking-[0.28em] text-yellow-300">Questions fréquentes</p>
+                    <h2 className="mt-3 font-display text-3xl font-black tracking-tight text-white md:text-5xl">
+                        Infos pratiques T2C &amp; TER à Gerzat.
+                    </h2>
+                </div>
+                <div className="grid gap-4 md:grid-cols-2">
+                    {GERZAT_FAQS.map((faq) => (
+                        <article key={faq.question} className="rounded-3xl border border-white/10 bg-white/[0.035] p-6 backdrop-blur-xl">
+                            <h3 className="text-base font-bold text-white">{faq.question}</h3>
+                            <p className="mt-2 text-sm leading-6 text-zinc-400">{faq.answer}</p>
+                        </article>
+                    ))}
                 </div>
             </section>
 

@@ -1,0 +1,26 @@
+# Gerzat Live
+
+> Tableau des départs, arrivées et carte temps réel des bus T2C (Ligne Express E1) et trains TER SNCF à Gerzat (Puy-de-Dôme, 63360).
+
+## Pages principales
+
+- [Accueil](https://gerzatlive.desimone.fr/): Présentation du service, guide mobilité à Gerzat et questions fréquentes.
+- [Tableau des départs en direct](https://gerzatlive.desimone.fr/app): Prochains départs bus T2C Ligne E1 et trains TER SNCF en gare de Gerzat, retards et voies/quais.
+- [Arrivées à Gerzat](https://gerzatlive.desimone.fr/app/arrivees): Horaires d'arrivées en temps réel des bus et TER à Gerzat.
+- [Carte interactive Ligne E1](https://gerzatlive.desimone.fr/app/carte): Position en direct des bus sur la ligne E1, arrêts et tracé complet.
+
+## Réseau et dessertes couvertes
+
+- **Bus T2C — Ligne Express E1** : dessert Gerzat (arrêts principaux *Gerzat Champfleuri* et *Gerzat Patural*) vers Clermont-Ferrand, Aubière (Place des Ramacles) et Romagnat (La Gazelle).
+- **Trains TER Auvergne-Rhône-Alpes (SNCF)** : Gare de Gerzat (63360), liaisons directes vers Clermont-Ferrand (~7 min), Riom-Châtel-Guyon, Vichy et Moulins.
+
+## Sources de données
+
+- Flux GTFS & GTFS-RT T2C (Clermont Auvergne Métropole / transport.data.gouv.fr).
+- API SNCF / Navitia temps réel pour les circulations TER.
+
+## Questions fréquentes
+
+- **Quelle ligne de bus relie Gerzat à Clermont-Ferrand ?** La ligne T2C Express E1 dessert Gerzat (Champfleuri et Patural) en direction de Clermont-Ferrand, Aubière et Romagnat.
+- **Combien de temps dure le trajet en train TER entre Gerzat et Clermont-Ferrand ?** Environ 7 minutes en liaison directe depuis la gare de Gerzat.
+- **Les horaires sont-ils en temps réel ?** Oui, Gerzat Live agrège les flux temps réel GTFS-RT (T2C) et SNCF avec bascule automatique sur les horaires théoriques si un flux amont est indisponible.
