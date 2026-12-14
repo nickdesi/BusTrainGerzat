@@ -4,9 +4,6 @@ import "./globals.css";
 import QueryProvider from "@/components/QueryProvider";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
 
-
-import StructuredData from "@/components/StructuredData";
-
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -31,10 +28,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://gerzatlive.desimone.fr'),
   title: {
-    default: "Gerzat Live • Horaires Temps Réel Bus T2C & Trains TER",
+    default: "Bus T2C & Trains TER à Gerzat en Direct • Gerzat Live",
     template: "%s • Gerzat Live",
   },
-  description: "Consultez en temps réel les horaires des bus T2C (ligne E1) et des trains TER SNCF en gare de Gerzat. Hub multimodal, carte live des véhicules et départs en direct.",
+  description: "Horaires en temps réel des bus T2C (Ligne E1) et trains TER SNCF à Gerzat. Départs, arrivées et carte live des véhicules.",
   applicationName: "Gerzat Live",
   authors: [{ name: "Nicolas De Simone", url: "https://github.com/nickdesi" }],
   creator: "Nicolas De Simone",
@@ -50,9 +47,6 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/",
-    languages: {
-      "fr-FR": "/",
-    },
   },
   robots: {
     index: true,
@@ -87,9 +81,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    url: "https://gerzatlive.desimone.fr/",
-    title: "Gerzat Live • Horaires Temps Réel Bus T2C & Trains TER",
-    description: "Le hub multimodal en direct pour Gerzat : bus T2C (Ligne E1) et trains TER SNCF. Départs, arrivées et carte live.",
+    url: "https://gerzatlive.desimone.fr",
+    title: "Bus T2C & Trains TER à Gerzat en Direct • Gerzat Live",
+    description: "Horaires en direct des bus T2C (Ligne E1) et trains TER SNCF à Gerzat : départs, arrivées et carte live.",
     siteName: "Gerzat Live",
     images: [
       {
@@ -131,11 +125,8 @@ export default function RootLayout({
         >
           Aller au contenu principal
         </a>
-        <StructuredData />
         <QueryProvider>
-          <main id="main-content">
-            {children}
-          </main>
+          {children}
         </QueryProvider>
         <ServiceWorkerRegistration />
       </body>

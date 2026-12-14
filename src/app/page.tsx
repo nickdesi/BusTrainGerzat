@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { APP_VERSION } from '@/lib/app-version';
-import { GERZAT_FAQS } from '@/components/StructuredData';
+import { GERZAT_FAQS, HomeStructuredData } from '@/components/StructuredData';
 import {
     ArrowRight,
     BusFront,
@@ -127,7 +127,8 @@ export default function LandingPage() {
     const version = APP_VERSION;
 
     return (
-        <main className="min-h-screen overflow-hidden bg-[#050505] text-white selection:bg-yellow-300/30">
+        <main id="main-content" className="min-h-screen overflow-hidden bg-[#050505] text-white selection:bg-yellow-300/30">
+            <HomeStructuredData />
             <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_15%_10%,rgba(250,204,21,0.20),transparent_26%),radial-gradient(circle_at_82%_12%,rgba(59,130,246,0.16),transparent_24%),linear-gradient(180deg,#050505_0%,#09090b_48%,#050505_100%)]" />
             <div className="pointer-events-none fixed inset-0 opacity-[0.08] [background-image:linear-gradient(rgba(255,255,255,.7)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.7)_1px,transparent_1px)] [background-size:64px_64px]" />
 
@@ -141,12 +142,10 @@ export default function LandingPage() {
                 </Link>
 
                 <nav className="hidden items-center gap-6 text-sm font-semibold text-zinc-400 md:flex" aria-label="Navigation landing">
-                    <Link href="#fonctionnalites" className="hover:text-white">Fonctionnalités</Link>
-                    <Link href="#guide-transports" className="hover:text-white">Guide Mobilité</Link>
-                    <Link href="#apercu" className="hover:text-white">Aperçu</Link>
-                    <Link href="https://github.com/nickdesi/BusTrainGerzat" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-white">
-                        Source <ExternalLink className="h-3.5 w-3.5" />
-                    </Link>
+                    <Link href="/gare-de-gerzat" className="hover:text-white">Gare TER</Link>
+                    <Link href="/bus-t2c-gerzat" className="hover:text-white">Bus E1</Link>
+                    <Link href="/infos-pratiques" className="hover:text-white">Infos pratiques</Link>
+                    <Link href="#faq" className="hover:text-white">FAQ</Link>
                 </nav>
 
                 <Link href="/app" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-black text-black transition-transform hover:-translate-y-0.5 hover:bg-yellow-300">
@@ -230,12 +229,12 @@ export default function LandingPage() {
                         <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-yellow-400/20 text-yellow-300">
                             <BusFront className="h-5 w-5" />
                         </div>
-                        <h3 className="text-lg font-bold text-white">Ligne T2C E1 Express</h3>
+                        <h3 className="text-lg font-bold text-white">Ligne T2C E1 Express (ex-20)</h3>
                         <p className="mt-2 text-xs leading-5 text-zinc-400">
-                            La ligne E1 relie directement Gerzat (arrêts <strong>Champfleuri</strong> et <strong>Patural</strong>) au sud de la métropole jusqu’à Aubière et Romagnat. Suivi en temps réel GPS et horaires aux arrêts.
+                            La ligne E1 (qui succède à l’ancienne ligne 20) relie Gerzat (arrêts <strong>Champfleuri</strong> et <strong>Patural</strong>) à Clermont-Ferrand, Aubière et Romagnat. Suivi GPS en temps réel.
                         </p>
-                        <Link href="/app" className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-yellow-300 hover:underline">
-                            Horaires Ligne E1 <ArrowRight className="h-3.5 w-3.5" />
+                        <Link href="/bus-t2c-gerzat" className="mt-3 inline-flex min-h-11 items-center gap-1.5 py-2 text-xs font-bold text-yellow-300 hover:underline">
+                            Guide Bus T2C Gerzat <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                     </div>
 
@@ -245,10 +244,10 @@ export default function LandingPage() {
                         </div>
                         <h3 className="text-lg font-bold text-white">Gare SNCF de Gerzat</h3>
                         <p className="mt-2 text-xs leading-5 text-zinc-400">
-                            Trains TER directs vers <strong>Clermont-Ferrand</strong> (en moins de 7 minutes), Riom, Vichy et Moulins. Horaires de passage à quai actualisés en direct.
+                            Trains TER directs vers <strong>Clermont-Ferrand</strong> (environ 7 minutes), Riom, Vichy et Moulins. Horaires de passage à quai actualisés en direct.
                         </p>
-                        <Link href="/app/arrivees" className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-blue-300 hover:underline">
-                            Arrivées des trains <ArrowRight className="h-3.5 w-3.5" />
+                        <Link href="/gare-de-gerzat" className="mt-3 inline-flex min-h-11 items-center gap-1.5 py-2 text-xs font-bold text-blue-300 hover:underline">
+                            Guide Gare de Gerzat <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                     </div>
 
@@ -258,12 +257,40 @@ export default function LandingPage() {
                         </div>
                         <h3 className="text-lg font-bold text-white">Carte Multimodale Live</h3>
                         <p className="mt-2 text-xs leading-5 text-zinc-400">
-                            Visualisez la position géographique des bus en circulation, les correspondances et le tracé complet de vos lignes sur fond cartographique haute lisibilité.
+                            Visualisez la position géographique des bus en circulation, les arrêts Champfleuri et Patural et le tracé complet sur fond cartographique haute lisibilité.
                         </p>
-                        <Link href="/app/carte" className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:underline">
+                        <Link href="/app/carte" className="mt-3 inline-flex min-h-11 items-center gap-1.5 py-2 text-xs font-bold text-emerald-300 hover:underline">
                             Voir la carte <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                     </div>
+                </div>
+
+                <div className="mt-8 overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl">
+                    <h3 className="mb-4 text-lg font-bold text-white">Comparatif rapide : Bus T2C E1 vs Train TER depuis Gerzat</h3>
+                    <table className="w-full min-w-[540px] text-left text-sm text-zinc-300">
+                        <thead>
+                            <tr className="border-b border-white/10 text-xs uppercase tracking-wider text-zinc-400">
+                                <th className="pb-3 pr-4">Mode</th>
+                                <th className="pb-3 pr-4">Points d’accès à Gerzat</th>
+                                <th className="pb-3 pr-4">Vers Clermont-Ferrand</th>
+                                <th className="pb-3">Autres destinations</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/5">
+                            <tr>
+                                <td className="py-3 pr-4 font-bold text-yellow-300">Bus T2C Ligne E1</td>
+                                <td className="py-3 pr-4">Champfleuri, Patural</td>
+                                <td className="py-3 pr-4">Desserte métropolitaine directe</td>
+                                <td className="py-3">Aubière (Ramacles), Romagnat (La Gazelle)</td>
+                            </tr>
+                            <tr>
+                                <td className="py-3 pr-4 font-bold text-blue-300">Train TER SNCF</td>
+                                <td className="py-3 pr-4">Gare de Gerzat (63360)</td>
+                                <td className="py-3 pr-4">~7 min (direct)</td>
+                                <td className="py-3">Riom-Châtel-Guyon, Vichy, Moulins</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </section>
 
@@ -306,9 +333,14 @@ export default function LandingPage() {
 
             <footer className="relative z-10 mx-auto flex max-w-7xl flex-col gap-4 border-t border-white/10 px-5 py-8 text-sm text-zinc-500 md:flex-row md:items-center md:justify-between md:px-8">
                 <p>© 2026 Nicolas De Simone · GerzatLive</p>
-                <div className="flex gap-5">
-                    <Link href="mailto:contact@desimone.fr" className="hover:text-white">Contact</Link>
-                    <Link href="https://github.com/nickdesi/BusTrainGerzat" target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub</Link>
+                <div className="flex flex-wrap gap-4">
+                    <Link href="/gare-de-gerzat" className="inline-flex min-h-10 items-center py-1 hover:text-white">Gare de Gerzat</Link>
+                    <Link href="/bus-t2c-gerzat" className="inline-flex min-h-10 items-center py-1 hover:text-white">Bus T2C E1</Link>
+                    <Link href="/arrets/champfleuri" className="inline-flex min-h-10 items-center py-1 hover:text-white">Champfleuri</Link>
+                    <Link href="/arrets/patural" className="inline-flex min-h-10 items-center py-1 hover:text-white">Patural</Link>
+                    <Link href="/infos-pratiques" className="inline-flex min-h-10 items-center py-1 hover:text-white">Infos pratiques</Link>
+                    <Link href="mailto:contact@desimone.fr" className="inline-flex min-h-10 items-center py-1 hover:text-white">Contact</Link>
+                    <Link href="https://github.com/nickdesi/BusTrainGerzat" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center py-1 hover:text-white">GitHub</Link>
                 </div>
             </footer>
         </main>

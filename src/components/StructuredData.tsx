@@ -1,40 +1,84 @@
 import React from 'react';
 
-export const GERZAT_FAQS = [
+export interface FaqItem {
+  readonly question: string;
+  readonly answer: string;
+}
+
+export interface BreadcrumbItem {
+  readonly name: string;
+  readonly url: string;
+}
+
+export const GERZAT_FAQS: readonly FaqItem[] = [
   {
     question: 'Quelle ligne de bus relie Gerzat à Clermont-Ferrand ?',
     answer:
-      'La ligne Express E1 du réseau T2C dessert Gerzat (notamment les arrêts Champfleuri et Patural) vers Clermont-Ferrand, Aubière (Place des Ramacles) et Romagnat (La Gazelle).',
+      'La ligne Express E1 du réseau T2C (qui succède à l’ancienne ligne 20) dessert Gerzat via les arrêts Champfleuri et Patural vers Clermont-Ferrand, Aubière (Place des Ramacles) et Romagnat (La Gazelle).',
   },
   {
     question: 'Combien de temps dure le trajet en train TER entre Gerzat et Clermont-Ferrand ?',
     answer:
-      'Le trajet direct en TER SNCF entre la gare de Gerzat et Clermont-Ferrand dure environ 7 minutes, avec des liaisons régulières également vers Riom, Vichy et Moulins.',
+      'Le trajet direct en TER SNCF entre la gare de Gerzat et Clermont-Ferrand dure environ 7 minutes, avec des liaisons régulières également vers Riom-Châtel-Guyon, Vichy et Moulins.',
   },
   {
     question: 'Les horaires affichés sur Gerzat Live sont-ils en temps réel ?',
     answer:
-      'Oui. Gerzat Live agrège les flux temps réel GTFS-RT de la T2C et l’API temps réel SNCF TER pour afficher les retards, suppressions, quais et positions des bus sur la carte.',
+      'Oui. Gerzat Live agrège les flux temps réel GTFS-RT de la T2C et l’API temps réel SNCF TER pour afficher les retards, suppressions, voies/quais et positions GPS des bus sur la carte.',
   },
   {
     question: 'Que se passe-t-il si le flux temps réel T2C ou SNCF est indisponible ?',
     answer:
       'L’application bascule automatiquement sur les horaires théoriques officiels tout en affichant un bandeau d’information afin de ne jamais bloquer la consultation.',
   },
-] as const;
+];
+
+const GERZAT_CITY = {
+  '@type': 'City',
+  name: 'Gerzat',
+  postalCode: '63360',
+  addressCountry: 'FR',
+};
+
+function buildBreadcrumbList(id: string, items: readonly BreadcrumbItem[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': id,
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+function buildFaqPage(id: string, faqs: readonly FaqItem[]) {
+  return {
+    '@type': 'FAQPage',
+    '@id': id,
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+}
 
 /**
- * High-precision Schema.org JSON-LD structured data graph for Gerzat Live.
- * Validated for Google Search Console, Google Rich Results, and GEO/AI engines.
+ * Schema.org JSON-LD graph exclusively for the homepage (`/`).
  */
-export default function StructuredData() {
+export function HomeStructuredData() {
   const schemaGraph = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebSite',
         '@id': 'https://gerzatlive.desimone.fr/#website',
-        url: 'https://gerzatlive.desimone.fr/',
+        url: 'https://gerzatlive.desimone.fr',
         name: 'Gerzat Live',
         alternateName: ['GerzatLive', 'Bus Train Gerzat', 'Horaires Gerzat T2C TER'],
         description: 'Horaires en direct des bus T2C (ligne E1) et trains TER SNCF à Gerzat.',
@@ -77,6 +121,9 @@ export default function StructuredData() {
         '@type': 'TrainStation',
         '@id': 'https://gerzatlive.desimone.fr/#station-gerzat',
         name: 'Gare de Gerzat',
+        url: 'https://gerzatlive.desimone.fr/gare-de-gerzat',
+        sameAs: ['https://fr.wikipedia.org/wiki/Gare_de_Gerzat'],
+        containedInPlace: GERZAT_CITY,
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Gerzat',
@@ -94,6 +141,8 @@ export default function StructuredData() {
         '@type': 'BusStop',
         '@id': 'https://gerzatlive.desimone.fr/#busstop-champfleuri',
         name: 'Gerzat Champfleuri (Ligne T2C E1)',
+        url: 'https://gerzatlive.desimone.fr/arrets/champfleuri',
+        containedInPlace: GERZAT_CITY,
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Gerzat',
@@ -111,6 +160,8 @@ export default function StructuredData() {
         '@type': 'BusStop',
         '@id': 'https://gerzatlive.desimone.fr/#busstop-patural',
         name: 'Gerzat Patural (Ligne T2C E1)',
+        url: 'https://gerzatlive.desimone.fr/arrets/patural',
+        containedInPlace: GERZAT_CITY,
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Gerzat',
@@ -118,49 +169,16 @@ export default function StructuredData() {
           addressRegion: 'Auvergne-Rhône-Alpes',
           addressCountry: 'FR',
         },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 45.8292,
+          longitude: 3.1449,
+        },
       },
-      {
-        '@type': 'FAQPage',
-        '@id': 'https://gerzatlive.desimone.fr/#faq',
-        mainEntity: GERZAT_FAQS.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer,
-          },
-        })),
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': 'https://gerzatlive.desimone.fr/#breadcrumb',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Accueil',
-            item: 'https://gerzatlive.desimone.fr/',
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Tableau des Départs',
-            item: 'https://gerzatlive.desimone.fr/app',
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: 'Arrivées',
-            item: 'https://gerzatlive.desimone.fr/app/arrivees',
-          },
-          {
-            '@type': 'ListItem',
-            position: 4,
-            name: 'Carte Interactive',
-            item: 'https://gerzatlive.desimone.fr/app/carte',
-          },
-        ],
-      },
+      buildFaqPage('https://gerzatlive.desimone.fr/#faq', GERZAT_FAQS),
+      buildBreadcrumbList('https://gerzatlive.desimone.fr/#breadcrumb', [
+        { name: 'Accueil', url: 'https://gerzatlive.desimone.fr' },
+      ]),
     ],
   };
 
@@ -168,6 +186,39 @@ export default function StructuredData() {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
+    />
+  );
+}
+
+/**
+ * Per-page JSON-LD for subpages: emits an accurate BreadcrumbList and optional visible FAQPage.
+ */
+export function PageStructuredData({
+  pageUrl,
+  breadcrumbs,
+  faqs,
+}: {
+  pageUrl: string;
+  breadcrumbs: readonly BreadcrumbItem[];
+  faqs?: readonly FaqItem[];
+}) {
+  const graph: Record<string, unknown>[] = [
+    buildBreadcrumbList(`${pageUrl}#breadcrumb`, breadcrumbs),
+  ];
+
+  if (faqs && faqs.length > 0) {
+    graph.push(buildFaqPage(`${pageUrl}#faq`, faqs));
+  }
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': graph,
+        }),
+      }}
     />
   );
 }
