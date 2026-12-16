@@ -225,15 +225,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "1882_1000002_03GC.AR_084600",
-    "arrival": 1797407160,
-    "departure": 1797407160,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261216",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1882_1000002_03AR.GC_073200",
     "arrival": 1797407160,
     "departure": 1797407160,
@@ -241,6 +232,15 @@
     "direction": 1,
     "date": "20261216",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1882_1000002_03GC.AR_084600",
+    "arrival": 1797407160,
+    "departure": 1797407160,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261216",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1882_1000002_03AR.GC_074100",
@@ -360,15 +360,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1882_1000002_03AR.GC_100300",
-    "arrival": 1797415260,
-    "departure": 1797415260,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20261216",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "1882_1000002_03GC.AR_110100",
     "arrival": 1797415260,
     "departure": 1797415260,
@@ -376,6 +367,15 @@
     "direction": 0,
     "date": "20261216",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "1882_1000002_03AR.GC_100300",
+    "arrival": 1797415260,
+    "departure": 1797415260,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20261216",
+    "stopId": "GECHA"
   },
   {
     "tripId": "1882_1000002_03GC.AR_111200",
@@ -576,15 +576,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1882_1000002_03GC.AR_144400",
-    "arrival": 1797428640,
-    "departure": 1797428640,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261216",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1882_1000002_03AR.GC_134000",
     "arrival": 1797428640,
     "departure": 1797428640,
@@ -592,6 +583,15 @@
     "direction": 1,
     "date": "20261216",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1882_1000002_03GC.AR_144400",
+    "arrival": 1797428640,
+    "departure": 1797428640,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261216",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1882_1000002_03AR.GC_135200",
@@ -765,15 +765,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1882_1000002_03GC.AR_174500",
-    "arrival": 1797439500,
-    "departure": 1797439500,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261216",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1882_1000002_03AR.GC_162900",
     "arrival": 1797439500,
     "departure": 1797439500,
@@ -781,6 +772,15 @@
     "direction": 1,
     "date": "20261216",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1882_1000002_03GC.AR_174500",
+    "arrival": 1797439500,
+    "departure": 1797439500,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261216",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1882_1000002_03AR.GC_163800",
@@ -1206,15 +1206,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "1882_1000002_03GC.AR_084600",
-    "arrival": 1797493560,
-    "departure": 1797493560,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261217",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1882_1000002_03AR.GC_073200",
     "arrival": 1797493560,
     "departure": 1797493560,
@@ -1222,6 +1213,15 @@
     "direction": 1,
     "date": "20261217",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1882_1000002_03GC.AR_084600",
+    "arrival": 1797493560,
+    "departure": 1797493560,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261217",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1882_1000002_03AR.GC_074100",
@@ -1341,15 +1341,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1882_1000002_03AR.GC_100300",
-    "arrival": 1797501660,
-    "departure": 1797501660,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20261217",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "1882_1000002_03GC.AR_110100",
     "arrival": 1797501660,
     "departure": 1797501660,
@@ -1357,6 +1348,15 @@
     "direction": 0,
     "date": "20261217",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "1882_1000002_03AR.GC_100300",
+    "arrival": 1797501660,
+    "departure": 1797501660,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20261217",
+    "stopId": "GECHA"
   },
   {
     "tripId": "1882_1000002_03GC.AR_111200",
@@ -1557,15 +1557,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1882_1000002_03GC.AR_144400",
-    "arrival": 1797515040,
-    "departure": 1797515040,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261217",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1882_1000002_03AR.GC_134000",
     "arrival": 1797515040,
     "departure": 1797515040,
@@ -1573,6 +1564,15 @@
     "direction": 1,
     "date": "20261217",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1882_1000002_03GC.AR_144400",
+    "arrival": 1797515040,
+    "departure": 1797515040,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261217",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1882_1000002_03AR.GC_135200",
@@ -1746,15 +1746,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1882_1000002_03GC.AR_174500",
-    "arrival": 1797525900,
-    "departure": 1797525900,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261217",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1882_1000002_03AR.GC_162900",
     "arrival": 1797525900,
     "departure": 1797525900,
@@ -1762,6 +1753,15 @@
     "direction": 1,
     "date": "20261217",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1882_1000002_03GC.AR_174500",
+    "arrival": 1797525900,
+    "departure": 1797525900,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261217",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1882_1000002_03AR.GC_163800",
@@ -2187,15 +2187,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "1882_1000002_03GC.AR_084600",
-    "arrival": 1797579960,
-    "departure": 1797579960,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261218",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1882_1000002_03AR.GC_073200",
     "arrival": 1797579960,
     "departure": 1797579960,
@@ -2203,6 +2194,15 @@
     "direction": 1,
     "date": "20261218",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1882_1000002_03GC.AR_084600",
+    "arrival": 1797579960,
+    "departure": 1797579960,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261218",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1882_1000002_03AR.GC_074100",
@@ -2322,15 +2322,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1882_1000002_03AR.GC_100300",
-    "arrival": 1797588060,
-    "departure": 1797588060,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20261218",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "1882_1000002_03GC.AR_110100",
     "arrival": 1797588060,
     "departure": 1797588060,
@@ -2338,6 +2329,15 @@
     "direction": 0,
     "date": "20261218",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "1882_1000002_03AR.GC_100300",
+    "arrival": 1797588060,
+    "departure": 1797588060,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20261218",
+    "stopId": "GECHA"
   },
   {
     "tripId": "1882_1000002_03GC.AR_111200",
@@ -2538,15 +2538,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1882_1000002_03GC.AR_144400",
-    "arrival": 1797601440,
-    "departure": 1797601440,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261218",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1882_1000002_03AR.GC_134000",
     "arrival": 1797601440,
     "departure": 1797601440,
@@ -2554,6 +2545,15 @@
     "direction": 1,
     "date": "20261218",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1882_1000002_03GC.AR_144400",
+    "arrival": 1797601440,
+    "departure": 1797601440,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261218",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1882_1000002_03AR.GC_135200",
@@ -2727,15 +2727,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1882_1000002_03GC.AR_174500",
-    "arrival": 1797612300,
-    "departure": 1797612300,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261218",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1882_1000002_03AR.GC_162900",
     "arrival": 1797612300,
     "departure": 1797612300,
@@ -2743,6 +2734,15 @@
     "direction": 1,
     "date": "20261218",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1882_1000002_03GC.AR_174500",
+    "arrival": 1797612300,
+    "departure": 1797612300,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261218",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1882_1000002_03AR.GC_163800",
@@ -4707,15 +4707,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_174500",
-    "arrival": 1797871500,
-    "departure": 1797871500,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261221",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_162900",
     "arrival": 1797871500,
     "departure": 1797871500,
@@ -4723,6 +4714,15 @@
     "direction": 1,
     "date": "20261221",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_174500",
+    "arrival": 1797871500,
+    "departure": 1797871500,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261221",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_163800",
@@ -4761,15 +4761,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_183200",
-    "arrival": 1797874320,
-    "departure": 1797874320,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261221",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_171600",
     "arrival": 1797874320,
     "departure": 1797874320,
@@ -4777,6 +4768,15 @@
     "direction": 1,
     "date": "20261221",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_183200",
+    "arrival": 1797874320,
+    "departure": 1797874320,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261221",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_172600",
@@ -5688,15 +5688,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_174500",
-    "arrival": 1797957900,
-    "departure": 1797957900,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261222",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_162900",
     "arrival": 1797957900,
     "departure": 1797957900,
@@ -5704,6 +5695,15 @@
     "direction": 1,
     "date": "20261222",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_174500",
+    "arrival": 1797957900,
+    "departure": 1797957900,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261222",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_163800",
@@ -5742,15 +5742,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_183200",
-    "arrival": 1797960720,
-    "departure": 1797960720,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261222",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_171600",
     "arrival": 1797960720,
     "departure": 1797960720,
@@ -5758,6 +5749,15 @@
     "direction": 1,
     "date": "20261222",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_183200",
+    "arrival": 1797960720,
+    "departure": 1797960720,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261222",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_172600",
@@ -6669,15 +6669,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_174500",
-    "arrival": 1798044300,
-    "departure": 1798044300,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261223",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_162900",
     "arrival": 1798044300,
     "departure": 1798044300,
@@ -6685,6 +6676,15 @@
     "direction": 1,
     "date": "20261223",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_174500",
+    "arrival": 1798044300,
+    "departure": 1798044300,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261223",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_163800",
@@ -6723,15 +6723,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_183200",
-    "arrival": 1798047120,
-    "departure": 1798047120,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261223",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_171600",
     "arrival": 1798047120,
     "departure": 1798047120,
@@ -6739,6 +6730,15 @@
     "direction": 1,
     "date": "20261223",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_183200",
+    "arrival": 1798047120,
+    "departure": 1798047120,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261223",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_172600",
@@ -7650,15 +7650,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_174500",
-    "arrival": 1798130700,
-    "departure": 1798130700,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261224",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_162900",
     "arrival": 1798130700,
     "departure": 1798130700,
@@ -7666,6 +7657,15 @@
     "direction": 1,
     "date": "20261224",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_174500",
+    "arrival": 1798130700,
+    "departure": 1798130700,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261224",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_163800",
@@ -7704,15 +7704,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_183200",
-    "arrival": 1798133520,
-    "departure": 1798133520,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261224",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_171600",
     "arrival": 1798133520,
     "departure": 1798133520,
@@ -7720,6 +7711,15 @@
     "direction": 1,
     "date": "20261224",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_183200",
+    "arrival": 1798133520,
+    "departure": 1798133520,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261224",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_172600",
@@ -9936,15 +9936,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_174500",
-    "arrival": 1798476300,
-    "departure": 1798476300,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261228",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_162900",
     "arrival": 1798476300,
     "departure": 1798476300,
@@ -9952,6 +9943,15 @@
     "direction": 1,
     "date": "20261228",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_174500",
+    "arrival": 1798476300,
+    "departure": 1798476300,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261228",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_163800",
@@ -9990,15 +9990,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_183200",
-    "arrival": 1798479120,
-    "departure": 1798479120,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261228",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_171600",
     "arrival": 1798479120,
     "departure": 1798479120,
@@ -10006,6 +9997,15 @@
     "direction": 1,
     "date": "20261228",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_183200",
+    "arrival": 1798479120,
+    "departure": 1798479120,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261228",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_172600",
@@ -10917,15 +10917,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_174500",
-    "arrival": 1798562700,
-    "departure": 1798562700,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261229",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_162900",
     "arrival": 1798562700,
     "departure": 1798562700,
@@ -10933,6 +10924,15 @@
     "direction": 1,
     "date": "20261229",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_174500",
+    "arrival": 1798562700,
+    "departure": 1798562700,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261229",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_163800",
@@ -10971,15 +10971,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_183200",
-    "arrival": 1798565520,
-    "departure": 1798565520,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261229",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_171600",
     "arrival": 1798565520,
     "departure": 1798565520,
@@ -10987,6 +10978,15 @@
     "direction": 1,
     "date": "20261229",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_183200",
+    "arrival": 1798565520,
+    "departure": 1798565520,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261229",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_172600",
@@ -11898,15 +11898,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_174500",
-    "arrival": 1798649100,
-    "departure": 1798649100,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261230",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_162900",
     "arrival": 1798649100,
     "departure": 1798649100,
@@ -11914,6 +11905,15 @@
     "direction": 1,
     "date": "20261230",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_174500",
+    "arrival": 1798649100,
+    "departure": 1798649100,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261230",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_163800",
@@ -11952,15 +11952,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_183200",
-    "arrival": 1798651920,
-    "departure": 1798651920,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261230",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_171600",
     "arrival": 1798651920,
     "departure": 1798651920,
@@ -11968,6 +11959,15 @@
     "direction": 1,
     "date": "20261230",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_183200",
+    "arrival": 1798651920,
+    "departure": 1798651920,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261230",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_172600",
@@ -12879,15 +12879,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_174500",
-    "arrival": 1798735500,
-    "departure": 1798735500,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261231",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_162900",
     "arrival": 1798735500,
     "departure": 1798735500,
@@ -12895,6 +12886,15 @@
     "direction": 1,
     "date": "20261231",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_174500",
+    "arrival": 1798735500,
+    "departure": 1798735500,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261231",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_163800",
@@ -12933,15 +12933,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "1934_1000010_03GC.AR_183200",
-    "arrival": 1798738320,
-    "departure": 1798738320,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20261231",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "1934_1000010_03AR.GC_171600",
     "arrival": 1798738320,
     "departure": 1798738320,
@@ -12949,6 +12940,15 @@
     "direction": 1,
     "date": "20261231",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "1934_1000010_03GC.AR_183200",
+    "arrival": 1798738320,
+    "departure": 1798738320,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20261231",
+    "stopId": "GECHR"
   },
   {
     "tripId": "1934_1000010_03AR.GC_172600",
@@ -14625,15 +14625,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1799048760,
-    "departure": 1799048760,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270104",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1799048760,
     "departure": 1799048760,
@@ -14641,6 +14632,15 @@
     "direction": 1,
     "date": "20270104",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1799048760,
+    "departure": 1799048760,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270104",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -14760,15 +14760,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1799056860,
-    "departure": 1799056860,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270104",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1799056860,
     "departure": 1799056860,
@@ -14776,6 +14767,15 @@
     "direction": 0,
     "date": "20270104",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1799056860,
+    "departure": 1799056860,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270104",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -15255,15 +15255,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1799085780,
-    "departure": 1799085780,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270104",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1799085780,
     "departure": 1799085780,
@@ -15271,6 +15262,15 @@
     "direction": 0,
     "date": "20270104",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1799085780,
+    "departure": 1799085780,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270104",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -15606,15 +15606,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1799135160,
-    "departure": 1799135160,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270105",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1799135160,
     "departure": 1799135160,
@@ -15622,6 +15613,15 @@
     "direction": 1,
     "date": "20270105",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1799135160,
+    "departure": 1799135160,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270105",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -15741,15 +15741,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1799143260,
-    "departure": 1799143260,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270105",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1799143260,
     "departure": 1799143260,
@@ -15757,6 +15748,15 @@
     "direction": 0,
     "date": "20270105",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1799143260,
+    "departure": 1799143260,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270105",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -16236,15 +16236,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1799172180,
-    "departure": 1799172180,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270105",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1799172180,
     "departure": 1799172180,
@@ -16252,6 +16243,15 @@
     "direction": 0,
     "date": "20270105",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1799172180,
+    "departure": 1799172180,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270105",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -16587,15 +16587,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1799221560,
-    "departure": 1799221560,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270106",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1799221560,
     "departure": 1799221560,
@@ -16603,6 +16594,15 @@
     "direction": 1,
     "date": "20270106",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1799221560,
+    "departure": 1799221560,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270106",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -16722,15 +16722,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1799229660,
-    "departure": 1799229660,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270106",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1799229660,
     "departure": 1799229660,
@@ -16738,6 +16729,15 @@
     "direction": 0,
     "date": "20270106",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1799229660,
+    "departure": 1799229660,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270106",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -17217,15 +17217,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1799258580,
-    "departure": 1799258580,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270106",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1799258580,
     "departure": 1799258580,
@@ -17233,6 +17224,15 @@
     "direction": 0,
     "date": "20270106",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1799258580,
+    "departure": 1799258580,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270106",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -17568,15 +17568,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1799307960,
-    "departure": 1799307960,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270107",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1799307960,
     "departure": 1799307960,
@@ -17584,6 +17575,15 @@
     "direction": 1,
     "date": "20270107",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1799307960,
+    "departure": 1799307960,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270107",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -17703,15 +17703,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1799316060,
-    "departure": 1799316060,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270107",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1799316060,
     "departure": 1799316060,
@@ -17719,6 +17710,15 @@
     "direction": 0,
     "date": "20270107",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1799316060,
+    "departure": 1799316060,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270107",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -18198,15 +18198,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1799344980,
-    "departure": 1799344980,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270107",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1799344980,
     "departure": 1799344980,
@@ -18214,6 +18205,15 @@
     "direction": 0,
     "date": "20270107",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1799344980,
+    "departure": 1799344980,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270107",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -18549,15 +18549,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1799394360,
-    "departure": 1799394360,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270108",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1799394360,
     "departure": 1799394360,
@@ -18565,6 +18556,15 @@
     "direction": 1,
     "date": "20270108",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1799394360,
+    "departure": 1799394360,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270108",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -18684,15 +18684,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1799402460,
-    "departure": 1799402460,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270108",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1799402460,
     "departure": 1799402460,
@@ -18700,6 +18691,15 @@
     "direction": 0,
     "date": "20270108",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1799402460,
+    "departure": 1799402460,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270108",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -19179,15 +19179,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1799431380,
-    "departure": 1799431380,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270108",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1799431380,
     "departure": 1799431380,
@@ -19195,6 +19186,15 @@
     "direction": 0,
     "date": "20270108",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1799431380,
+    "departure": 1799431380,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270108",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -20529,15 +20529,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1799653560,
-    "departure": 1799653560,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270111",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1799653560,
     "departure": 1799653560,
@@ -20545,6 +20536,15 @@
     "direction": 1,
     "date": "20270111",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1799653560,
+    "departure": 1799653560,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270111",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -20664,15 +20664,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1799661660,
-    "departure": 1799661660,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270111",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1799661660,
     "departure": 1799661660,
@@ -20680,6 +20671,15 @@
     "direction": 0,
     "date": "20270111",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1799661660,
+    "departure": 1799661660,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270111",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -21159,15 +21159,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1799690580,
-    "departure": 1799690580,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270111",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1799690580,
     "departure": 1799690580,
@@ -21175,6 +21166,15 @@
     "direction": 0,
     "date": "20270111",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1799690580,
+    "departure": 1799690580,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270111",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -21510,15 +21510,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1799739960,
-    "departure": 1799739960,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270112",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1799739960,
     "departure": 1799739960,
@@ -21526,6 +21517,15 @@
     "direction": 1,
     "date": "20270112",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1799739960,
+    "departure": 1799739960,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270112",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -21645,15 +21645,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1799748060,
-    "departure": 1799748060,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270112",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1799748060,
     "departure": 1799748060,
@@ -21661,6 +21652,15 @@
     "direction": 0,
     "date": "20270112",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1799748060,
+    "departure": 1799748060,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270112",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -22140,15 +22140,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1799776980,
-    "departure": 1799776980,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270112",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1799776980,
     "departure": 1799776980,
@@ -22156,6 +22147,15 @@
     "direction": 0,
     "date": "20270112",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1799776980,
+    "departure": 1799776980,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270112",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -22491,15 +22491,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1799826360,
-    "departure": 1799826360,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270113",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1799826360,
     "departure": 1799826360,
@@ -22507,6 +22498,15 @@
     "direction": 1,
     "date": "20270113",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1799826360,
+    "departure": 1799826360,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270113",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -22626,15 +22626,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1799834460,
-    "departure": 1799834460,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270113",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1799834460,
     "departure": 1799834460,
@@ -22642,6 +22633,15 @@
     "direction": 0,
     "date": "20270113",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1799834460,
+    "departure": 1799834460,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270113",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -23121,15 +23121,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1799863380,
-    "departure": 1799863380,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270113",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1799863380,
     "departure": 1799863380,
@@ -23137,6 +23128,15 @@
     "direction": 0,
     "date": "20270113",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1799863380,
+    "departure": 1799863380,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270113",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -23472,15 +23472,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1799912760,
-    "departure": 1799912760,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270114",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1799912760,
     "departure": 1799912760,
@@ -23488,6 +23479,15 @@
     "direction": 1,
     "date": "20270114",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1799912760,
+    "departure": 1799912760,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270114",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -23607,15 +23607,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1799920860,
-    "departure": 1799920860,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270114",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1799920860,
     "departure": 1799920860,
@@ -23623,6 +23614,15 @@
     "direction": 0,
     "date": "20270114",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1799920860,
+    "departure": 1799920860,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270114",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -24102,15 +24102,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1799949780,
-    "departure": 1799949780,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270114",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1799949780,
     "departure": 1799949780,
@@ -24118,6 +24109,15 @@
     "direction": 0,
     "date": "20270114",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1799949780,
+    "departure": 1799949780,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270114",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -24453,15 +24453,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1799999160,
-    "departure": 1799999160,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270115",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1799999160,
     "departure": 1799999160,
@@ -24469,6 +24460,15 @@
     "direction": 1,
     "date": "20270115",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1799999160,
+    "departure": 1799999160,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270115",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -24588,15 +24588,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1800007260,
-    "departure": 1800007260,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270115",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1800007260,
     "departure": 1800007260,
@@ -24604,6 +24595,15 @@
     "direction": 0,
     "date": "20270115",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1800007260,
+    "departure": 1800007260,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270115",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -25083,15 +25083,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1800036180,
-    "departure": 1800036180,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270115",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1800036180,
     "departure": 1800036180,
@@ -25099,6 +25090,15 @@
     "direction": 0,
     "date": "20270115",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1800036180,
+    "departure": 1800036180,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270115",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -26433,15 +26433,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1800258360,
-    "departure": 1800258360,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270118",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1800258360,
     "departure": 1800258360,
@@ -26449,6 +26440,15 @@
     "direction": 1,
     "date": "20270118",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1800258360,
+    "departure": 1800258360,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270118",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -26568,15 +26568,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1800266460,
-    "departure": 1800266460,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270118",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1800266460,
     "departure": 1800266460,
@@ -26584,6 +26575,15 @@
     "direction": 0,
     "date": "20270118",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1800266460,
+    "departure": 1800266460,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270118",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -27063,15 +27063,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1800295380,
-    "departure": 1800295380,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270118",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1800295380,
     "departure": 1800295380,
@@ -27079,6 +27070,15 @@
     "direction": 0,
     "date": "20270118",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1800295380,
+    "departure": 1800295380,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270118",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -27414,15 +27414,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1800344760,
-    "departure": 1800344760,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270119",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1800344760,
     "departure": 1800344760,
@@ -27430,6 +27421,15 @@
     "direction": 1,
     "date": "20270119",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1800344760,
+    "departure": 1800344760,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270119",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -27549,15 +27549,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1800352860,
-    "departure": 1800352860,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270119",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1800352860,
     "departure": 1800352860,
@@ -27565,6 +27556,15 @@
     "direction": 0,
     "date": "20270119",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1800352860,
+    "departure": 1800352860,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270119",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -28044,15 +28044,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1800381780,
-    "departure": 1800381780,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270119",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1800381780,
     "departure": 1800381780,
@@ -28060,6 +28051,15 @@
     "direction": 0,
     "date": "20270119",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1800381780,
+    "departure": 1800381780,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270119",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -28395,15 +28395,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1800431160,
-    "departure": 1800431160,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270120",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1800431160,
     "departure": 1800431160,
@@ -28411,6 +28402,15 @@
     "direction": 1,
     "date": "20270120",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1800431160,
+    "departure": 1800431160,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270120",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -28530,15 +28530,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1800439260,
-    "departure": 1800439260,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270120",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1800439260,
     "departure": 1800439260,
@@ -28546,6 +28537,15 @@
     "direction": 0,
     "date": "20270120",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1800439260,
+    "departure": 1800439260,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270120",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -29025,15 +29025,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1800468180,
-    "departure": 1800468180,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270120",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1800468180,
     "departure": 1800468180,
@@ -29041,6 +29032,15 @@
     "direction": 0,
     "date": "20270120",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1800468180,
+    "departure": 1800468180,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270120",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -29376,15 +29376,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1800517560,
-    "departure": 1800517560,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270121",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1800517560,
     "departure": 1800517560,
@@ -29392,6 +29383,15 @@
     "direction": 1,
     "date": "20270121",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1800517560,
+    "departure": 1800517560,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270121",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -29511,15 +29511,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1800525660,
-    "departure": 1800525660,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270121",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1800525660,
     "departure": 1800525660,
@@ -29527,6 +29518,15 @@
     "direction": 0,
     "date": "20270121",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1800525660,
+    "departure": 1800525660,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270121",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -30006,15 +30006,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1800554580,
-    "departure": 1800554580,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270121",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1800554580,
     "departure": 1800554580,
@@ -30022,6 +30013,15 @@
     "direction": 0,
     "date": "20270121",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1800554580,
+    "departure": 1800554580,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270121",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -30357,15 +30357,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1800603960,
-    "departure": 1800603960,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270122",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1800603960,
     "departure": 1800603960,
@@ -30373,6 +30364,15 @@
     "direction": 1,
     "date": "20270122",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1800603960,
+    "departure": 1800603960,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270122",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -30492,15 +30492,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1800612060,
-    "departure": 1800612060,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270122",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1800612060,
     "departure": 1800612060,
@@ -30508,6 +30499,15 @@
     "direction": 0,
     "date": "20270122",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1800612060,
+    "departure": 1800612060,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270122",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -30987,15 +30987,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1800640980,
-    "departure": 1800640980,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270122",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1800640980,
     "departure": 1800640980,
@@ -31003,6 +30994,15 @@
     "direction": 0,
     "date": "20270122",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1800640980,
+    "departure": 1800640980,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270122",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -32337,15 +32337,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1800863160,
-    "departure": 1800863160,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270125",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1800863160,
     "departure": 1800863160,
@@ -32353,6 +32344,15 @@
     "direction": 1,
     "date": "20270125",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1800863160,
+    "departure": 1800863160,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270125",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -32472,15 +32472,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1800871260,
-    "departure": 1800871260,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270125",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1800871260,
     "departure": 1800871260,
@@ -32488,6 +32479,15 @@
     "direction": 0,
     "date": "20270125",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1800871260,
+    "departure": 1800871260,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270125",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -32967,15 +32967,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1800900180,
-    "departure": 1800900180,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270125",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1800900180,
     "departure": 1800900180,
@@ -32983,6 +32974,15 @@
     "direction": 0,
     "date": "20270125",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1800900180,
+    "departure": 1800900180,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270125",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -33318,15 +33318,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1800949560,
-    "departure": 1800949560,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270126",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1800949560,
     "departure": 1800949560,
@@ -33334,6 +33325,15 @@
     "direction": 1,
     "date": "20270126",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1800949560,
+    "departure": 1800949560,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270126",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -33453,15 +33453,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1800957660,
-    "departure": 1800957660,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270126",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1800957660,
     "departure": 1800957660,
@@ -33469,6 +33460,15 @@
     "direction": 0,
     "date": "20270126",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1800957660,
+    "departure": 1800957660,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270126",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -33948,15 +33948,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1800986580,
-    "departure": 1800986580,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270126",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1800986580,
     "departure": 1800986580,
@@ -33964,6 +33955,15 @@
     "direction": 0,
     "date": "20270126",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1800986580,
+    "departure": 1800986580,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270126",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -34299,15 +34299,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1801035960,
-    "departure": 1801035960,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270127",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1801035960,
     "departure": 1801035960,
@@ -34315,6 +34306,15 @@
     "direction": 1,
     "date": "20270127",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1801035960,
+    "departure": 1801035960,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270127",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -34434,15 +34434,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1801044060,
-    "departure": 1801044060,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270127",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1801044060,
     "departure": 1801044060,
@@ -34450,6 +34441,15 @@
     "direction": 0,
     "date": "20270127",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1801044060,
+    "departure": 1801044060,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270127",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -34929,15 +34929,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1801072980,
-    "departure": 1801072980,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270127",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1801072980,
     "departure": 1801072980,
@@ -34945,6 +34936,15 @@
     "direction": 0,
     "date": "20270127",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1801072980,
+    "departure": 1801072980,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270127",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -35280,15 +35280,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1801122360,
-    "departure": 1801122360,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270128",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1801122360,
     "departure": 1801122360,
@@ -35296,6 +35287,15 @@
     "direction": 1,
     "date": "20270128",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1801122360,
+    "departure": 1801122360,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270128",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -35415,15 +35415,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1801130460,
-    "departure": 1801130460,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270128",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1801130460,
     "departure": 1801130460,
@@ -35431,6 +35422,15 @@
     "direction": 0,
     "date": "20270128",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1801130460,
+    "departure": 1801130460,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270128",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -35910,15 +35910,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1801159380,
-    "departure": 1801159380,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270128",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1801159380,
     "departure": 1801159380,
@@ -35926,6 +35917,15 @@
     "direction": 0,
     "date": "20270128",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1801159380,
+    "departure": 1801159380,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270128",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -36261,15 +36261,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1801208760,
-    "departure": 1801208760,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270129",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1801208760,
     "departure": 1801208760,
@@ -36277,6 +36268,15 @@
     "direction": 1,
     "date": "20270129",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1801208760,
+    "departure": 1801208760,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270129",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -36396,15 +36396,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1801216860,
-    "departure": 1801216860,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270129",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1801216860,
     "departure": 1801216860,
@@ -36412,6 +36403,15 @@
     "direction": 0,
     "date": "20270129",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1801216860,
+    "departure": 1801216860,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270129",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -36891,15 +36891,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1801245780,
-    "departure": 1801245780,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270129",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1801245780,
     "departure": 1801245780,
@@ -36907,6 +36898,15 @@
     "direction": 0,
     "date": "20270129",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1801245780,
+    "departure": 1801245780,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270129",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -38241,15 +38241,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1801467960,
-    "departure": 1801467960,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270201",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1801467960,
     "departure": 1801467960,
@@ -38257,6 +38248,15 @@
     "direction": 1,
     "date": "20270201",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1801467960,
+    "departure": 1801467960,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270201",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -38376,15 +38376,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1801476060,
-    "departure": 1801476060,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270201",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1801476060,
     "departure": 1801476060,
@@ -38392,6 +38383,15 @@
     "direction": 0,
     "date": "20270201",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1801476060,
+    "departure": 1801476060,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270201",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -38871,15 +38871,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1801504980,
-    "departure": 1801504980,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270201",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1801504980,
     "departure": 1801504980,
@@ -38887,6 +38878,15 @@
     "direction": 0,
     "date": "20270201",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1801504980,
+    "departure": 1801504980,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270201",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -39222,15 +39222,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1801554360,
-    "departure": 1801554360,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270202",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1801554360,
     "departure": 1801554360,
@@ -39238,6 +39229,15 @@
     "direction": 1,
     "date": "20270202",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1801554360,
+    "departure": 1801554360,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270202",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -39357,15 +39357,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1801562460,
-    "departure": 1801562460,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270202",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1801562460,
     "departure": 1801562460,
@@ -39373,6 +39364,15 @@
     "direction": 0,
     "date": "20270202",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1801562460,
+    "departure": 1801562460,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270202",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -39852,15 +39852,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1801591380,
-    "departure": 1801591380,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270202",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1801591380,
     "departure": 1801591380,
@@ -39868,6 +39859,15 @@
     "direction": 0,
     "date": "20270202",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1801591380,
+    "departure": 1801591380,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270202",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -40203,15 +40203,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1801640760,
-    "departure": 1801640760,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270203",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1801640760,
     "departure": 1801640760,
@@ -40219,6 +40210,15 @@
     "direction": 1,
     "date": "20270203",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1801640760,
+    "departure": 1801640760,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270203",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -40338,15 +40338,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1801648860,
-    "departure": 1801648860,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270203",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1801648860,
     "departure": 1801648860,
@@ -40354,6 +40345,15 @@
     "direction": 0,
     "date": "20270203",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1801648860,
+    "departure": 1801648860,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270203",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -40833,15 +40833,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1801677780,
-    "departure": 1801677780,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270203",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1801677780,
     "departure": 1801677780,
@@ -40849,6 +40840,15 @@
     "direction": 0,
     "date": "20270203",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1801677780,
+    "departure": 1801677780,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270203",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -41184,15 +41184,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1801727160,
-    "departure": 1801727160,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270204",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1801727160,
     "departure": 1801727160,
@@ -41200,6 +41191,15 @@
     "direction": 1,
     "date": "20270204",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1801727160,
+    "departure": 1801727160,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270204",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -41319,15 +41319,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1801735260,
-    "departure": 1801735260,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270204",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1801735260,
     "departure": 1801735260,
@@ -41335,6 +41326,15 @@
     "direction": 0,
     "date": "20270204",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1801735260,
+    "departure": 1801735260,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270204",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -41814,15 +41814,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1801764180,
-    "departure": 1801764180,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270204",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1801764180,
     "departure": 1801764180,
@@ -41830,6 +41821,15 @@
     "direction": 0,
     "date": "20270204",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1801764180,
+    "departure": 1801764180,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270204",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -42165,15 +42165,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1801813560,
-    "departure": 1801813560,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270205",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1801813560,
     "departure": 1801813560,
@@ -42181,6 +42172,15 @@
     "direction": 1,
     "date": "20270205",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1801813560,
+    "departure": 1801813560,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270205",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -42300,15 +42300,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1801821660,
-    "departure": 1801821660,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270205",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1801821660,
     "departure": 1801821660,
@@ -42316,6 +42307,15 @@
     "direction": 0,
     "date": "20270205",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1801821660,
+    "departure": 1801821660,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270205",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -42795,15 +42795,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1801850580,
-    "departure": 1801850580,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270205",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1801850580,
     "departure": 1801850580,
@@ -42811,6 +42802,15 @@
     "direction": 0,
     "date": "20270205",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1801850580,
+    "departure": 1801850580,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270205",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -44145,15 +44145,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1802072760,
-    "departure": 1802072760,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270208",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1802072760,
     "departure": 1802072760,
@@ -44161,6 +44152,15 @@
     "direction": 1,
     "date": "20270208",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1802072760,
+    "departure": 1802072760,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270208",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -44280,15 +44280,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1802080860,
-    "departure": 1802080860,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270208",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1802080860,
     "departure": 1802080860,
@@ -44296,6 +44287,15 @@
     "direction": 0,
     "date": "20270208",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1802080860,
+    "departure": 1802080860,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270208",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -44775,15 +44775,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1802109780,
-    "departure": 1802109780,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270208",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1802109780,
     "departure": 1802109780,
@@ -44791,6 +44782,15 @@
     "direction": 0,
     "date": "20270208",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1802109780,
+    "departure": 1802109780,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270208",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -45126,15 +45126,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1802159160,
-    "departure": 1802159160,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270209",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1802159160,
     "departure": 1802159160,
@@ -45142,6 +45133,15 @@
     "direction": 1,
     "date": "20270209",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1802159160,
+    "departure": 1802159160,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270209",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -45261,15 +45261,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1802167260,
-    "departure": 1802167260,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270209",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1802167260,
     "departure": 1802167260,
@@ -45277,6 +45268,15 @@
     "direction": 0,
     "date": "20270209",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1802167260,
+    "departure": 1802167260,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270209",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -45756,15 +45756,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1802196180,
-    "departure": 1802196180,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270209",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1802196180,
     "departure": 1802196180,
@@ -45772,6 +45763,15 @@
     "direction": 0,
     "date": "20270209",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1802196180,
+    "departure": 1802196180,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270209",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -46107,15 +46107,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1802245560,
-    "departure": 1802245560,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270210",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1802245560,
     "departure": 1802245560,
@@ -46123,6 +46114,15 @@
     "direction": 1,
     "date": "20270210",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1802245560,
+    "departure": 1802245560,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270210",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -46242,15 +46242,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1802253660,
-    "departure": 1802253660,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270210",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1802253660,
     "departure": 1802253660,
@@ -46258,6 +46249,15 @@
     "direction": 0,
     "date": "20270210",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1802253660,
+    "departure": 1802253660,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270210",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -46737,15 +46737,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1802282580,
-    "departure": 1802282580,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270210",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1802282580,
     "departure": 1802282580,
@@ -46753,6 +46744,15 @@
     "direction": 0,
     "date": "20270210",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1802282580,
+    "departure": 1802282580,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270210",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -47088,15 +47088,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1802331960,
-    "departure": 1802331960,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270211",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1802331960,
     "departure": 1802331960,
@@ -47104,6 +47095,15 @@
     "direction": 1,
     "date": "20270211",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1802331960,
+    "departure": 1802331960,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270211",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -47223,15 +47223,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1802340060,
-    "departure": 1802340060,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270211",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1802340060,
     "departure": 1802340060,
@@ -47239,6 +47230,15 @@
     "direction": 0,
     "date": "20270211",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1802340060,
+    "departure": 1802340060,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270211",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -47718,15 +47718,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1802368980,
-    "departure": 1802368980,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270211",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1802368980,
     "departure": 1802368980,
@@ -47734,6 +47725,15 @@
     "direction": 0,
     "date": "20270211",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1802368980,
+    "departure": 1802368980,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270211",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
@@ -48069,15 +48069,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03GC.AR_084600",
-    "arrival": 1802418360,
-    "departure": 1802418360,
-    "headsign": "AUBIÈRE Pl. des Ramacles",
-    "direction": 0,
-    "date": "20270212",
-    "stopId": "GECHR"
-  },
-  {
     "tripId": "2174_1000020_03AR.GC_073200",
     "arrival": 1802418360,
     "departure": 1802418360,
@@ -48085,6 +48076,15 @@
     "direction": 1,
     "date": "20270212",
     "stopId": "GECHA"
+  },
+  {
+    "tripId": "2174_1000020_03GC.AR_084600",
+    "arrival": 1802418360,
+    "departure": 1802418360,
+    "headsign": "AUBIÈRE Pl. des Ramacles",
+    "direction": 0,
+    "date": "20270212",
+    "stopId": "GECHR"
   },
   {
     "tripId": "2174_1000020_03AR.GC_074100",
@@ -48204,15 +48204,6 @@
     "stopId": "GECHA"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_100300",
-    "arrival": 1802426460,
-    "departure": 1802426460,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270212",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_110100",
     "arrival": 1802426460,
     "departure": 1802426460,
@@ -48220,6 +48211,15 @@
     "direction": 0,
     "date": "20270212",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_100300",
+    "arrival": 1802426460,
+    "departure": 1802426460,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270212",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03GC.AR_111200",
@@ -48699,15 +48699,6 @@
     "stopId": "GECHR"
   },
   {
-    "tripId": "2174_1000020_03AR.GC_174800",
-    "arrival": 1802455380,
-    "departure": 1802455380,
-    "headsign": "GERZAT Champfleuri",
-    "direction": 1,
-    "date": "20270212",
-    "stopId": "GECHA"
-  },
-  {
     "tripId": "2174_1000020_03GC.AR_190300",
     "arrival": 1802455380,
     "departure": 1802455380,
@@ -48715,6 +48706,15 @@
     "direction": 0,
     "date": "20270212",
     "stopId": "GECHR"
+  },
+  {
+    "tripId": "2174_1000020_03AR.GC_174800",
+    "arrival": 1802455380,
+    "departure": 1802455380,
+    "headsign": "GERZAT Champfleuri",
+    "direction": 1,
+    "date": "20270212",
+    "stopId": "GECHA"
   },
   {
     "tripId": "2174_1000020_03AR.GC_181000",
