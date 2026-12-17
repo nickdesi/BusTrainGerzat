@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import BottomNav from "@/components/BottomNav";
 
 export const metadata: Metadata = {
-    title: "Départs Bus E1 & TER Gerzat en Direct",
-    description: "Prochains départs en direct à Gerzat : bus T2C Ligne E1 (Champfleuri, Patural) et trains TER SNCF vers Clermont-Ferrand et Riom.",
+    title: "Horaires Bus T2C Ligne E1 & TER Gerzat",
+    description: "Horaires en temps réel du bus T2C Ligne E1 (Gerzat Champfleuri, Patural ↔ Clermont-Ferrand) et trains TER SNCF. Prochains passages, retards et carte live.",
     alternates: {
         canonical: "/app",
     },
     openGraph: {
-        title: "Départs Bus E1 & TER Gerzat en Direct • Gerzat Live",
-        description: "Prochains passages en direct des bus T2C Ligne E1 et trains TER en gare de Gerzat.",
+        title: "Horaires Bus T2C Ligne E1 & TER Gerzat • Gerzat Live",
+        description: "Horaires en temps réel du bus T2C Ligne E1 (Gerzat ↔ Clermont-Ferrand) et trains TER SNCF.",
         url: "https://gerzatlive.desimone.fr/app",
     },
     twitter: {
-        title: "Départs Bus E1 & TER Gerzat en Direct • Gerzat Live",
-        description: "Prochains passages en direct des bus T2C Ligne E1 et trains TER en gare de Gerzat.",
+        title: "Horaires Bus T2C Ligne E1 & TER Gerzat • Gerzat Live",
+        description: "Horaires en temps réel du bus T2C Ligne E1 (Gerzat ↔ Clermont-Ferrand) et trains TER SNCF.",
     },
 };
 
