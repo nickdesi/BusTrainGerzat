@@ -21,6 +21,7 @@ export default function AppSeoFooter() {
         </p>
         <nav aria-label="Guides locaux" className="mt-3 flex flex-wrap gap-3">
           <Link href="/" className="text-yellow-300 hover:underline">Accueil</Link>
+          <Link href="/app/itineraires" className="text-amber-300 hover:underline">Itinéraires T2C &amp; TER</Link>
           <Link href="/gare-de-gerzat" className="text-blue-300 hover:underline">Gare de Gerzat (TER)</Link>
           <Link href="/bus-t2c-gerzat" className="text-yellow-300 hover:underline">Bus T2C Ligne E1</Link>
           <Link href="/arrets/champfleuri" className="text-zinc-300 hover:underline">Arrêt Champfleuri</Link>

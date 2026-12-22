@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, ArrowDownLeft, Map } from 'lucide-react';
+import { ArrowUpRight, ArrowDownLeft, Route, Map } from 'lucide-react';
 
 interface NavItem {
     href: string;
@@ -13,6 +13,7 @@ interface NavItem {
 const navItems: NavItem[] = [
     { href: '/app', label: 'Départs', icon: <ArrowUpRight size={24} /> },
     { href: '/app/arrivees', label: 'Arrivées', icon: <ArrowDownLeft size={24} /> },
+    { href: '/app/itineraires', label: 'Itinéraires', icon: <Route size={24} /> },
     { href: '/app/carte', label: 'Carte', icon: <Map size={24} /> },
 ];
 
@@ -24,7 +25,7 @@ export default function BottomNav() {
             className="fixed inset-x-0 bottom-0 z-[var(--z-sticky)] px-3 pb-3 pt-2 safe-area-bottom md:bottom-auto md:top-4 md:px-4 md:pb-0"
             aria-label="Navigation principale"
         >
-            <div className="mx-auto flex h-[72px] max-w-md items-center justify-between rounded-[1.75rem] glass-strong p-2 md:h-16 md:max-w-lg">
+            <div className="mx-auto flex h-[72px] max-w-md items-center justify-between rounded-[1.75rem] glass-strong p-2 md:h-16 md:max-w-2xl">
                 {navItems.map((item) => {
                     const isActive = pathname === item.href;
                     return (
