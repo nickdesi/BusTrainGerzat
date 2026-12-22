@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const LAST_MODIFIED = new Date("2026-12-14T12:00:00.000Z");
+const LAST_MODIFIED = new Date("2026-12-22T14:30:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://gerzatlive.desimone.fr";

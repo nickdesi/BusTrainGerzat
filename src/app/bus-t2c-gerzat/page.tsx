@@ -84,6 +84,27 @@ export default function BusT2CGerzatPage() {
           Si vous cherchiez les horaires de l’ancienne <strong>ligne 20 à Gerzat</strong>, la liaison structurante vers Clermont-Ferrand est assurée par la <strong>Ligne Express E1</strong>. Le moteur de Gerzat Live assure la continuité de suivi entre les identifiants GTFS historiques et la ligne E1 actuelle.
         </p>
       </section>
+
+      <section className="rounded-3xl border border-yellow-400/20 bg-yellow-400/[0.06] p-6">
+        <h2 className="text-xl font-bold text-white">Calculer un itinéraire T2C (E1, Tram A et TER)</h2>
+        <p className="mt-2 text-sm leading-6 text-zinc-300">
+          Besoin de rejoindre Place de Jaude, la Gare SNCF, Aubière ou un autre arrêt de Clermont Auvergne Métropole ? Le calculateur d’itinéraires combine la ligne <strong>E1</strong> (avec correspondance rapide vers le <strong>Tram A</strong> à <em>1er Mai</em>), les alertes trafic et les retards GTFS-RT en direct.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link
+            href="/app/itineraires"
+            className="inline-flex min-h-11 items-center rounded-full bg-yellow-400 px-5 py-2 text-sm font-bold text-black transition-colors hover:bg-yellow-300"
+          >
+            Ouvrir le calculateur d’itinéraires
+          </Link>
+          <Link
+            href="/app/carte"
+            className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/5 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+          >
+            Carte live Ligne E1
+          </Link>
+        </div>
+      </section>
     </GuidePageShell>
   );
 }

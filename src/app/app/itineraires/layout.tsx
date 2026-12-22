@@ -1,22 +1,22 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Calculateur d'Itinéraires T2C & TER depuis Gerzat",
+  title: 'Itinéraires T2C Clermont-Ferrand & Gerzat : Bus, Tram & TER',
   description:
-    "Calculez votre itinéraire bus et tram T2C (plus alternative TER SNCF) entre Gerzat et toute la métropole de Clermont-Ferrand. Horaires, correspondances, accès PMR et perturbations trafic.",
+    'Calculez votre itinéraire T2C (bus E1, E2, E3, tram A et toutes lignes) et TER SNCF entre Gerzat et Clermont-Ferrand. Retards temps réel GTFS-RT, alertes trafic, PMR et tracé sur carte.',
   alternates: {
     canonical: '/app/itineraires',
   },
   openGraph: {
-    title: "Itinéraires T2C & TER depuis Gerzat • Gerzat Live",
+    title: 'Itinéraires T2C Clermont-Ferrand & Gerzat • Gerzat Live',
     description:
-      "Planifiez vos trajets T2C (bus, tram) et découvrez les alternatives TER SNCF entre Gerzat et Clermont-Ferrand.",
+      'Planifiez vos trajets bus & tram T2C avec retards GTFS-RT, alertes trafic en direct et alternative TER SNCF (~7 min).',
     url: 'https://gerzatlive.desimone.fr/app/itineraires',
   },
   twitter: {
-    title: "Itinéraires T2C & TER depuis Gerzat • Gerzat Live",
+    title: 'Itinéraires T2C Clermont-Ferrand & Gerzat • Gerzat Live',
     description:
-      "Planifiez vos trajets T2C (bus, tram) et découvrez les alternatives TER SNCF entre Gerzat et Clermont-Ferrand.",
+      'Planifiez vos trajets bus & tram T2C avec retards GTFS-RT, alertes trafic en direct et alternative TER SNCF (~7 min).',
   },
 };
 
