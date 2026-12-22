@@ -27,6 +27,11 @@ export const GERZAT_FAQS: readonly FaqItem[] = [
       'Oui. Gerzat Live agrège les flux temps réel GTFS-RT de la T2C et l’API temps réel SNCF TER pour afficher les retards, suppressions, voies/quais et positions GPS des bus sur la carte.',
   },
   {
+    question: 'Peut-on calculer un itinéraire T2C depuis Gerzat sur Gerzat Live ?',
+    answer:
+      'Oui. Le module Itinéraires (/app/itineraires) interroge le réseau T2C (bus et tram) et la Base Adresse Nationale avec tracé Leaflet, alertes trafic en direct, filtre sans correspondance, vérification d’accessibilité PMR des arrêts et suggestion express TER (~7 min) entre Gerzat et Clermont-Ferrand.',
+  },
+  {
     question: 'Que se passe-t-il si le flux temps réel T2C ou SNCF est indisponible ?',
     answer:
       'L’application bascule automatiquement sur les horaires théoriques officiels tout en affichant un bandeau d’information afin de ne jamais bloquer la consultation.',
@@ -74,7 +79,7 @@ const WEBSITE_ENTITY = {
   url: 'https://gerzatlive.desimone.fr',
   name: 'Gerzat Live',
   alternateName: ['GerzatLive', 'gerzat live', 'gerzatlive', 'Bus Train Gerzat'],
-  description: 'Horaires en direct des bus T2C (ligne E1) et trains TER SNCF à Gerzat.',
+  description: 'Horaires en direct des bus T2C (ligne E1), trains TER SNCF et calculateur d’itinéraires à Gerzat.',
   inLanguage: 'fr-FR',
   publisher: {
     '@type': 'Organization',

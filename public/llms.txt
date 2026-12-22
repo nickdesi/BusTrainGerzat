@@ -7,6 +7,7 @@
 - [Accueil](https://gerzatlive.desimone.fr): Présentation du service, comparatif Bus E1 vs TER, guide mobilité à Gerzat et questions fréquentes.
 - [Tableau des départs en direct](https://gerzatlive.desimone.fr/app): Prochains départs bus T2C Ligne E1 et trains TER SNCF en gare de Gerzat, retards et voies/quais.
 - [Arrivées à Gerzat](https://gerzatlive.desimone.fr/app/arrivees): Horaires d'arrivées en temps réel des bus et TER à Gerzat.
+- [Calculateur d'itinéraires T2C & TER](https://gerzatlive.desimone.fr/app/itineraires): Planification de trajets porte-à-porte sur le réseau T2C (bus & tram) avec autocomplétion arrêts/adresses, géolocalisation, alertes trafic, options PMR/direct, carte Leaflet et alternative express TER (~7 min).
 - [Carte interactive Ligne E1](https://gerzatlive.desimone.fr/app/carte): Position en direct des bus sur la ligne E1, arrêts et tracé complet.
 
 ## Guides locaux et arrêts à Gerzat
@@ -25,10 +26,11 @@
 ## Sources de données
 
 - Flux GTFS & GTFS-RT T2C (Clermont Auvergne Métropole / transport.data.gouv.fr).
+- API SIV T2C (`itineraries`, `stops`, `alerts`) et Base Adresse Nationale (`api-adresse.data.gouv.fr`) pour le calcul d'itinéraires.
 - API SNCF / Navitia temps réel pour les circulations TER.
 
 ## Questions fréquentes
 
 - **Quelle ligne de bus relie Gerzat à Clermont-Ferrand ?** La ligne T2C Express E1 (ex-ligne 20) dessert Gerzat (Champfleuri et Patural) en direction de Clermont-Ferrand, Aubière et Romagnat.
 - **Combien de temps dure le trajet en train TER entre Gerzat et Clermont-Ferrand ?** Environ 7 minutes en liaison directe depuis la gare de Gerzat.
-- **Les horaires sont-ils en temps réel ?** Oui, Gerzat Live agrège les flux temps réel GTFS-RT (T2C) et SNCF avec bascule automatique sur les horaires théoriques si un flux amont est indisponible.
+- **Les horaires sont-ils en temps réel ?** Oui sur les tableaux de départs/arrivées et la carte, Gerzat Live agrège les flux temps réel GTFS-RT (T2C) et SNCF avec bascule automatique sur les horaires théoriques. Le calculateur d'itinéraires s'appuie sur les horaires théoriques de l'API SIV T2C enrichis des alertes trafic en direct et des prochains TER temps réel.

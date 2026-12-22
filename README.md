@@ -2,7 +2,7 @@
 
 # 🚉 Gerzat Live
 
-**Hub multimodal en temps réel pour Gerzat (63360) — Bus T2C Ligne Express E1 & Trains TER SNCF.**
+**Hub multimodal en temps réel pour Gerzat (63360) — Bus T2C Ligne Express E1, Trains TER SNCF & Calculateur d'itinéraires.**
 
 [![CI Status](https://img.shields.io/github/actions/workflow/status/nickdesi/BusTrainGerzat/ci.yml?branch=main&style=for-the-badge&logo=github-actions&logoColor=white&label=CI)](https://github.com/nickdesi/BusTrainGerzat/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-4.2.0-f59e0b?style=for-the-badge&logo=semver&logoColor=white)](https://github.com/nickdesi/BusTrainGerzat/releases)
@@ -49,6 +49,7 @@
 
 * 🚌 **Bus T2C Ligne Express E1 (ex-Ligne 20)** : Prochains passages en temps réel (GTFS-RT) aux arrêts *Gerzat Champfleuri* et *Gerzat Patural* vers Clermont-Ferrand, Aubière et Romagnat.
 * 🚆 **Trains TER SNCF** : Départs et arrivées en direct à la **Gare de Gerzat** (liaisons vers Clermont-Ferrand en ~7 min, Riom-Châtel-Guyon, Vichy et Moulins).
+* 🧭 **Calculateur d'itinéraires T2C & TER** : Planification porte-à-porte sur tout le réseau T2C (bus & tram) avec autocomplétion arrêts/adresses (676 arrêts T2C + BAN), géolocalisation, alertes trafic en direct, filtres PMR / sans correspondance, tracé Leaflet et suggestion express TER (~7 min).
 * 🗺️ **Carte interactive multimodale** : Position GPS en direct des bus sur la ligne E1, tracés aller/retour et estimations horaires arrêt par arrêt.
 * 🛩️ **Afficheur Split-Flap 3D** : Tableau façon aéroport/gare avec horloge et bascule mécanique des horaires.
 * 📱 **PWA & Offline Ready** : Installable sur iOS et Android avec service worker, favoris locaux et bascule automatique sur les horaires théoriques si un flux amont est indisponible.
@@ -60,6 +61,7 @@
 | Fonctionnalité | Description |
 | :--- | :--- |
 | **Tableau Départs & Arrivées** | Vue unifiée bus T2C + trains TER avec calcul dynamique des retards, voies/quais, filtres et recherche instantanée. |
+| **Itinéraires T2C & TER** | Recherche porte-à-porte via API SIV T2C + Base Adresse Nationale (`Partir le / Arriver le`), alertes trafic en direct, tracé Leaflet, options direct/PMR et bannière TER express. |
 | **Carte Live Leaflet** | Suivi de la flotte E1 sur tuiles OpenStreetMap avec modes jour/nuit, filtrage par direction et sélection de véhicule. |
 | **Générateur GTFS 90 jours** | Compilation automatique des calendriers SMTC jusqu'à 90 jours d'avance pour garantir la continuité des horaires théoriques. |
 | **Fallback SIV & Nuit** | Bascule automatique sur les horaires théoriques et affichage des premiers départs du lendemain en consultation nocturne. |
@@ -74,6 +76,7 @@
 | `/` | Accueil, aperçu produit, comparatif Bus E1 vs TER et FAQ |
 | `/app` | Tableau des prochains départs en direct (Bus E1 + TER) |
 | `/app/arrivees` | Tableau des arrivées en temps réel à Gerzat |
+| `/app/itineraires` | Calculateur d'itinéraires T2C (bus & tram), alertes trafic, tracé Leaflet & alternative TER |
 | `/app/carte` | Carte interactive temps réel de la ligne T2C E1 |
 | `/gare-de-gerzat` | Guide pratique de la gare SNCF de Gerzat et liaisons TER |
 | `/bus-t2c-gerzat` | Guide de la ligne T2C Express E1 (et continuité ex-ligne 20) |
@@ -104,6 +107,8 @@ flowchart LR
   subgraph Sources[Sources Officielles]
     T2CStatic[GTFS SMTC / Clermont Métropole]
     T2CRT[GTFS-RT Protobuf / transport.data.gouv.fr]
+    T2CSIV[API SIV T2C / itineraries, stops, alerts]
+    BAN[Base Adresse Nationale / api-adresse.data.gouv.fr]
     SNCF[API SNCF / Navitia]
   end
 
@@ -118,24 +123,30 @@ flowchart LR
     BusService["bus.service.ts"]
     E1Service["t2c-line-e1.service.ts"]
     TrainService["train.service.ts"]
+    PlannerService["t2c-planner.service.ts"]
     ItinerariesService["t2c-itineraries.service.ts"]
   end
 
   subgraph UI[Composants UI / Hub]
     SplitFlap[SplitFlap 3D Board]
     Timeline[TripTimeline Spatiale]
+    Planner[Itinéraires + Carte Trajet]
     Map[Carte Live Leaflet]
   end
 
   T2CStatic --> Pipeline
   T2CRT --> BusService
   T2CRT --> E1Service
+  T2CSIV --> PlannerService
+  BAN --> PlannerService
   SNCF --> TrainService
+  TrainService -. Alternative TER .-> PlannerService
   Pipeline --> BusService
   Pipeline --> E1Service
   BusService --> SplitFlap
   E1Service --> Timeline
   E1Service --> Map
+  PlannerService --> Planner
   ItinerariesService -. Fallback Nuit .-> BusService
 ```
 
@@ -195,7 +206,7 @@ npm run lint
 # Vérification TypeScript
 npm run typecheck
 
-# Tests unitaires & intégration (13 suites, 118 tests)
+# Tests unitaires & intégration (14 suites, 126 tests)
 npm test
 
 # Build de production

@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     default: "Gerzat Live : Bus T2C & Trains TER à Gerzat en Direct",
     template: "%s • Gerzat Live",
   },
-  description: "Horaires en temps réel des bus T2C (Ligne E1) et trains TER SNCF à Gerzat. Départs, arrivées et carte live des véhicules.",
+  description: "Horaires en temps réel des bus T2C (Ligne E1) et trains TER SNCF à Gerzat. Départs, arrivées, calculateur d'itinéraires et carte live.",
   applicationName: "Gerzat Live",
   authors: [{ name: "Nicolas De Simone", url: "https://github.com/nickdesi" }],
   creator: "Nicolas De Simone",
@@ -42,6 +42,7 @@ export const metadata: Metadata = {
   },
   keywords: [
     "horaires bus Gerzat", "bus T2C ligne E1", "train TER Gerzat", "gare de Gerzat",
+    "itinéraires T2C", "calculateur itinéraire Gerzat",
     "temps réel T2C", "SNCF Gerzat", "Champfleuri", "Patural", "transports Clermont-Ferrand",
     "Clermont Auvergne Métropole", "mobilité Gerzat", "prochains départs bus train"
   ],
@@ -83,7 +84,7 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: "https://gerzatlive.desimone.fr",
     title: "Gerzat Live : Bus T2C & Trains TER à Gerzat en Direct",
-    description: "Horaires en direct des bus T2C (Ligne E1) et trains TER SNCF à Gerzat : départs, arrivées et carte live.",
+    description: "Horaires en direct des bus T2C (Ligne E1) et trains TER SNCF à Gerzat : départs, arrivées, itinéraires et carte live.",
     siteName: "Gerzat Live",
     images: [
       {

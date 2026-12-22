@@ -9,7 +9,6 @@ import {
     Clock3,
     ExternalLink,
     MapPinned,
-    Navigation,
     Radio,
     Route,
     ShieldCheck,
@@ -20,7 +19,7 @@ import {
 const highlights = [
     { value: 'E1', label: 'ligne bus suivie', icon: <BusFront className="h-4 w-4" /> },
     { value: 'TER', label: 'gare de Gerzat', icon: <TrainFront className="h-4 w-4" /> },
-    { value: 'Live', label: 'données terrain', icon: <Radio className="h-4 w-4" /> },
+    { value: 'T2C', label: 'itinéraires & alertes', icon: <Route className="h-4 w-4" /> },
 ];
 
 const features = [
@@ -30,14 +29,14 @@ const features = [
         description: 'Bus et trains rassemblés dans un tableau clair, pensé pour décider vite avant de partir.',
     },
     {
+        icon: <Route className="h-5 w-5" />,
+        title: 'Itinéraires T2C & TER',
+        description: 'Calcul de trajets bus et tram avec tracé Leaflet, alertes trafic, filtre direct/PMR et alternative TER.',
+    },
+    {
         icon: <MapPinned className="h-5 w-5" />,
         title: 'Carte temps réel',
         description: 'Visualisation de la ligne E1, des arrêts importants et des véhicules actifs.',
-    },
-    {
-        icon: <Navigation className="h-5 w-5" />,
-        title: 'Favoris utiles',
-        description: 'Vos trajets ressortent en priorité pour éviter de chercher la même information chaque jour.',
     },
     {
         icon: <ShieldCheck className="h-5 w-5" />,
@@ -137,11 +136,12 @@ export default function LandingPage() {
                     <Image src="/icon-512.png" alt="Gerzat Live" width={48} height={48} className="h-11 w-11 rounded-2xl shadow-xl shadow-yellow-400/10" priority />
                     <div>
                         <p className="font-display text-xl font-black tracking-tight">Gerzat <span className="text-yellow-300">Live</span></p>
-                        <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-zinc-500">Bus · TER · Carte</p>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-zinc-500">Bus · TER · Itinéraires</p>
                     </div>
                 </Link>
 
                 <nav className="hidden items-center gap-6 text-sm font-semibold text-zinc-400 md:flex" aria-label="Navigation landing">
+                    <Link href="/app/itineraires" className="text-yellow-300 hover:text-yellow-200">Itinéraires</Link>
                     <Link href="/gare-de-gerzat" className="hover:text-white">Gare TER</Link>
                     <Link href="/bus-t2c-gerzat" className="hover:text-white">Bus E1</Link>
                     <Link href="/infos-pratiques" className="hover:text-white">Infos pratiques</Link>
@@ -164,7 +164,7 @@ export default function LandingPage() {
                         Les transports de Gerzat, enfin lisibles.
                     </h1>
                     <p className="mt-7 max-w-2xl text-lg leading-8 text-zinc-300 md:text-xl">
-                        <strong>Gerzat Live</strong> rassemble vos prochains bus T2C (ligne E1), trains TER en gare de Gerzat, favoris et carte live dans une interface rapide pensée pour le quotidien.
+                        <strong>Gerzat Live</strong> rassemble vos prochains bus T2C (ligne E1), trains TER en gare de Gerzat, calculateur d’itinéraires T2C &amp; TER, favoris et carte live dans une interface rapide pensée pour le quotidien.
                     </p>
 
                     <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -172,8 +172,15 @@ export default function LandingPage() {
                             Voir les prochains départs
                             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
                         </Link>
-                        <Link href="/app/carte" className="inline-flex items-center justify-center gap-3 rounded-2xl border border-white/12 bg-white/[0.06] px-6 py-4 text-base font-black text-white backdrop-blur-xl transition-colors hover:bg-white/[0.1]">
-                            Ouvrir la carte <MapPinned className="h-5 w-5 text-yellow-300" />
+                        <Link href="/app/itineraires" className="inline-flex items-center justify-center gap-3 rounded-2xl border border-yellow-300/35 bg-yellow-300/10 px-6 py-4 text-base font-black text-yellow-200 backdrop-blur-xl transition-colors hover:bg-yellow-300/20">
+                            Calculer un itinéraire <Route className="h-5 w-5 text-yellow-300" />
+                        </Link>
+                    </div>
+                    <div className="mt-4">
+                        <Link href="/app/carte" className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-400 transition-colors hover:text-white">
+                            <MapPinned className="h-4 w-4 text-yellow-300" />
+                            <span>Ouvrir la carte interactive Ligne E1</span>
+                            <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                     </div>
 
@@ -202,7 +209,7 @@ export default function LandingPage() {
                         </h2>
                     </div>
                     <p className="max-w-md text-sm leading-6 text-zinc-400">
-                        Consultez l’essentiel en quelques secondes : horaires, favoris et carte live restent accessibles sans détour.
+                        Consultez l’essentiel en quelques secondes : horaires, itinéraires, favoris et carte live restent accessibles sans détour.
                     </p>
                 </div>
 
@@ -317,11 +324,14 @@ export default function LandingPage() {
                         <div>
                             <p className="text-sm font-black uppercase tracking-[0.28em] text-yellow-300">Prêt maintenant</p>
                             <h2 className="mt-3 font-display text-3xl font-black tracking-tight text-white md:text-5xl">Accède directement au tableau live.</h2>
-                            <p className="mt-3 max-w-2xl text-zinc-400">Départs, arrivées et carte sont accessibles sans friction depuis l’app.</p>
+                            <p className="mt-3 max-w-2xl text-zinc-400">Départs, arrivées, itinéraires T2C &amp; TER et carte sont accessibles sans friction depuis l’app.</p>
                         </div>
                         <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
                             <Link href="/app" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-4 font-black text-black hover:bg-yellow-300">
                                 Lancer l’app <ArrowRight className="h-4 w-4" />
+                            </Link>
+                            <Link href="/app/itineraires" className="inline-flex items-center justify-center gap-2 rounded-2xl border border-yellow-300/35 bg-yellow-300/10 px-6 py-4 font-black text-yellow-200 hover:bg-yellow-300/20">
+                                <Route className="h-4 w-4" /> Itinéraires
                             </Link>
                             <Link href="https://github.com/nickdesi/BusTrainGerzat" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 px-6 py-4 font-black text-white hover:bg-white/10">
                                 <ExternalLink className="h-4 w-4" /> GitHub
@@ -334,6 +344,7 @@ export default function LandingPage() {
             <footer className="relative z-10 mx-auto flex max-w-7xl flex-col gap-4 border-t border-white/10 px-5 py-8 text-sm text-zinc-500 md:flex-row md:items-center md:justify-between md:px-8">
                 <p>© 2026 Nicolas De Simone · Gerzat Live</p>
                 <div className="flex flex-wrap gap-4">
+                    <Link href="/app/itineraires" className="inline-flex min-h-10 items-center py-1 text-yellow-300 hover:text-yellow-200">Itinéraires</Link>
                     <Link href="/gare-de-gerzat" className="inline-flex min-h-10 items-center py-1 hover:text-white">Gare de Gerzat</Link>
                     <Link href="/bus-t2c-gerzat" className="inline-flex min-h-10 items-center py-1 hover:text-white">Bus T2C E1</Link>
                     <Link href="/arrets/champfleuri" className="inline-flex min-h-10 items-center py-1 hover:text-white">Champfleuri</Link>
