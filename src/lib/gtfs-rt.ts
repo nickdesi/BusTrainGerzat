@@ -78,8 +78,15 @@ export interface TripUpdatesResult {
     rtAvailable: boolean;
 }
 
-let cachedTripUpdates: { result: TripUpdatesResult; fetchedAtMs: number } | null = null;
-let inFlightTripUpdates: Promise<TripUpdatesResult> | null = null;
+let cachedTripUpdates: {
+    allResult: TripUpdatesResult;
+    e1Result: TripUpdatesResult;
+    fetchedAtMs: number;
+} | null = null;
+let inFlightTripUpdates: Promise<{
+    allResult: TripUpdatesResult;
+    e1Result: TripUpdatesResult;
+}> | null = null;
 
 /** Reset module cache (used in unit tests). */
 export function resetGtfsRtCache(): void {
@@ -87,15 +94,27 @@ export function resetGtfsRtCache(): void {
     inFlightTripUpdates = null;
 }
 
+function filterE1Updates(allUpdates: Map<string, RTTripUpdate>): Map<string, RTTripUpdate> {
+    const filtered = new Map<string, RTTripUpdate>();
+    for (const [tripId, update] of allUpdates) {
+        if (LINE_E1_ROUTE_IDS.has(update.routeId)) {
+            filtered.set(tripId, update);
+        }
+    }
+    return filtered;
+}
+
 function decodeTripUpdatesFeed(
-    feedToUse: ReturnType<typeof GtfsRealtimeBindings.transit_realtime.FeedMessage.decode>
+    feedToUse: ReturnType<typeof GtfsRealtimeBindings.transit_realtime.FeedMessage.decode>,
+    routeFilter?: Set<string>
 ): Map<string, RTTripUpdate> {
     const updates = new Map<string, RTTripUpdate>();
 
     for (const entity of feedToUse.entity || []) {
         if (!entity.tripUpdate) continue;
         const tu = entity.tripUpdate;
-        if (!tu.trip?.routeId || !LINE_E1_ROUTE_IDS.has(tu.trip.routeId)) continue;
+        if (!tu.trip?.routeId) continue;
+        if (routeFilter && !routeFilter.has(tu.trip.routeId)) continue;
 
         const tripId = tu.trip.tripId as string | undefined;
         if (!tripId) continue;
@@ -152,7 +171,10 @@ function decodeTripUpdatesFeed(
     return updates;
 }
 
-async function fetchTripUpdatesUncached(): Promise<TripUpdatesResult> {
+async function fetchTripUpdatesUncached(): Promise<{
+    allResult: TripUpdatesResult;
+    e1Result: TripUpdatesResult;
+}> {
     const now = getNowUnix();
     const nowMs = Date.now();
     const inService = isT2COperatingHours();
@@ -196,38 +218,54 @@ async function fetchTripUpdatesUncached(): Promise<TripUpdatesResult> {
             gtfsLogger.error('Failed to fetch fresh GTFS-RT trip updates from all endpoints');
             if (
                 cachedTripUpdates &&
-                cachedTripUpdates.result.updates.size > 0 &&
+                cachedTripUpdates.allResult.updates.size > 0 &&
                 (nowMs - cachedTripUpdates.fetchedAtMs) <= GTFS_RT_STALE_FALLBACK_MAX_AGE_MS
             ) {
                 return {
-                    updates: cachedTripUpdates.result.updates,
-                    rtAvailable: !inService,
+                    allResult: {
+                        updates: cachedTripUpdates.allResult.updates,
+                        rtAvailable: !inService,
+                    },
+                    e1Result: {
+                        updates: cachedTripUpdates.e1Result.updates,
+                        rtAvailable: !inService,
+                    },
                 };
             }
-            return { updates: new Map<string, RTTripUpdate>(), rtAvailable: !inService };
+            const emptyResult: TripUpdatesResult = {
+                updates: new Map<string, RTTripUpdate>(),
+                rtAvailable: !inService,
+            };
+            return { allResult: emptyResult, e1Result: emptyResult };
         }
     }
 
     try {
-        const updates = decodeTripUpdatesFeed(feedToUse);
-        const result: TripUpdatesResult = { updates, rtAvailable: true };
-        cachedTripUpdates = { result, fetchedAtMs: nowMs };
-        return result;
+        const allUpdates = decodeTripUpdatesFeed(feedToUse);
+        const allResult: TripUpdatesResult = { updates: allUpdates, rtAvailable: true };
+        const e1Result: TripUpdatesResult = { updates: filterE1Updates(allUpdates), rtAvailable: true };
+        cachedTripUpdates = { allResult, e1Result, fetchedAtMs: nowMs };
+        return { allResult, e1Result };
     } catch (e) {
         gtfsLogger.error('Failed to parse trip updates', {}, e as Error);
-        return { updates: new Map<string, RTTripUpdate>(), rtAvailable: !inService };
+        const emptyResult: TripUpdatesResult = {
+            updates: new Map<string, RTTripUpdate>(),
+            rtAvailable: !inService,
+        };
+        return { allResult: emptyResult, e1Result: emptyResult };
     }
 }
 
-/**
- * Fetch and decode GTFS-RT Trip Updates for Line E1, reporting availability.
- * Uses a short in-memory cache and in-flight deduplication to avoid hammering
- * upstream endpoints on concurrent API/SSE requests.
- */
-export async function fetchTripUpdatesWithStatus(): Promise<TripUpdatesResult> {
+async function fetchBothTripUpdates(): Promise<{
+    allResult: TripUpdatesResult;
+    e1Result: TripUpdatesResult;
+}> {
     const nowMs = Date.now();
     if (cachedTripUpdates && (nowMs - cachedTripUpdates.fetchedAtMs) < GTFS_RT_CACHE_TTL_MS) {
-        return cachedTripUpdates.result;
+        return {
+            allResult: cachedTripUpdates.allResult,
+            e1Result: cachedTripUpdates.e1Result,
+        };
     }
 
     if (!inFlightTripUpdates) {
@@ -237,6 +275,23 @@ export async function fetchTripUpdatesWithStatus(): Promise<TripUpdatesResult> {
     }
 
     return inFlightTripUpdates;
+}
+
+/**
+ * Fetch and decode GTFS-RT Trip Updates for all T2C routes, reporting availability.
+ * Shares the same short in-memory cache and in-flight deduplication as Line E1.
+ */
+export async function fetchAllTripUpdatesWithStatus(): Promise<TripUpdatesResult> {
+    return (await fetchBothTripUpdates()).allResult;
+}
+
+/**
+ * Fetch and decode GTFS-RT Trip Updates for Line E1, reporting availability.
+ * Uses a short in-memory cache and in-flight deduplication to avoid hammering
+ * upstream endpoints on concurrent API/SSE requests.
+ */
+export async function fetchTripUpdatesWithStatus(): Promise<TripUpdatesResult> {
+    return (await fetchBothTripUpdates()).e1Result;
 }
 
 /**

@@ -34,6 +34,8 @@ export interface ItineraryWalkStep {
   coordinates: LatLonTuple[];
 }
 
+export type ItineraryRealtimeStatus = 'scheduled' | 'on_time' | 'delayed' | 'early' | 'cancelled';
+
 export interface ItineraryTransportStep {
   type: 'transport';
   lineName: string;
@@ -51,6 +53,11 @@ export interface ItineraryTransportStep {
   arrivalStopCoords: LatLonTuple | null;
   coordinates: LatLonTuple[];
   isWheelchairAccessible: boolean;
+  isRealtime?: boolean;
+  delaySeconds?: number;
+  isCancelled?: boolean;
+  realtimeDepartureTime?: string;
+  realtimeArrivalTime?: string;
 }
 
 export type ItineraryStep = ItineraryWalkStep | ItineraryTransportStep;
@@ -79,6 +86,11 @@ export interface ItineraryOption {
   steps: ItineraryStep[];
   alerts: ItineraryAlert[];
   isWheelchairAccessible: boolean;
+  hasRealtimeData?: boolean;
+  realtimeStatus?: ItineraryRealtimeStatus;
+  primaryDelayMinutes?: number;
+  realtimeDepartureTime?: string;
+  realtimeArrivalTime?: string;
 }
 
 export interface TerSuggestionDeparture {
@@ -122,6 +134,7 @@ export interface ItineraryResponse {
   };
   generatedAt: number;
   source: 't2c-siv';
+  hasRealtimeData: boolean;
   pmrNote: string | null;
   terSuggestion: TerSuggestion | null;
 }

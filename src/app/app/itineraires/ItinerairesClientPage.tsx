@@ -237,10 +237,17 @@ export default function ItinerairesClientPage() {
                       : `${itineraries.length} itinéraires proposés`}
                 </h2>
                 <span className="inline-flex items-center gap-1.5 text-xs text-zinc-400">
-                  <Info className="h-3.5 w-3.5" aria-hidden="true" />
+                  {data.hasRealtimeData ? (
+                    <Wifi className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                  ) : (
+                    <Info className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
                   <span>
                     {data.appliedFilters.mode === 'arrival' ? 'Arrivée avant' : 'Départ à partir de'}{' '}
-                    {data.appliedFilters.time} · Source T2C SIV
+                    {data.appliedFilters.time} ·{' '}
+                    {data.hasRealtimeData
+                      ? 'Temps réel T2C (GTFS-RT)'
+                      : 'Horaires théoriques T2C SIV'}
                   </span>
                 </span>
               </div>

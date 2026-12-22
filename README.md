@@ -49,7 +49,7 @@
 
 * 🚌 **Bus T2C Ligne Express E1 (ex-Ligne 20)** : Prochains passages en temps réel (GTFS-RT) aux arrêts *Gerzat Champfleuri* et *Gerzat Patural* vers Clermont-Ferrand, Aubière et Romagnat.
 * 🚆 **Trains TER SNCF** : Départs et arrivées en direct à la **Gare de Gerzat** (liaisons vers Clermont-Ferrand en ~7 min, Riom-Châtel-Guyon, Vichy et Moulins).
-* 🧭 **Calculateur d'itinéraires T2C & TER** : Planification porte-à-porte sur tout le réseau T2C (bus & tram) avec autocomplétion arrêts/adresses (676 arrêts T2C + BAN), géolocalisation, alertes trafic en direct, filtres PMR / sans correspondance, tracé Leaflet et suggestion express TER (~7 min).
+* 🧭 **Calculateur d'itinéraires T2C & TER** : Planification porte-à-porte sur tout le réseau T2C (bus & tram) avec autocomplétion arrêts/adresses (676 arrêts T2C + BAN), géolocalisation, retards/avances temps réel GTFS-RT multi-lignes, alertes trafic en direct, filtres PMR / sans correspondance, tracé Leaflet et suggestion express TER (~7 min).
 * 🗺️ **Carte interactive multimodale** : Position GPS en direct des bus sur la ligne E1, tracés aller/retour et estimations horaires arrêt par arrêt.
 * 🛩️ **Afficheur Split-Flap 3D** : Tableau façon aéroport/gare avec horloge et bascule mécanique des horaires.
 * 📱 **PWA & Offline Ready** : Installable sur iOS et Android avec service worker, favoris locaux et bascule automatique sur les horaires théoriques si un flux amont est indisponible.

@@ -1,6 +1,7 @@
 import {
   buildT2CItineraryQuery,
   detectTerCorridor,
+  enrichItinerariesWithRealtime,
   filterAndSortItineraries,
   getContrastTextColor,
   mapRawItinerary,
@@ -10,6 +11,8 @@ import {
   stripHtmlToText,
   type RawT2CItinerary,
 } from './t2c-planner.service';
+import type { RTTripUpdate } from '@/lib/gtfs-rt';
+import { parseParisTime } from '@/utils/date';
 import type { ItineraryAlert, ItineraryOption } from '@/types/itinerary';
 
 const SAMPLE_ALERTS: ItineraryAlert[] = [
@@ -264,5 +267,92 @@ describe('t2c-planner.service helpers', () => {
     expect(detectTerCorridor(45.8337, 3.1434, 45.7789, 3.1008)).toBe('gerzat-to-clermont');
     expect(detectTerCorridor(45.7769, 3.0816, 45.8353, 3.1476)).toBe('clermont-to-gerzat');
     expect(detectTerCorridor(45.7769, 3.0816, 45.7535, 3.1169)).toBeNull();
+  });
+
+  it('enriches multi-line itineraries with GTFS-RT delays using stop aliases and direction order', () => {
+    const cachedStops = [
+      { stopId: 'GECH', normalizedName: 'gerzat champfleuri', lat: 45.835345, lon: 3.147658 },
+      { stopId: 'PMAI', normalizedName: '1er mai', lat: 45.785239, lon: 3.101422 },
+      { stopId: 'JAUD', normalizedName: 'jaude', lat: 45.776939, lon: 3.081274 },
+    ];
+    const routesMap = new Map<string, string[]>([
+      ['E1', ['3']],
+      ['A', ['A']],
+    ]);
+
+    const mapped = [mapRawItinerary(SAMPLE_RAW, 0, SAMPLE_ALERTS, [])];
+
+    const e1DepSched = parseParisTime('20261222T151000');
+    const e1ArrSched = parseParisTime('20261222T154000');
+    const aDepSched = parseParisTime('20261222T154700');
+    const aArrSched = parseParisTime('20261222T155500');
+
+    const e1Trip: RTTripUpdate = {
+      tripId: 'e1-1',
+      routeId: '3',
+      directionId: 0,
+      isCancelled: false,
+      isAdded: false,
+      tripDelay: 180,
+      stopUpdates: new Map([
+        ['GECHR', { stopId: 'GECHR', predictedDeparture: e1DepSched + 180, delay: 180, isSkipped: false }],
+        ['PRMAB', { stopId: 'PRMAB', predictedArrival: e1ArrSched + 180, delay: 180, isSkipped: false }],
+      ]),
+    };
+
+    const aWrongDirTrip: RTTripUpdate = {
+      tripId: 'a-wrong',
+      routeId: 'A',
+      directionId: 1,
+      isCancelled: false,
+      isAdded: false,
+      tripDelay: 600,
+      stopUpdates: new Map([
+        ['JAUDA', { stopId: 'JAUDA', predictedDeparture: aDepSched + 500, delay: 500, isSkipped: false }],
+        ['MID1', { stopId: 'MID1', predictedDeparture: aDepSched + 550, delay: 550, isSkipped: false }],
+        ['PRMAA', { stopId: 'PRMAA', predictedDeparture: aDepSched + 600, delay: 600, isSkipped: false }],
+        ['END1', { stopId: 'END1', predictedDeparture: aDepSched + 700, delay: 700, isSkipped: false }],
+        ['END2', { stopId: 'END2', predictedDeparture: aDepSched + 800, delay: 800, isSkipped: false }],
+      ]),
+    };
+
+    const aRightTrip: RTTripUpdate = {
+      tripId: 'a-right',
+      routeId: 'A',
+      directionId: 0,
+      isCancelled: false,
+      isAdded: false,
+      tripDelay: -120,
+      stopUpdates: new Map([
+        ['PRMAA', { stopId: 'PRMAA', predictedDeparture: aDepSched - 120, delay: -120, isSkipped: false }],
+        ['JAUDA', { stopId: 'JAUDA', predictedArrival: aArrSched - 120, delay: -120, isSkipped: false }],
+      ]),
+    };
+
+    const tripUpdates = new Map<string, RTTripUpdate>([
+      [e1Trip.tripId, e1Trip],
+      [aWrongDirTrip.tripId, aWrongDirTrip],
+      [aRightTrip.tripId, aRightTrip],
+    ]);
+
+    const result = enrichItinerariesWithRealtime(mapped, '2026-12-22', tripUpdates, routesMap, cachedStops);
+    expect(result.hasRealtimeData).toBe(true);
+    const it = result.itineraries[0];
+    expect(it.hasRealtimeData).toBe(true);
+    expect(it.realtimeStatus).toBe('delayed');
+    expect(it.primaryDelayMinutes).toBe(3);
+    expect(it.realtimeDepartureTime).toBe('15:12');
+    expect(it.realtimeArrivalTime).toBe('15:53');
+
+    const e1Step = it.steps[1];
+    expect(e1Step.type === 'transport' && e1Step.delaySeconds).toBe(180);
+    expect(e1Step.type === 'transport' && e1Step.realtimeDepartureTime).toBe('15:13');
+    expect(e1Step.type === 'transport' && e1Step.realtimeArrivalTime).toBe('15:43');
+
+    // Tram A must match a-right (-120s via PMAI->PRMAA alias), NOT a-wrong (600s)
+    const aStep = it.steps[3];
+    expect(aStep.type === 'transport' && aStep.delaySeconds).toBe(-120);
+    expect(aStep.type === 'transport' && aStep.realtimeDepartureTime).toBe('15:45');
+    expect(aStep.type === 'transport' && aStep.realtimeArrivalTime).toBe('15:53');
   });
 });

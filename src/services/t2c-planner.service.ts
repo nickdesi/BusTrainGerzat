@@ -1,10 +1,13 @@
 import { fetchWithRetry } from '@/lib/api-client';
+import { fetchAllTripUpdatesWithStatus, type RTTripUpdate } from '@/lib/gtfs-rt';
 import { apiLogger } from '@/lib/logger';
 import { getTrainData } from '@/services/train.service';
+import { parseParisTime } from '@/utils/date';
 import type {
   ItineraryAlert,
   ItineraryLineSummary,
   ItineraryOption,
+  ItineraryRealtimeStatus,
   ItineraryResponse,
   ItinerarySearchParams,
   ItineraryStep,
@@ -64,6 +67,25 @@ const PARIS_TIME_FORMATTER = new Intl.DateTimeFormat('fr-FR', {
   hour: '2-digit',
   minute: '2-digit',
 });
+
+const PARIS_DATE_FORMATTER = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Paris',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+// Known parent_station -> GTFS child stop_id prefix mismatches verified against gtfs_data/stops.txt
+const STOP_ID_PREFIX_ALIASES = new Map<string, readonly string[]>([
+  ['PMAI', ['PMAI', 'PRMA']],
+  ['PONN', ['PONN', 'PONA']],
+  ['EUVG', ['EUVG', 'TECH']],
+]);
+
+const RT_MATCH_TOLERANCE_SECONDS = 180;
+const RT_MIN_SHIFT_SECONDS = 60;
+const RT_MIN_CLAMP_SECONDS = -1800;
+const RT_MAX_CLAMP_SECONDS = 7200;
 
 // --- Raw API types ---
 
@@ -150,8 +172,14 @@ interface CachedStop {
   wheelchairBoarding: number;
 }
 
+interface RawT2CRoute {
+  route_id?: string;
+  route_short_name?: string;
+}
+
 let stopsCache: { data: CachedStop[]; expiresAt: number } | null = null;
 let alertsCache: { data: ItineraryAlert[]; expiresAt: number } | null = null;
+let routesCache: { data: Map<string, string[]>; expiresAt: number } | null = null;
 
 // --- Pure helpers (exported for unit tests) ---
 
@@ -878,12 +906,312 @@ async function buildTerSuggestion(
   }
 }
 
+function getTodayParisDate(now = new Date()): string {
+  const parts = PARIS_DATE_FORMATTER.formatToParts(now);
+  let y = '1970';
+  let m = '01';
+  let d = '01';
+  for (const part of parts) {
+    if (part.type === 'year') y = part.value;
+    else if (part.type === 'month') m = part.value;
+    else if (part.type === 'day') d = part.value;
+  }
+  return `${y}-${m}-${d}`;
+}
+
+function getStopIdPrefixes(parentStopId: string): readonly string[] {
+  return STOP_ID_PREFIX_ALIASES.get(parentStopId) ?? [parentStopId];
+}
+
+function stopIdMatchesParent(childStopId: string, parentStopId: string): boolean {
+  const upperChild = childStopId.toUpperCase();
+  const prefixes = getStopIdPrefixes(parentStopId.toUpperCase());
+  return prefixes.some((prefix) => upperChild.startsWith(prefix));
+}
+
+function resolveParentStopId(
+  stopCoords: LatLonTuple | null,
+  stopName: string,
+  cachedStops: ReadonlyArray<{ stopId: string; normalizedName: string; lat: number; lon: number }>
+): string | null {
+  if (cachedStops.length === 0) return null;
+  if (stopCoords) {
+    let bestId: string | null = null;
+    let bestDist = Infinity;
+    for (const s of cachedStops) {
+      const dist = haversineDistanceMeters(stopCoords[0], stopCoords[1], s.lat, s.lon);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestId = s.stopId;
+      }
+    }
+    if (bestId && bestDist <= 250) return bestId;
+  }
+  const norm = normalizeSearchText(stopName);
+  if (norm) {
+    const byName = cachedStops.find((s) => s.normalizedName === norm);
+    if (byName) return byName.stopId;
+  }
+  return null;
+}
+
+function parseClockOnDateToUnix(date: string, clock: string): number {
+  const colonIdx = clock.indexOf(':');
+  if (colonIdx === -1) return 0;
+  const h = clock.slice(0, colonIdx).padStart(2, '0');
+  const m = clock.slice(colonIdx + 1, colonIdx + 3).padStart(2, '0');
+  const token = date.replaceAll('-', '');
+  return parseParisTime(`${token}T${h}${m}00`);
+}
+
+function clampDelaySeconds(delay: number): number {
+  if (!Number.isFinite(delay)) return 0;
+  return Math.max(RT_MIN_CLAMP_SECONDS, Math.min(RT_MAX_CLAMP_SECONDS, Math.round(delay)));
+}
+
+function formatParisClock(unixSeconds: number): string {
+  return PARIS_TIME_FORMATTER.format(new Date(unixSeconds * 1000));
+}
+
+function shiftClockMinutes(clock: string, deltaMinutes: number): string {
+  const base = parseClockToMinutes(clock);
+  if (base === null) return clock;
+  const wrapped = ((base + deltaMinutes) % 1440 + 1440) % 1440;
+  const h = String(Math.floor(wrapped / 60)).padStart(2, '0');
+  const m = String(wrapped % 60).padStart(2, '0');
+  return `${h}:${m}`;
+}
+
+export function enrichItinerariesWithRealtime(
+  itineraries: ItineraryOption[],
+  date: string,
+  tripUpdates: Map<string, RTTripUpdate>,
+  routesMap: Map<string, string[]>,
+  cachedStops: ReadonlyArray<{ stopId: string; normalizedName: string; lat: number; lon: number }>
+): { itineraries: ItineraryOption[]; hasRealtimeData: boolean } {
+  if (tripUpdates.size === 0 || routesMap.size === 0 || cachedStops.length === 0) {
+    return { itineraries, hasRealtimeData: false };
+  }
+
+  // Group trip updates once by routeId for O(1) lookup per itinerary step
+  const byRoute = new Map<string, RTTripUpdate[]>();
+  for (const trip of tripUpdates.values()) {
+    const list = byRoute.get(trip.routeId);
+    if (list) list.push(trip);
+    else byRoute.set(trip.routeId, [trip]);
+  }
+
+  let anyRealtime = false;
+
+  const enriched = itineraries.map((itinerary) => {
+    let itinHasRt = false;
+    let itinCancelled = false;
+    let primaryDelaySeconds = 0;
+    let hasPrimaryDelay = false;
+    let firstTransportIndex = -1;
+    let lastTransportIndex = -1;
+
+    const newSteps = itinerary.steps.map((step, stepIdx) => {
+      if (step.type !== 'transport') return step;
+      if (firstTransportIndex === -1) firstTransportIndex = stepIdx;
+      lastTransportIndex = stepIdx;
+
+      const routeIds = routesMap.get(step.lineShortName.toUpperCase());
+      if (!routeIds || routeIds.length === 0) return step;
+
+      const depParentId = resolveParentStopId(step.departureStopCoords, step.departureStopName, cachedStops);
+      if (!depParentId) return step;
+
+      const arrParentId = resolveParentStopId(step.arrivalStopCoords, step.arrivalStopName, cachedStops);
+      const stepDepUnix = parseClockOnDateToUnix(date, step.departureTime);
+      if (stepDepUnix <= 0) return step;
+
+      let bestMatch: {
+        trip: RTTripUpdate;
+        depDelay: number;
+        depPredictedUnix: number;
+        arrPredictedUnix: number | null;
+        score: number;
+      } | null = null;
+
+      for (const routeId of routeIds) {
+        const candidates = byRoute.get(routeId);
+        if (!candidates) continue;
+
+        for (const trip of candidates) {
+          const orderedStops = Array.from(trip.stopUpdates.values());
+          let depIndex = -1;
+          for (let i = 0; i < orderedStops.length; i++) {
+            const stu = orderedStops.at(i);
+            if (stu && stopIdMatchesParent(stu.stopId, depParentId)) {
+              depIndex = i;
+              break;
+            }
+          }
+          if (depIndex === -1) continue;
+
+          const depStu = orderedStops.at(depIndex);
+          if (!depStu) continue;
+          const depPred = depStu.predictedDeparture ?? depStu.predictedArrival;
+          if (!depPred || !Number.isFinite(depPred)) continue;
+
+          const depDelay = clampDelaySeconds(depStu.delay);
+          const scheduledDepUnix = depPred - depDelay;
+          const diffSeconds = Math.abs(scheduledDepUnix - stepDepUnix);
+          if (diffSeconds > RT_MATCH_TOLERANCE_SECONDS) continue;
+
+          // Verify direction via arrival stop appearing AFTER departure stop
+          let hasOrderedArr = false;
+          let arrPred: number | null = null;
+          if (arrParentId) {
+            for (let j = depIndex + 1; j < orderedStops.length; j++) {
+              const arrStu = orderedStops.at(j);
+              if (arrStu && stopIdMatchesParent(arrStu.stopId, arrParentId)) {
+                hasOrderedArr = true;
+                const pred = arrStu.predictedArrival ?? arrStu.predictedDeparture;
+                arrPred = pred && Number.isFinite(pred) ? pred : null;
+                break;
+              }
+            }
+            // If trip spans beyond departure stop and we know arrParentId, reject wrong direction
+            if (!hasOrderedArr && orderedStops.length > depIndex + 2) {
+              continue;
+            }
+          }
+
+          // Strongly prefer matches that also confirmed arrival stop order
+          const score = hasOrderedArr ? diffSeconds : diffSeconds + 120;
+          if (!bestMatch || score < bestMatch.score) {
+            bestMatch = {
+              trip,
+              depDelay,
+              depPredictedUnix: depPred,
+              arrPredictedUnix: arrPred,
+              score,
+            };
+          }
+        }
+      }
+
+      if (!bestMatch) return step;
+
+      itinHasRt = true;
+      anyRealtime = true;
+      const isCancelled = bestMatch.trip.isCancelled;
+      if (isCancelled) itinCancelled = true;
+
+      if (!hasPrimaryDelay || Math.abs(bestMatch.depDelay) > Math.abs(primaryDelaySeconds)) {
+        primaryDelaySeconds = bestMatch.depDelay;
+        hasPrimaryDelay = true;
+      }
+
+      const rtDepTime =
+        Math.abs(bestMatch.depDelay) >= RT_MIN_SHIFT_SECONDS
+          ? formatParisClock(bestMatch.depPredictedUnix)
+          : undefined;
+      const rtArrTime =
+        bestMatch.arrPredictedUnix && Math.abs(bestMatch.depDelay) >= RT_MIN_SHIFT_SECONDS
+          ? formatParisClock(bestMatch.arrPredictedUnix)
+          : undefined;
+
+      return {
+        ...step,
+        isRealtime: true,
+        delaySeconds: bestMatch.depDelay,
+        isCancelled,
+        realtimeDepartureTime: rtDepTime,
+        realtimeArrivalTime: rtArrTime,
+      };
+    });
+
+    if (!itinHasRt) return itinerary;
+
+    const primaryDelayMinutes = Math.round(primaryDelaySeconds / 60);
+    let realtimeStatus: ItineraryRealtimeStatus = 'on_time';
+    if (itinCancelled) realtimeStatus = 'cancelled';
+    else if (primaryDelaySeconds >= RT_MIN_SHIFT_SECONDS) realtimeStatus = 'delayed';
+    else if (primaryDelaySeconds <= -RT_MIN_SHIFT_SECONDS) realtimeStatus = 'early';
+
+    const firstStep = firstTransportIndex >= 0 ? newSteps.at(firstTransportIndex) : undefined;
+    const lastStep = lastTransportIndex >= 0 ? newSteps.at(lastTransportIndex) : undefined;
+
+    let rtItinDep: string | undefined;
+    if (firstStep?.type === 'transport' && firstStep.isRealtime && firstStep.delaySeconds !== undefined) {
+      const shiftMin = Math.round(firstStep.delaySeconds / 60);
+      if (Math.abs(shiftMin) >= 1) {
+        rtItinDep = shiftClockMinutes(itinerary.departureTime, shiftMin);
+      }
+    }
+
+    let rtItinArr: string | undefined;
+    if (lastStep?.type === 'transport' && lastStep.isRealtime && lastStep.delaySeconds !== undefined) {
+      const shiftMin = Math.round(lastStep.delaySeconds / 60);
+      if (Math.abs(shiftMin) >= 1) {
+        rtItinArr = shiftClockMinutes(itinerary.arrivalTime, shiftMin);
+      }
+    }
+
+    return {
+      ...itinerary,
+      steps: newSteps,
+      hasRealtimeData: true,
+      realtimeStatus,
+      primaryDelayMinutes,
+      realtimeDepartureTime: rtItinDep,
+      realtimeArrivalTime: rtItinArr,
+    };
+  });
+
+  return { itineraries: enriched, hasRealtimeData: anyRealtime };
+}
+
+async function getCachedT2CRoutesMap(): Promise<Map<string, string[]>> {
+  const now = Date.now();
+  if (routesCache && routesCache.expiresAt > now) {
+    return routesCache.data;
+  }
+
+  try {
+    const payload = await fetchWithRetry<unknown>(
+      `${T2C_SIV_BASE}/routes`,
+      { cache: 'no-store', headers: REQUEST_HEADERS },
+      T2C_FETCH_CONFIG
+    );
+
+    if (!Array.isArray(payload)) {
+      return routesCache?.data ?? new Map();
+    }
+
+    const map = new Map<string, string[]>();
+    for (const item of payload as RawT2CRoute[]) {
+      const routeId = (item.route_id || '').trim();
+      const shortName = (item.route_short_name || '').trim().toUpperCase();
+      if (!routeId || !shortName) continue;
+      const existing = map.get(shortName);
+      if (existing) {
+        if (!existing.includes(routeId)) existing.push(routeId);
+      } else {
+        map.set(shortName, [routeId]);
+      }
+    }
+
+    routesCache = { data: map, expiresAt: now + STOPS_CACHE_TTL_MS };
+    return map;
+  } catch (error) {
+    apiLogger.warn('Failed to fetch T2C routes catalog', {
+      error: error instanceof Error ? error.message : String(error),
+    });
+    return routesCache?.data ?? new Map();
+  }
+}
+
 export async function calculateItineraries(
   params: ItinerarySearchParams
 ): Promise<ItineraryResponse> {
   const query = buildT2CItineraryQuery(params);
+  const isToday = params.date === getTodayParisDate();
 
-  const [itinerariesPayload, alerts, stops] = await Promise.all([
+  const [itinerariesPayload, alerts, stops, routesMap, rtResult] = await Promise.all([
     fetchWithRetry<unknown>(
       `${T2C_SIV_BASE}/itineraries?${query.toString()}`,
       { cache: 'no-store', headers: REQUEST_HEADERS },
@@ -891,6 +1219,10 @@ export async function calculateItineraries(
     ),
     getT2CAlerts(),
     getCachedT2CStops(),
+    isToday ? getCachedT2CRoutesMap() : Promise.resolve(new Map<string, string[]>()),
+    isToday
+      ? fetchAllTripUpdatesWithStatus().catch(() => ({ updates: new Map<string, RTTripUpdate>(), rtAvailable: false }))
+      : Promise.resolve({ updates: new Map<string, RTTripUpdate>(), rtAvailable: false }),
   ]);
 
   if (!Array.isArray(itinerariesPayload)) {
@@ -901,7 +1233,11 @@ export async function calculateItineraries(
     mapRawItinerary(raw, idx, alerts, stops)
   );
 
-  const filtered = filterAndSortItineraries(mapped, {
+  const enrichedResult = isToday
+    ? enrichItinerariesWithRealtime(mapped, params.date, rtResult.updates, routesMap, stops)
+    : { itineraries: mapped, hasRealtimeData: false };
+
+  const filtered = filterAndSortItineraries(enrichedResult.itineraries, {
     pmrOnly: params.pmrOnly,
     directOnly: params.directOnly,
   });
@@ -926,6 +1262,7 @@ export async function calculateItineraries(
     },
     generatedAt: Math.floor(Date.now() / 1000),
     source: 't2c-siv',
+    hasRealtimeData: enrichedResult.hasRealtimeData,
     pmrNote: params.pmrOnly ? PMR_TRANSPARENCY_NOTE : null,
     terSuggestion,
   };

@@ -12,8 +12,9 @@ import {
   Footprints,
   Map as MapIcon,
   TramFront,
+  Wifi,
 } from 'lucide-react';
-import type { ItineraryOption } from '@/types/itinerary';
+import type { ItineraryOption, ItineraryRealtimeStatus } from '@/types/itinerary';
 
 const ItineraryMap = dynamic(() => import('./ItineraryMap'), {
   ssr: false,
@@ -36,6 +37,54 @@ function formatDurationMinutes(seconds: number): string {
 function formatDistance(meters: number): string {
   if (meters < 1000) return `${meters} m`;
   return `${(meters / 1000).toFixed(1).replace('.', ',')} km`;
+}
+
+function RealtimeStatusBadge({
+  status,
+  delayMinutes,
+  compact = false,
+}: {
+  status: ItineraryRealtimeStatus;
+  delayMinutes?: number;
+  compact?: boolean;
+}) {
+  if (status === 'scheduled') return null;
+
+  if (status === 'cancelled') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/35 bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-bold text-rose-200">
+        <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+        <span>Supprimé</span>
+      </span>
+    );
+  }
+
+  if (status === 'delayed') {
+    const label = delayMinutes && delayMinutes > 0 ? `+${delayMinutes} min` : 'Retard';
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-200">
+        <Wifi className="h-3 w-3 text-amber-300" aria-hidden="true" />
+        <span>{compact ? label : `Temps réel · ${label}`}</span>
+      </span>
+    );
+  }
+
+  if (status === 'early') {
+    const label = delayMinutes && delayMinutes < 0 ? `${delayMinutes} min` : 'Avance';
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full border border-sky-400/35 bg-sky-400/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-200">
+        <Wifi className="h-3 w-3 text-sky-300" aria-hidden="true" />
+        <span>{compact ? label : `Temps réel · ${label}`}</span>
+      </span>
+    );
+  }
+
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">
+      <Wifi className="h-3 w-3 text-emerald-300" aria-hidden="true" />
+      <span>{compact ? 'À l’heure' : 'Temps réel · À l’heure'}</span>
+    </span>
+  );
 }
 
 interface ItineraryCardProps {
@@ -71,14 +120,48 @@ export default function ItineraryCard({
       >
         {/* Top row: departure -> arrival + duration */}
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className="font-mono text-xl font-black text-white sm:text-2xl">
-              {itinerary.departureTime}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-baseline gap-1.5 font-mono">
+              {itinerary.realtimeDepartureTime ? (
+                <>
+                  <span className="text-sm font-semibold text-zinc-500 line-through">
+                    {itinerary.departureTime}
+                  </span>
+                  <span className="text-xl font-black text-white sm:text-2xl">
+                    {itinerary.realtimeDepartureTime}
+                  </span>
+                </>
+              ) : (
+                <span className="text-xl font-black text-white sm:text-2xl">
+                  {itinerary.departureTime}
+                </span>
+              )}
             </span>
             <ArrowRight className="h-4 w-4 text-zinc-500" aria-hidden="true" />
-            <span className="font-mono text-xl font-black text-white sm:text-2xl">
-              {itinerary.arrivalTime}
+            <span className="inline-flex items-baseline gap-1.5 font-mono">
+              {itinerary.realtimeArrivalTime ? (
+                <>
+                  <span className="text-sm font-semibold text-zinc-500 line-through">
+                    {itinerary.arrivalTime}
+                  </span>
+                  <span className="text-xl font-black text-white sm:text-2xl">
+                    {itinerary.realtimeArrivalTime}
+                  </span>
+                </>
+              ) : (
+                <span className="text-xl font-black text-white sm:text-2xl">
+                  {itinerary.arrivalTime}
+                </span>
+              )}
             </span>
+
+            {itinerary.hasRealtimeData && itinerary.realtimeStatus && (
+              <RealtimeStatusBadge
+                status={itinerary.realtimeStatus}
+                delayMinutes={itinerary.primaryDelayMinutes}
+                compact
+              />
+            )}
 
             {isFastest && (
               <span className="rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
@@ -247,6 +330,20 @@ export default function ItineraryCard({
                       <span className="text-xs font-medium text-zinc-300">
                         {step.lineDirection ? `Direction ${step.lineDirection}` : step.lineName}
                       </span>
+                      {step.isRealtime && (
+                        <RealtimeStatusBadge
+                          status={
+                            step.isCancelled
+                              ? 'cancelled'
+                              : (step.delaySeconds ?? 0) >= 60
+                                ? 'delayed'
+                                : (step.delaySeconds ?? 0) <= -60
+                                  ? 'early'
+                                  : 'on_time'
+                          }
+                          delayMinutes={Math.round((step.delaySeconds ?? 0) / 60)}
+                        />
+                      )}
                       {step.durationMinutes > 0 && (
                         <span className="ml-auto text-xs font-semibold text-zinc-400">
                           {step.durationMinutes} min
@@ -257,14 +354,28 @@ export default function ItineraryCard({
                     <div className="mt-2.5 space-y-1.5 border-l-2 pl-3 text-sm" style={{ borderColor: step.lineColorHex }}>
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="font-semibold text-white">{step.departureStopName}</span>
-                        <span className="font-mono text-xs font-bold text-zinc-200">
-                          {step.departureTime}
+                        <span className="inline-flex items-baseline gap-1.5 font-mono text-xs font-bold text-zinc-200">
+                          {step.realtimeDepartureTime ? (
+                            <>
+                              <span className="text-zinc-500 line-through">{step.departureTime}</span>
+                              <span className="text-white">{step.realtimeDepartureTime}</span>
+                            </>
+                          ) : (
+                            step.departureTime
+                          )}
                         </span>
                       </div>
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="font-semibold text-zinc-200">{step.arrivalStopName}</span>
-                        <span className="font-mono text-xs font-bold text-zinc-300">
-                          {step.arrivalTime}
+                        <span className="inline-flex items-baseline gap-1.5 font-mono text-xs font-bold text-zinc-300">
+                          {step.realtimeArrivalTime ? (
+                            <>
+                              <span className="text-zinc-500 line-through">{step.arrivalTime}</span>
+                              <span className="text-zinc-100">{step.realtimeArrivalTime}</span>
+                            </>
+                          ) : (
+                            step.arrivalTime
+                          )}
                         </span>
                       </div>
                     </div>
