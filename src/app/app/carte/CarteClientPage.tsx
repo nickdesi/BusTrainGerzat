@@ -126,7 +126,11 @@ export default function CarteClientPage() {
                             <Radar className="h-3.5 w-3.5" aria-hidden="true" /> Live Ops
                         </div>
                         <h1 className="font-mono text-3xl font-black uppercase leading-none tracking-tight text-white md:text-5xl">
-                            Ligne<br /><span className="text-emerald-300 text-glow">E1</span>
+                            <span className="sr-only">Carte en direct — Bus T2C </span>
+                            Ligne{' '}
+                            <br />
+                            <span className="text-emerald-300 text-glow">E1</span>
+                            <span className="sr-only"> à Gerzat</span>
                         </h1>
                         <p className="mt-3 text-xs font-semibold uppercase leading-5 tracking-[0.14em] text-gray-400">
                             Positions en direct et estimations horaires T2C.

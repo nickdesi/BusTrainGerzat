@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import BottomNav from "@/components/BottomNav";
 
 export const metadata: Metadata = {
-    title: "Horaires Bus T2C Ligne E1 & TER Gerzat en Direct",
-    description: "Prochains passages en temps réel du bus T2C Ligne E1 (ex-20) à Gerzat Champfleuri et Patural vers Clermont-Ferrand, trains TER SNCF, retards, carte GPS et itinéraires.",
+    title: {
+        default: "Horaires Bus T2C Ligne E1 & TER Gerzat en Direct",
+        template: "%s • Gerzat Live",
+    },
+    description: "Horaires en temps réel du bus T2C Ligne E1 (ex-20) à Gerzat Champfleuri et Patural vers Clermont-Ferrand, trains TER SNCF, retards et carte GPS.",
     alternates: {
         canonical: "/app",
     },

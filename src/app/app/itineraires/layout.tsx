@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Itinéraires T2C Clermont-Ferrand & Gerzat : Bus, Tram & TER',
+  title: 'Itinéraires T2C Gerzat–Clermont : Bus, Tram, TER',
   description:
-    'Calculez votre itinéraire T2C (bus E1, E2, E3, tram A et toutes lignes) et TER SNCF entre Gerzat et Clermont-Ferrand. Retards temps réel GTFS-RT, alertes trafic, PMR et tracé sur carte.',
+    'Calculez votre itinéraire T2C (bus E1, E2, E3, tram A) et TER SNCF entre Gerzat et Clermont-Ferrand : retards GTFS-RT, alertes trafic et carte.',
   alternates: {
     canonical: '/app/itineraires',
   },
